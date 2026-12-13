@@ -131,15 +131,13 @@ body {
     cursor: default;
 }
 
-/* =================================
-   PAGE 2 - DARK ROOM
-================================= */
+/* PAGE 2 */
 
 #page2 {
     background: #02030a;
 }
 
-/* WARM LIGHT EFFECT */
+/* WARM LIGHT */
 
 .room-light {
     position: absolute;
@@ -164,7 +162,7 @@ body {
     opacity: 1;
 }
 
-/* FLOOR LIGHT */
+/* FLOOR */
 
 .room-floor {
     position: absolute;
@@ -173,12 +171,11 @@ body {
     height: 28%;
     z-index: 2;
 
-    background:
-        linear-gradient(
-            to top,
-            rgba(75, 54, 67, .38),
-            transparent
-        );
+    background: linear-gradient(
+        to top,
+        rgba(75, 54, 67, .38),
+        transparent
+    );
 
     opacity: 0;
     transition: opacity 2s ease;
@@ -188,60 +185,47 @@ body {
     opacity: 1;
 }
 
-/* =================================
-   REAL SKY BACKGROUND IMAGE
-================================= */
+/* REAL SKY IMAGE */
 
 .sky {
     position: absolute;
     inset: 0;
     z-index: 3;
-
     opacity: 0;
     overflow: hidden;
     pointer-events: none;
-
     background: #071326;
-
     transition: opacity 3s ease;
 }
 
 .sky-photo {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center center;
-
     filter: brightness(.72) saturate(1.18);
 }
-
-/* Dark cinematic overlay */
 
 .sky::after {
     content: "";
     position: absolute;
     inset: 0;
 
-    background:
-        linear-gradient(
-            to bottom,
-            rgba(3, 7, 22, .20),
-            rgba(8, 18, 43, .12) 50%,
-            rgba(2, 5, 16, .58)
-        );
+    background: linear-gradient(
+        to bottom,
+        rgba(3, 7, 22, .20),
+        rgba(8, 18, 43, .12) 50%,
+        rgba(2, 5, 16, .58)
+    );
 }
-
-/* Show actual sky image */
 
 #page2.sky-visible .sky {
     opacity: 1;
 }
 
-/* STARS OVER THE SKY */
+/* SKY STARS */
 
 #page2 > .stars {
     z-index: 4;
@@ -253,9 +237,7 @@ body {
     opacity: .85;
 }
 
-/* =================================
-   MOON
-================================= */
+/* MOON */
 
 .moon {
     position: absolute;
@@ -265,20 +247,18 @@ body {
     height: 105px;
 
     border-radius: 50%;
-
     top: 12%;
     left: 50%;
 
     transform: translateX(-50%) scale(.5);
     opacity: 0;
 
-    background:
-        radial-gradient(
-            circle at 35% 35%,
-            #fffde7,
-            #f5e8b2 65%,
-            #d8c68e
-        );
+    background: radial-gradient(
+        circle at 35% 35%,
+        #fffde7,
+        #f5e8b2 65%,
+        #d8c68e
+    );
 
     box-shadow:
         0 0 35px #fff4c4,
@@ -300,16 +280,12 @@ body {
 .cloud {
     position: absolute;
     z-index: 5;
-
     width: 180px;
     height: 35px;
-
     border-radius: 50%;
     background: #8199bb;
-
     filter: blur(25px);
     opacity: 0;
-
     transition: opacity 3s ease;
 }
 
@@ -332,12 +308,8 @@ body {
 .lights-content {
     position: relative;
     z-index: 9;
-
     max-width: 420px;
-
-    transition:
-        opacity 1s ease,
-        transform 1s ease;
+    transition: opacity 1s ease, transform 1s ease;
 }
 
 .lights-content h2 {
@@ -368,17 +340,13 @@ body {
 #fireworks {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     pointer-events: none;
     z-index: 8;
 }
 
-/* =================================
-   PAGE 3
-================================= */
+/* PAGE 3 */
 
 #page3 {
     background:
@@ -439,7 +407,6 @@ body {
         opacity: 0;
         transform: translateY(35px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -447,13 +414,8 @@ body {
 }
 
 @keyframes cakeFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 /* RESPONSIVE */
@@ -473,9 +435,7 @@ body {
 
 <body>
 
-<!-- =================================
-     PAGE 1
-================================= -->
+<!-- PAGE 1 -->
 
 <section class="page active" id="page1">
 
@@ -487,9 +447,7 @@ body {
             A little surprise for you
         </div>
 
-        <h1>
-            Something Special Is Waiting ✨
-        </h1>
+        <h1>Something Special Is Waiting ✨</h1>
 
         <p>
             Sometimes the simplest moments become
@@ -506,49 +464,41 @@ body {
 </section>
 
 
-<!-- =================================
-     PAGE 2
-================================= -->
+<!-- PAGE 2 -->
 
 <section class="page" id="page2">
 
     <div class="stars"></div>
 
-    <!-- Warm room lighting -->
     <div class="room-light"></div>
     <div class="room-floor"></div>
 
-    <!-- ACTUAL SKY IMAGE -->
+    <!-- REAL NIGHT SKY -->
+
     <div class="sky">
 
         <img
             class="sky-photo"
             src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1920&q=90"
-            alt="Beautiful starry night sky"
+            alt="Starry night sky"
         >
 
     </div>
 
-    <!-- Moon -->
     <div class="moon"></div>
 
-    <!-- Clouds -->
     <div class="cloud one"></div>
     <div class="cloud two"></div>
 
-    <!-- Fireworks -->
     <canvas id="fireworks"></canvas>
 
-    <!-- Text -->
-    <div class="lights-content" id="lightsContent">
+    <div class="lights-content">
 
         <div class="small-text">
             A magical moment
         </div>
 
-        <h2>
-            Oye, Turn On The Lights! 💡
-        </h2>
+        <h2>Oye, Turn On The Lights! 💡</h2>
 
         <p>
             It's a little too dark here...
@@ -568,9 +518,7 @@ body {
 </section>
 
 
-<!-- =================================
-     PAGE 3
-================================= -->
+<!-- PAGE 3 -->
 
 <section class="page" id="page3">
 
@@ -588,9 +536,7 @@ body {
             May your days be filled with happiness,
             your heart with beautiful memories,
             and your life with countless reasons to smile.
-
             <br><br>
-
             Keep shining, keep smiling, and never
             stop being the wonderful person you are.
         </p>
@@ -625,7 +571,164 @@ function goToLightsPage() {
 
 
 /* =================================
-   PRELOAD SKY IMAGE
+   AUDIO SYSTEM
+================================= */
+
+let audioContext = null;
+let musicTimer = null;
+let firecrackerTimer = null;
+let musicPlaying = false;
+
+function setupAudio() {
+
+    if (!audioContext) {
+
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+
+    }
+}
+
+
+/* SOFT MAGICAL BACKGROUND MUSIC */
+
+const chords = [
+    [261.63, 329.63, 392.00, 523.25],
+    [293.66, 349.23, 440.00, 587.33],
+    [261.63, 329.63, 392.00, 523.25],
+    [220.00, 293.66, 349.23, 440.00]
+];
+
+let chordIndex = 0;
+
+function playMusicChord() {
+
+    if (!musicPlaying || !audioContext) return;
+
+    const frequencies = chords[chordIndex % chords.length];
+
+    frequencies.forEach((frequency, i) => {
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        const now = audioContext.currentTime;
+
+        gain.gain.setValueAtTime(0, now);
+
+        gain.gain.linearRampToValueAtTime(
+            0.025,
+            now + 0.8
+        );
+
+        gain.gain.setTargetAtTime(
+            0,
+            now + 2.5,
+            0.8
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(now);
+        oscillator.stop(now + 5);
+
+    });
+
+    chordIndex++;
+}
+
+
+function playBackgroundMusic() {
+
+    setupAudio();
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    if (musicPlaying) return;
+
+    musicPlaying = true;
+
+    playMusicChord();
+
+    musicTimer = setInterval(() => {
+        playMusicChord();
+    }, 3500);
+
+}
+
+
+/* FIRECRACKER SOUND */
+
+function playFirecracker() {
+
+    if (!audioContext) return;
+
+    if (audioContext.state === "suspended") return;
+
+    const duration = 0.45;
+
+    const buffer = audioContext.createBuffer(
+        1,
+        Math.floor(audioContext.sampleRate * duration),
+        audioContext.sampleRate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < data.length; i++) {
+
+        data[i] = Math.random() * 2 - 1;
+
+    }
+
+    const source = audioContext.createBufferSource();
+    const filter = audioContext.createBiquadFilter();
+    const gain = audioContext.createGain();
+
+    source.buffer = buffer;
+
+    filter.type = "lowpass";
+    filter.frequency.value = 1200;
+
+    const now = audioContext.currentTime;
+
+    gain.gain.setValueAtTime(0.5, now);
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        now + duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioContext.destination);
+
+    source.start(now);
+
+}
+
+
+/* STOP MUSIC */
+
+function stopBackgroundMusic() {
+
+    musicPlaying = false;
+
+    clearInterval(musicTimer);
+
+}
+
+
+/* =================================
+   SKY IMAGE PRELOAD
 ================================= */
 
 const skyImage = new Image();
@@ -633,21 +736,13 @@ const skyImage = new Image();
 skyImage.src =
     "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1920&q=90";
 
-// Wait for the image to load before starting the sky transition.
-let skyReady = false;
-
 skyImage.onload = () => {
-    skyReady = true;
-};
-
-skyImage.onerror = () => {
-    console.warn("Sky image could not load. Check internet connection.");
+    console.log("Sky image loaded");
 };
 
 
 /* =================================
-   LIGHTS → SKY + MOON → FIREWORKS
-   → THIRD PAGE
+   MAIN MAGIC SEQUENCE
 ================================= */
 
 let magicStarted = false;
@@ -659,45 +754,44 @@ function startMagic() {
     magicStarted = true;
 
     const page = document.getElementById('page2');
+
     const button = document.getElementById('lightsButton');
 
     button.disabled = true;
+
     button.textContent = 'Let the magic begin... ✨';
 
-    /*
-       STEP 1
-       Warm lights turn on.
-       Keep the background dark initially.
-    */
+
+    // START AUDIO ON USER CLICK
+
+    setupAudio();
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    playBackgroundMusic();
+
+
+    // STEP 1: WARM LIGHT TURNS ON
 
     page.classList.add('lights-on');
 
 
-    /*
-       STEP 2
-       Wait 2.2 seconds.
-       Show the actual sky background and moon
-       at exactly the same time.
-    */
+    // STEP 2: SKY + MOON APPEAR TOGETHER
 
     setTimeout(() => {
 
         page.classList.add('showing-sky');
 
-        // Sky photo appears
         page.classList.add('sky-visible');
 
-        // Moon appears simultaneously
         page.classList.add('moon-visible');
 
     }, 2200);
 
 
-    /*
-       STEP 3
-       Let the sky become visible first.
-       Then fireworks begin.
-    */
+    // STEP 3: FIREWORKS + SOUND
 
     setTimeout(() => {
 
@@ -706,14 +800,13 @@ function startMagic() {
     }, 5700);
 
 
-    /*
-       STEP 4
-       Fireworks continue before page 3 opens.
-    */
+    // STEP 4: THIRD PAGE OPENS
 
     setTimeout(() => {
 
         stopFireworks();
+
+        stopBackgroundMusic();
 
         showPage('page3');
 
@@ -723,14 +816,17 @@ function startMagic() {
 
 
 /* =================================
-   FIREWORKS ANIMATION
+   FIREWORKS ENGINE
 ================================= */
 
 const canvas = document.getElementById('fireworks');
+
 const ctx = canvas.getContext('2d');
 
 let particles = [];
+
 let fireworksRunning = false;
+
 let animationFrame;
 
 
@@ -741,9 +837,11 @@ function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = rect.width * dpr;
+
     canvas.height = rect.height * dpr;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
 }
 
 window.addEventListener('resize', resizeCanvas);
@@ -751,7 +849,7 @@ window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
 
-/* PARTICLES */
+/* PARTICLE CLASS */
 
 class Particle {
 
@@ -766,10 +864,13 @@ class Particle {
         this.speed = speed;
 
         this.alpha = 1;
+
         this.gravity = 0.045;
+
         this.friction = 0.985;
 
         this.size = Math.random() * 2 + 1;
+
     }
 
     update() {
@@ -777,11 +878,13 @@ class Particle {
         this.speed *= this.friction;
 
         this.x += Math.cos(this.angle) * this.speed;
+
         this.y += Math.sin(this.angle) * this.speed;
 
         this.y += this.gravity;
 
         this.alpha -= 0.009;
+
     }
 
     draw() {
@@ -799,10 +902,13 @@ class Particle {
         );
 
         ctx.fillStyle = this.color;
+
         ctx.fill();
 
         ctx.globalAlpha = 1;
+
     }
+
 }
 
 
@@ -826,24 +932,25 @@ function explode(x, y) {
 
     for (let i = 0; i < count; i++) {
 
-        const angle =
-            (Math.PI * 2 * i) / count;
+        const angle = (Math.PI * 2 * i) / count;
 
-        const speed =
-            Math.random() * 4 + 1.5;
+        const speed = Math.random() * 4 + 1.5;
 
         particles.push(
             new Particle(x, y, color, angle, speed)
         );
+
     }
+
 }
 
 
-/* RANDOM FIREWORK POSITION */
+/* RANDOM FIREWORK */
 
 function randomExplosion() {
 
     const width = canvas.clientWidth;
+
     const height = canvas.clientHeight;
 
     const x =
@@ -853,10 +960,11 @@ function randomExplosion() {
         Math.random() * height * 0.42 + height * 0.08;
 
     explode(x, y);
+
 }
 
 
-/* ANIMATION LOOP */
+/* ANIMATION */
 
 function animateFireworks() {
 
@@ -870,22 +978,28 @@ function animateFireworks() {
     );
 
     if (Math.random() < 0.045) {
+
         randomExplosion();
+
     }
 
     particles.forEach((particle, index) => {
 
         particle.update();
+
         particle.draw();
 
         if (particle.alpha <= 0) {
+
             particles.splice(index, 1);
+
         }
 
     });
 
     animationFrame =
         requestAnimationFrame(animateFireworks);
+
 }
 
 
@@ -897,12 +1011,24 @@ function startFireworks() {
 
     resizeCanvas();
 
-    // First big fireworks blast
+    // Initial big fireworks blast
+
     randomExplosion();
     randomExplosion();
     randomExplosion();
 
+    // Firecracker sounds during fireworks
+
+    playFirecracker();
+
+    firecrackerTimer = setInterval(() => {
+
+        playFirecracker();
+
+    }, 650);
+
     animateFireworks();
+
 }
 
 
@@ -914,6 +1040,10 @@ function stopFireworks() {
 
     cancelAnimationFrame(animationFrame);
 
+    clearInterval(firecrackerTimer);
+
+    stopBackgroundMusic();
+
     particles = [];
 
     ctx.clearRect(
@@ -922,6 +1052,7 @@ function stopFireworks() {
         canvas.clientWidth,
         canvas.clientHeight
     );
+
 }
 
 </script>
