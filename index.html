@@ -3,1176 +3,714 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#080b19">
 <title>A Special Birthday Surprise 🎂</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Segoe UI", sans-serif;
-  overflow: hidden;
-  background: #080b19;
-  -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: #050713;
+    color: white;
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
+.page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 22px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1s ease, visibility 1s;
+    overflow: hidden;
 }
 
-.scene {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 22px;
-  text-align: center;
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
-.scene.active {
-  display: flex;
-  animation: sceneIn .8s ease both;
+/* BACKGROUND STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 80%, transparent),
+        radial-gradient(1px 1px at 30% 70%, white 80%, transparent),
+        radial-gradient(2px 2px at 70% 30%, white 80%, transparent),
+        radial-gradient(1px 1px at 90% 80%, white 80%, transparent),
+        radial-gradient(1px 1px at 50% 50%, white 80%, transparent),
+        radial-gradient(2px 2px at 80% 10%, white 80%, transparent),
+        radial-gradient(1px 1px at 20% 90%, white 80%, transparent);
+    background-size: 250px 250px;
+    animation: starMove 100s linear infinite;
 }
 
-@keyframes sceneIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes starMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-250px); }
 }
 
-.content {
-  position: relative;
-  z-index: 5;
-  width: min(100%, 480px);
+/* PAGE 1 */
+
+#page1 {
+    background: radial-gradient(circle at center, #19253d, #080b19 65%, #02030a);
 }
 
-.eyebrow {
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-  opacity: .8;
+.intro {
+    position: relative;
+    z-index: 2;
+    max-width: 450px;
+    animation: fadeUp 1.5s ease;
 }
 
-h1 {
-  font-size: clamp(30px, 8vw, 45px);
-  line-height: 1.2;
-  margin-bottom: 18px;
+.small-text {
+    color: #d6c9ff;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
 }
 
-p {
-  line-height: 1.8;
+.intro h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 9vw, 55px);
+    line-height: 1.25;
+    color: #fff4e8;
+    text-shadow: 0 0 25px #a99bff66;
+}
+
+.intro p {
+    color: #c4c7d9;
+    font-size: 15px;
+    margin-top: 20px;
+    line-height: 1.8;
 }
 
 .btn {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 15px 27px;
-  border-radius: 40px;
-  font-size: 14px;
-  font-weight: 800;
-  border: none;
-  background: linear-gradient(135deg, #ffe6a4, #f3bb58);
-  color: #513716;
-  box-shadow: 0 6px 25px #f8c56c55;
-  transition: transform .2s;
+    position: relative;
+    z-index: 5;
+    margin-top: 35px;
+    padding: 14px 30px;
+    border: 1px solid #d9c5ff;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #8e79c9, #514b86);
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #a38bff44;
+    transition: .3s;
 }
 
 .btn:active {
-  transform: scale(.94);
+    transform: scale(.94);
 }
 
 .btn:disabled {
-  opacity: .6;
-  cursor: wait;
+    opacity: .6;
+    cursor: default;
 }
 
-/* ==================================
-   PAGE 1 - ENVELOPE
-================================== */
-
-#page1 {
-  color: #79545e;
-  background:
-    radial-gradient(circle at top, #fff7ed, transparent 65%),
-    linear-gradient(145deg, #f9e5df, #f3cbd7);
-}
-
-.envelope {
-  position: relative;
-  width: 245px;
-  height: 155px;
-  margin: 35px auto;
-  border-radius: 8px;
-  background: #d98fa3;
-  box-shadow: 0 18px 40px #85536640;
-}
-
-.envelope:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #f3c0ca;
-  clip-path: polygon(0 0, 100% 0, 50% 66%);
-  z-index: 2;
-}
-
-.envelope:after {
-  content: "♥";
-  position: absolute;
-  top: 65px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: white;
-  font-size: 35px;
-  z-index: 4;
-}
-
-.envelope-bottom {
-  position: absolute;
-  inset: 0;
-  background: #d98fa3;
-  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-  z-index: 3;
-}
-
-.flower {
-  position: absolute;
-  font-size: 34px;
-  animation: float 3s ease-in-out infinite;
-}
-
-.flower.one {
-  left: 4%;
-  top: 15%;
-}
-
-.flower.two {
-  right: 5%;
-  bottom: 15%;
-  animation-delay: 1s;
-}
-
-@keyframes float {
-  50% { transform: translateY(-12px) rotate(8deg); }
-}
-
-/* ==================================
-   PAGE 2 - DARK NIGHT SKY
-================================== */
+/* PAGE 2 - DARK ROOM */
 
 #page2 {
-  background: #01030a;
-  color: white;
-  isolation: isolate;
+    background: #02030a;
+    transition: background 2s ease;
 }
 
-.night-background {
-  position: absolute;
-  inset: 0;
-  background: #01030a;
-  z-index: 0;
+/* No white light on the left side.
+   The light appears as a soft ambient glow. */
+
+.room-light {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+        radial-gradient(ellipse at 50% 65%,
+        rgba(255, 190, 116, .32) 0%,
+        rgba(255, 166, 100, .15) 28%,
+        transparent 68%);
+    transition: opacity 3s ease;
+    pointer-events: none;
 }
 
-/* STARS - HIDDEN INITIALLY */
-
-.stars {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle, #fff 1px, transparent 1.8px),
-    radial-gradient(circle, #dceaff 1px, transparent 2px),
-    radial-gradient(circle, #fff 1px, transparent 2px),
-    radial-gradient(circle, #a9c9ff 1px, transparent 2px);
-  background-size: 75px 75px, 115px 115px, 170px 170px, 210px 210px;
-  background-position: 10px 20px, 45px 60px, 20px 90px, 80px 35px;
+#page2.lights-on .room-light {
+    opacity: 1;
 }
 
-.stars::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle, white 1.5px, transparent 3px),
-    radial-gradient(circle, #dceaff 2px, transparent 4px);
-  background-size: 145px 145px, 230px 230px;
-  background-position: 70px 35px, 120px 100px;
-  animation: twinkle 1.5s ease-in-out infinite alternate;
+.room-floor {
+    position: absolute;
+    width: 100%;
+    height: 25%;
+    bottom: 0;
+    background: linear-gradient(to top, #171324, transparent);
+    opacity: 0;
+    transition: opacity 2s ease;
 }
 
-@keyframes twinkle {
-  from { opacity: .15; }
-  to { opacity: 1; }
+#page2.lights-on .room-floor {
+    opacity: 1;
 }
 
-/* MOON - HIDDEN INITIALLY */
+/* SKY */
+
+.sky {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+        radial-gradient(ellipse at 50% 75%,
+        #192e50 0%,
+        #101c38 35%,
+        #090e21 70%,
+        #03040c 100%);
+    transition: opacity 3s ease;
+    pointer-events: none;
+}
+
+#page2.sky-visible .sky {
+    opacity: 1;
+}
+
+/* Moon */
 
 .moon {
-  position: absolute;
-  top: 10%;
-  right: 12%;
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0;
-  transform: scale(.3);
-  z-index: 2;
-  box-shadow:
-    0 0 15px 5px rgba(255,255,255,.8),
-    0 0 40px 15px rgba(220,235,255,.35);
-}
-
-.moon-glow {
-  position: absolute;
-  top: 1%;
-  right: -7%;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255,255,255,.3),
-    rgba(200,220,255,.14) 38%,
-    rgba(180,205,255,.04) 60%,
-    transparent 75%
-  );
-  opacity: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* MOON APPEARS AFTER BUTTON TAP */
-
-#page2.moon-appearing .moon {
-  animation: moonAppear 1.4s ease-out forwards;
-}
-
-#page2.moon-appearing .moon-glow {
-  animation: moonlightAppear 1.8s ease-out forwards;
-}
-
-@keyframes moonAppear {
-  0% {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%) scale(.5);
     opacity: 0;
-    transform: scale(.3);
-  }
-  65% {
+    background: radial-gradient(circle at 35% 35%, #fffde7, #f5e8b2 65%, #d8c68e);
+    box-shadow: 0 0 35px #fff4c4, 0 0 90px #e7d9a466;
+    transition: opacity 2.5s ease, transform 2.5s ease;
+    z-index: 2;
+}
+
+#page2.moon-visible .moon {
     opacity: 1;
-    transform: scale(1.15);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+    transform: translateX(-50%) scale(1);
 }
 
-@keyframes moonlightAppear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+/* Clouds */
 
-/* STARS APPEAR AFTER MOON */
-
-#page2.stars-appearing .stars {
-  animation: starsAppear 1.5s ease-out forwards;
-}
-
-@keyframes starsAppear {
-  from { opacity: 0; }
-  to { opacity: .95; }
-}
-
-/* WINDOW */
-
-.room-window {
-  position: absolute;
-  top: 9%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 130px;
-  height: 175px;
-  border: 5px solid #30364b;
-  border-radius: 5px;
-  background: #11192b;
-  box-shadow: 0 0 25px #000;
-  z-index: 1;
-  transition: box-shadow 3s, border-color 3s;
-}
-
-.room-window:before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 5px;
-  height: 100%;
-  background: #30364b;
-}
-
-.room-window:after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 5px;
-  background: #30364b;
-}
-
-/* SECOND PAGE TEXT */
-
-.dark-content {
-  position: relative;
-  z-index: 5;
-  width: min(100%, 400px);
-  margin-top: 140px;
-  transition: opacity 1s ease;
-}
-
-.dark-content .shhh {
-  color: #e8d49d;
-  font-family: Georgia, serif;
-  font-size: 22px;
-  font-style: italic;
-  margin-bottom: 14px;
-}
-
-.dark-content h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(30px, 8vw, 40px);
-  font-weight: 500;
-  line-height: 1.22;
-}
-
-.dark-content p {
-  color: #aeb0c1;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-.dark-content .btn {
-  margin-top: 23px;
-  font-size: 13px;
-  padding: 14px 29px;
-}
-
-/* ==================================
-   PAGE 2 - WHITE LIGHT REVEAL
-================================== */
-
-/* White light covers the complete screen */
-
-.light-wash {
-  position: absolute;
-  z-index: 9;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(
-      ellipse at 8% 8%,
-      rgba(255,255,255,1) 0%,
-      rgba(255,255,255,.98) 22%,
-      rgba(245,248,255,.92) 48%,
-      rgba(255,255,255,1) 100%
-    );
-}
-
-/* Wide white rays */
-
-.light-beams {
-  position: absolute;
-  z-index: 7;
-  pointer-events: none;
-  width: 180vmax;
-  height: 180vmax;
-  left: 7%;
-  top: 8%;
-  transform-origin: 0 0;
-  transform: rotate(20deg) scale(.4);
-  opacity: 0;
-  background: repeating-conic-gradient(
-    from 0deg at 0% 0%,
-    rgba(255,255,255,.65) 0deg 5deg,
-    transparent 5deg 17deg
-  );
-  filter: blur(24px);
-}
-
-/* Bright white light source */
-
-.sun-source {
-  position: absolute;
-  z-index: 8;
-  left: 7%;
-  top: 8%;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  background: #fff;
-  box-shadow:
-    0 0 45px 25px rgba(255,255,255,.95),
-    0 0 100px 65px rgba(255,255,255,.8),
-    0 0 180px 100px rgba(230,240,255,.65);
-}
-
-/* Hide night sky while white light takes over */
-
-#page2.lighting .stars,
-#page2.lighting .moon,
-#page2.lighting .moon-glow {
-  animation: none;
-  opacity: 0;
-}
-
-#page2.lighting .room-window {
-  border-color: #fff;
-  box-shadow:
-    0 0 45px 20px rgba(255,255,255,.9),
-    0 0 120px 50px rgba(255,255,255,.7);
-}
-
-#page2.lighting .light-wash {
-  animation: whiteRoomReveal 4s ease-in-out forwards;
-}
-
-#page2.lighting .light-beams {
-  animation: beamsEnter 4s ease-in-out forwards;
-}
-
-#page2.lighting .sun-source {
-  animation: sourceGlow 4s ease-in-out forwards;
-}
-
-#page2.lighting .dark-content {
-  opacity: 0;
-}
-
-@keyframes whiteRoomReveal {
-  0% { opacity: 0; }
-  15% { opacity: .12; }
-  35% { opacity: .3; }
-  60% { opacity: .65; }
-  85% { opacity: .9; }
-  100% { opacity: 1; }
-}
-
-@keyframes beamsEnter {
-  0% {
+.cloud {
+    position: absolute;
+    width: 180px;
+    height: 35px;
+    border-radius: 50%;
+    background: #607a9d;
+    filter: blur(20px);
     opacity: 0;
-    transform: rotate(20deg) scale(.4);
-  }
-  30% { opacity: .18; }
-  65% {
-    opacity: .4;
-    transform: rotate(20deg) scale(.9);
-  }
-  100% {
-    opacity: .6;
-    transform: rotate(20deg) scale(1.15);
-  }
+    transition: opacity 3s ease;
 }
 
-@keyframes sourceGlow {
-  0% {
+.cloud.one {
+    top: 32%;
+    left: -30px;
+}
+
+.cloud.two {
+    top: 43%;
+    right: -40px;
+}
+
+#page2.sky-visible .cloud {
+    opacity: .18;
+}
+
+/* Page 2 text */
+
+.lights-content {
+    position: relative;
+    z-index: 5;
+    max-width: 420px;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.lights-content h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 8vw, 44px);
+    color: #fff1d9;
+    line-height: 1.3;
+}
+
+.lights-content p {
+    margin-top: 17px;
+    color: #d0c9d9;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+#page2.lights-on .lights-content {
+    transform: translateY(15px);
+}
+
+#page2.showing-sky .lights-content {
     opacity: 0;
-    transform: scale(.35);
-  }
-  30% {
-    opacity: .7;
-    transform: scale(.8);
-  }
-  65% {
-    opacity: .9;
-    transform: scale(1.2);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.5);
-  }
+    pointer-events: none;
 }
 
-/* ==================================
-   PAGE 3 - BIRTHDAY INVITATION
-================================== */
+/* Fireworks canvas */
+
+#fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* PAGE 3 */
 
 #page3 {
-  color: #493445;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #fff9ed 0px,
-      #fff9ed 27px,
-      #f5e8ed 27px,
-      #f5e8ed 54px
-    );
+    background:
+        radial-gradient(ellipse at center,
+        #243557 0%,
+        #101a32 45%,
+        #050713 100%);
 }
 
-.invite-card {
-  width: min(100%, 440px);
-  padding: 30px 20px;
-  background: #fffaf0ed;
-  border: 1px solid white;
-  border-radius: 12px;
-  box-shadow: 0 15px 45px #72505a28;
+.page3-content {
+    position: relative;
+    z-index: 3;
+    max-width: 460px;
+    animation: fadeUp 1.5s ease;
 }
 
-.bunting {
-  font-size: 28px;
-  margin-bottom: 18px;
+.page3-content .cake {
+    font-size: 75px;
+    margin-bottom: 20px;
+    animation: cakeFloat 3s ease-in-out infinite;
 }
 
-.invite-card h1 {
-  font-family: Georgia, serif;
-  font-size: 36px;
-  font-weight: 500;
-  margin: 15px 0;
+.page3-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 9vw, 55px);
+    color: #ffe5b8;
+    line-height: 1.2;
+    text-shadow: 0 0 25px #ffca8a55;
 }
 
-.invite-card h2 {
-  color: #d45d83;
-  font-family: Georgia, serif;
-  font-size: 32px;
-  font-style: italic;
+.page3-content h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #e5d5ff;
+    margin-top: 18px;
 }
 
-.invite-card .date {
-  margin-top: 20px;
-  font-size: 13px;
-  letter-spacing: 2px;
+.page3-content p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #d6d8e8;
+    margin-top: 20px;
 }
 
-.invite-card .btn {
-  background: #e96991;
-  color: white;
+.page3-content .friendship {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #e9c9ff;
+    letter-spacing: 2px;
 }
 
-/* ==================================
-   PAGE 4 - CAKE
-================================== */
+/* Animations */
 
-#page4 {
-  background: linear-gradient(145deg, #17172f, #43284d, #141a2d);
-  color: white;
-}
-
-.cake {
-  font-size: 110px;
-  margin: 25px 0;
-  animation: cakeFloat 2.5s ease-in-out infinite;
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes cakeFloat {
-  50% { transform: translateY(-12px); }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
-/* ==================================
-   PAGE 5 - CLOSE YOUR EYES
-================================== */
+/* Responsive */
 
-#page5 {
-  background: linear-gradient(145deg, #12192e, #3a2c50);
-  color: white;
-}
+@media(max-width: 480px) {
+    .moon {
+        width: 85px;
+        height: 85px;
+    }
 
-.big-emoji {
-  font-size: 85px;
-  margin-bottom: 25px;
-  animation: float 2.5s infinite;
-}
-
-/* ==================================
-   PAGE 6 - TEDDY
-================================== */
-
-#page6 {
-  background: linear-gradient(145deg, #ffe9d9, #f3c8d5);
-  color: #714c57;
-}
-
-.teddy {
-  font-size: 120px;
-  margin: 20px 0;
-  animation: teddyDance 2s infinite;
-}
-
-@keyframes teddyDance {
-  0%,100% { transform: rotate(-5deg); }
-  50% { transform: rotate(5deg); }
-}
-
-/* ==================================
-   PAGE 7 - PHOTO MEMORIES
-================================== */
-
-#page7 {
-  background: linear-gradient(145deg, #e9d9cc, #f5d8e1);
-  color: #654953;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin: 22px 0;
-}
-
-.photo {
-  padding: 8px 8px 20px;
-  background: white;
-  box-shadow: 0 8px 20px #684d532d;
-  transform: rotate(-3deg);
-}
-
-.photo:nth-child(even) {
-  transform: rotate(3deg);
-}
-
-.photo img,
-.photo .placeholder {
-  width: 100%;
-  height: 125px;
-  display: block;
-  object-fit: cover;
-}
-
-.photo span {
-  display: block;
-  font-size: 12px;
-  font-style: italic;
-  margin-top: 8px;
-}
-
-/* ==================================
-   PAGE 8 - FRIENDSHIP LETTER
-================================== */
-
-#page8 {
-  background: linear-gradient(145deg, #fff0e1, #f4cbd7);
-  color: #67444e;
-}
-
-.letter {
-  background: #fffaf2;
-  padding: 28px 23px;
-  border-radius: 10px;
-  box-shadow: 0 15px 40px #714b5030;
-  text-align: left;
-  line-height: 1.85;
-}
-
-.letter h1 {
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 30px;
-}
-
-.signature {
-  text-align: right;
-  margin-top: 20px;
-  font-style: italic;
-}
-
-/* FALLING DECORATIONS */
-
-.petal {
-  position: fixed;
-  top: -35px;
-  z-index: 20;
-  pointer-events: none;
-  animation: fall linear forwards;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(450deg);
-    opacity: 0;
-  }
-}
-
-@media(max-height: 700px) {
-  .room-window {
-    height: 130px;
-  }
-
-  .dark-content {
-    margin-top: 110px;
-  }
-
-  .photo img,
-  .photo .placeholder {
-    height: 90px;
-  }
-
-  .invite-card {
-    padding: 20px 15px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  .stars::after,
-  .cake,
-  .teddy,
-  .flower {
-    animation-duration: 8s;
-  }
+    .btn {
+        padding: 13px 25px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE 1: ENVELOPE -->
+<!-- PAGE 1 -->
 
-<section class="scene active" id="page1">
-  <div class="content">
-    <div class="eyebrow">A little something for you</div>
+<section class="page active" id="page1">
 
-    <div class="envelope">
-      <div class="envelope-bottom"></div>
+    <div class="stars"></div>
+
+    <div class="intro">
+        <div class="small-text">A little surprise for you</div>
+
+        <h1>Something Special Is Waiting ✨</h1>
+
+        <p>
+            Sometimes the simplest moments become
+            the most beautiful memories.
+            Ready for a little surprise?
+        </p>
+
+        <button class="btn" onclick="goToLightsPage()">
+            Open Your Surprise ✨
+        </button>
     </div>
 
-    <div class="flower one">🌸</div>
-    <div class="flower two">🌷</div>
-
-    <h1 style="font-family:Georgia,serif;">Hey, you! 💌</h1>
-
-    <p style="margin-top:15px;">
-      I've prepared something special.<br>
-      Are you ready to open it?
-    </p>
-
-    <button class="btn" onclick="beginSurprise()">
-      OPEN YOUR SURPRISE ✨
-    </button>
-  </div>
 </section>
 
-<!-- PAGE 2: DARK SKY, MOON, STARS AND WHITE LIGHT -->
 
-<section class="scene" id="page2">
+<!-- PAGE 2 -->
 
-  <div class="night-background"></div>
+<section class="page" id="page2">
 
-  <div class="moon-glow"></div>
-  <div class="moon"></div>
+    <div class="stars"></div>
 
-  <div class="stars"></div>
+    <div class="room-light"></div>
+    <div class="room-floor"></div>
 
-  <div class="room-window"></div>
+    <div class="sky"></div>
 
-  <div class="sun-source"></div>
-  <div class="light-beams"></div>
-  <div class="light-wash"></div>
+    <div class="moon"></div>
 
-  <div class="dark-content">
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
 
-    <div class="shhh">Shhh...</div>
+    <canvas id="fireworks"></canvas>
 
-    <h1>The room is<br>waiting for you.</h1>
+    <div class="lights-content" id="lightsContent">
 
-    <p>Someone left the lights off on purpose.</p>
+        <div class="small-text">A magical moment</div>
 
-    <button class="btn" id="lightButton" onclick="turnOnLights()">
-      Turn on the lights
-    </button>
+        <h2>Oye, Turn On The Lights! 💡</h2>
 
-  </div>
+        <p>
+            It's a little too dark here...
+            Let's make this moment beautiful.
+        </p>
 
-</section>
+        <button class="btn" id="lightsButton" onclick="startMagic()">
+            Turn On The Lights ✨
+        </button>
 
-<!-- PAGE 3: BIRTHDAY INVITATION -->
-
-<section class="scene" id="page3">
-  <div class="content invite-card">
-
-    <div class="bunting">🎈 🎀 🎈</div>
-
-    <div class="eyebrow" style="color:#d45d83;">
-      Guess who's having a birthday?
     </div>
 
-    <h1>Happy Birthday,</h1>
-    <h2>Beautiful Soul ✨</h2>
-
-    <div class="date">A DAY FULL OF HAPPINESS</div>
-
-    <p style="margin-top:22px;">
-      Today is all about you!<br>
-      Get ready for smiles, surprises and
-      unforgettable memories.
-    </p>
-
-    <div style="font-size:42px;margin-top:20px;">
-      🌷 🎂 🌷
-    </div>
-
-    <button class="btn" onclick="goToPage(4)">
-      There's more! 💗
-    </button>
-
-  </div>
 </section>
 
-<!-- PAGE 4: CAKE -->
 
-<section class="scene" id="page4">
-  <div class="content">
+<!-- PAGE 3 -->
 
-    <div class="eyebrow">The celebration begins</div>
+<section class="page" id="page3">
 
-    <h1>Make a Wish! 🎂</h1>
+    <div class="stars"></div>
 
-    <div class="cake">🎂</div>
+    <div class="page3-content">
 
-    <p>
-      Close your eyes and make your
-      most beautiful wish.
-    </p>
+        <div class="cake">🎂</div>
 
-    <button class="btn" onclick="goToPage(5)">
-      NEXT SURPRISE ✨
-    </button>
+        <h1>Happy Birthday!</h1>
 
-  </div>
-</section>
+        <h2>To Someone Truly Special 💜</h2>
 
-<!-- PAGE 5: CLOSE YOUR EYES -->
+        <p>
+            May your days be filled with happiness,
+            your heart with beautiful memories,
+            and your life with countless reasons to smile.
+            <br><br>
+            Keep shining, keep smiling, and never
+            stop being the wonderful person you are.
+        </p>
 
-<section class="scene" id="page5">
-  <div class="content">
-
-    <div class="big-emoji">🙈</div>
-
-    <h1>Wait a second!</h1>
-
-    <p>
-      Keep your eyes closed...<br>
-      Something cute is coming!
-    </p>
-
-    <button class="btn" onclick="goToPage(6)">
-      I'M READY! 💗
-    </button>
-
-  </div>
-</section>
-
-<!-- PAGE 6: TEDDY -->
-
-<section class="scene" id="page6">
-  <div class="content">
-
-    <div class="eyebrow">A little friend for you</div>
-
-    <div class="teddy">🧸</div>
-
-    <h1>Happy Birthday! 🎉</h1>
-
-    <p>
-      May your days be filled with laughter,
-      your heart with happiness and your life
-      with countless reasons to smile.
-    </p>
-
-    <button class="btn" onclick="goToPage(7)">
-      SEE OUR MEMORIES 📸
-    </button>
-
-  </div>
-</section>
-
-<!-- PAGE 7: PHOTO MEMORIES -->
-
-<section class="scene" id="page7">
-  <div class="content">
-
-    <div class="eyebrow">Little memory corner</div>
-
-    <h1 style="font-size:32px;">
-      Memories & Smiles 📷
-    </h1>
-
-    <div class="gallery">
-
-      <div class="photo">
-        <img src="https://files.catbox.moe/10peuo.jpg" alt="Memory one">
-        <span>A lovely memory</span>
-      </div>
-
-      <div class="photo">
-        <img src="https://files.catbox.moe/qch7au.png" alt="Memory two">
-        <span>Good times</span>
-      </div>
-
-      <div class="photo">
-        <img src="https://files.catbox.moe/10peuo.jpg" alt="Memory three">
-        <span>Keep smiling</span>
-      </div>
-
-      <div class="photo">
-        <div class="placeholder" style="display:grid;place-items:center;font-size:50px;">
-          🌸
+        <div class="friendship">
+            A LITTLE WISH FROM YOUR FRIEND ✨
         </div>
-        <span>More memories ahead</span>
-      </div>
 
     </div>
 
-    <button class="btn" onclick="goToPage(8)">
-      ONE LAST THING 💌
-    </button>
-
-  </div>
 </section>
 
-<!-- PAGE 8: FRIENDSHIP LETTER -->
-
-<section class="scene" id="page8">
-  <div class="content">
-
-    <div class="letter">
-
-      <h1>A Little Message 💗</h1>
-
-      <p>
-        Hey!
-        <br><br>
-
-        I just want to say that you are an amazing person.
-        Keep being the cheerful, funny and wonderful person
-        you are.
-        <br><br>
-
-        I hope this new year brings you beautiful
-        opportunities, exciting adventures and countless
-        reasons to smile.
-        <br><br>
-
-        Thank you for being such a wonderful friend.
-        <br><br>
-
-        Keep smiling and keep shining! 🌟
-      </p>
-
-      <div class="signature">
-        With lots of best wishes,<br>
-        Your Friend ❤️
-      </div>
-
-    </div>
-
-    <button class="btn" onclick="restartExperience()">
-      WATCH AGAIN 🔄
-    </button>
-
-  </div>
-</section>
-
-<!-- MUSIC -->
-
-<audio id="birthdayMusic" loop preload="auto">
-  <source src="https://files.catbox.moe/f6o9vc.mp3" type="audio/mpeg">
-</audio>
 
 <script>
 
-let lightsStarted = false;
-let petalTimer = null;
-let animationTimers = [];
+/* PAGE NAVIGATION */
 
-function clearAnimationTimers() {
-  animationTimers.forEach(timer => clearTimeout(timer));
-  animationTimers = [];
+function showPage(pageId) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
 }
 
-function showPage(number) {
-
-  document.querySelectorAll(".scene").forEach(scene => {
-    scene.classList.remove("active");
-  });
-
-  const nextPage = document.getElementById("page" + number);
-
-  if (nextPage) {
-    nextPage.classList.add("active");
-  }
-
-  if (number === 8) {
-    createPetals();
-  } else {
-    stopPetals();
-  }
+function goToLightsPage() {
+    showPage('page2');
 }
 
-function beginSurprise() {
 
-  const music = document.getElementById("birthdayMusic");
+/* LIGHTS → MOON + SKY → FIREWORKS → PAGE 3 */
 
-  music.volume = 0.65;
-  music.play().catch(() => {});
+let magicStarted = false;
 
-  resetPageTwo();
-  showPage(2);
+function startMagic() {
+
+    if (magicStarted) return;
+
+    magicStarted = true;
+
+    const page = document.getElementById('page2');
+    const button = document.getElementById('lightsButton');
+
+    button.disabled = true;
+    button.textContent = 'Let the magic begin... ✨';
+
+    // STEP 1: Room lights turn on
+    page.classList.add('lights-on');
+
+    // STEP 2: Moon and complete sky appear TOGETHER
+    setTimeout(() => {
+
+        page.classList.add('showing-sky');
+        page.classList.add('sky-visible');
+        page.classList.add('moon-visible');
+
+    }, 2200);
+
+    // STEP 3: Fireworks start after moon and sky appear
+    setTimeout(() => {
+
+        startFireworks();
+
+    }, 5500);
+
+    // STEP 4: Third page opens after fireworks
+    setTimeout(() => {
+
+        showPage('page3');
+
+        stopFireworks();
+
+    }, 10500);
+
 }
 
-/* RESET PAGE 2 FOR REPLAY */
 
-function resetPageTwo() {
+/* FIREWORKS ANIMATION */
 
-  clearAnimationTimers();
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
 
-  const page = document.getElementById("page2");
-  const button = document.getElementById("lightButton");
+let particles = [];
+let fireworksRunning = false;
+let animationFrame;
 
-  page.classList.remove(
-    "moon-appearing",
-    "stars-appearing",
-    "lighting"
-  );
+function resizeCanvas() {
 
-  lightsStarted = false;
-  button.disabled = false;
+    const rect = canvas.getBoundingClientRect();
 
-  button.textContent = "Turn on the lights";
-}
+    canvas.width = rect.width * window.devicePixelRatio;
+    canvas.height = rect.height * window.devicePixelRatio;
 
-/* EXACT LIGHT ANIMATION SEQUENCE */
-
-function turnOnLights() {
-
-  if (lightsStarted) return;
-
-  lightsStarted = true;
-
-  const page = document.getElementById("page2");
-  const button = document.getElementById("lightButton");
-
-  button.disabled = true;
-  button.textContent = "Wait for the magic... ✨";
-
-  /*
-    STEP 1:
-    Moon appears immediately after tapping.
-  */
-
-  page.classList.add("moon-appearing");
-
-  /*
-    STEP 2:
-    Stars appear after the moon starts appearing.
-  */
-
-  animationTimers.push(setTimeout(() => {
-    page.classList.add("stars-appearing");
-  }, 1400));
-
-  /*
-    STEP 3:
-    White light spreads across the whole screen.
-  */
-
-  animationTimers.push(setTimeout(() => {
-    page.classList.add("lighting");
-  }, 3400));
-
-  /*
-    STEP 4:
-    After the white light reveal finishes,
-    open the birthday invitation page.
-  */
-
-  animationTimers.push(setTimeout(() => {
-
-    page.classList.remove(
-      "moon-appearing",
-      "stars-appearing",
-      "lighting"
+    ctx.setTransform(
+        window.devicePixelRatio, 0,
+        0, window.devicePixelRatio, 0, 0
     );
-
-    showPage(3);
-
-    lightsStarted = false;
-    button.disabled = false;
-
-    button.textContent = "Turn on the lights";
-
-  }, 7600));
 }
 
-function goToPage(number) {
-  showPage(number);
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+
+class Particle {
+
+    constructor(x, y, color, angle, speed) {
+
+        this.x = x;
+        this.y = y;
+
+        this.color = color;
+
+        this.angle = angle;
+        this.speed = speed;
+
+        this.alpha = 1;
+        this.gravity = 0.045;
+
+        this.friction = 0.985;
+
+        this.size = Math.random() * 2 + 1;
+    }
+
+    update() {
+
+        this.speed *= this.friction;
+
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
+
+        this.y += this.gravity;
+
+        this.alpha -= 0.009;
+    }
+
+    draw() {
+
+        ctx.globalAlpha = Math.max(0, this.alpha);
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = this.color;
+        ctx.fill();
+
+        ctx.globalAlpha = 1;
+    }
 }
 
-function createPetals() {
 
-  stopPetals();
+function explode(x, y) {
 
-  petalTimer = setInterval(() => {
-
-    const petal = document.createElement("div");
-
-    petal.className = "petal";
-
-    petal.textContent = ["🌸", "🌷", "✨", "💗"][
-      Math.floor(Math.random() * 4)
+    const colors = [
+        '#ffcf70',
+        '#ff7d9b',
+        '#a88bff',
+        '#80eaff',
+        '#ffffff',
+        '#ffae65'
     ];
 
-    petal.style.left = Math.random() * 100 + "vw";
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
 
-    petal.style.fontSize =
-      (15 + Math.random() * 15) + "px";
+    const count = 75;
 
-    petal.style.animationDuration =
-      (4 + Math.random() * 4) + "s";
+    for (let i = 0; i < count; i++) {
 
-    document.body.appendChild(petal);
+        const angle =
+            (Math.PI * 2 * i) / count;
 
-    setTimeout(() => petal.remove(), 8500);
+        const speed =
+            Math.random() * 4 + 1.5;
 
-  }, 450);
+        particles.push(
+            new Particle(x, y, color, angle, speed)
+        );
+    }
 }
 
-function stopPetals() {
 
-  if (petalTimer) {
-    clearInterval(petalTimer);
-    petalTimer = null;
-  }
+function randomExplosion() {
 
-  document.querySelectorAll(".petal").forEach(petal => {
-    petal.remove();
-  });
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    const x = Math.random() * width * 0.8 + width * 0.1;
+    const y = Math.random() * height * 0.42 + height * 0.08;
+
+    explode(x, y);
 }
 
-function restartExperience() {
 
-  clearAnimationTimers();
+function animateFireworks() {
 
-  lightsStarted = false;
+    if (!fireworksRunning) return;
 
-  resetPageTwo();
+    ctx.clearRect(
+        0, 0,
+        canvas.clientWidth,
+        canvas.clientHeight
+    );
 
-  const music = document.getElementById("birthdayMusic");
+    if (Math.random() < 0.045) {
+        randomExplosion();
+    }
 
-  music.pause();
-  music.currentTime = 0;
+    particles.forEach((particle, index) => {
 
-  showPage(1);
+        particle.update();
+        particle.draw();
+
+        if (particle.alpha <= 0) {
+            particles.splice(index, 1);
+        }
+
+    });
+
+    animationFrame =
+        requestAnimationFrame(animateFireworks);
+}
+
+
+function startFireworks() {
+
+    fireworksRunning = true;
+
+    resizeCanvas();
+
+    // Initial fireworks burst
+    randomExplosion();
+    randomExplosion();
+
+    animateFireworks();
+
+}
+
+
+function stopFireworks() {
+
+    fireworksRunning = false;
+
+    cancelAnimationFrame(animationFrame);
+
+    particles = [];
+
+    ctx.clearRect(
+        0, 0,
+        canvas.clientWidth,
+        canvas.clientHeight
+    );
 }
 
 </script>
