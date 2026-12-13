@@ -45,7 +45,7 @@ body {
     pointer-events: auto;
 }
 
-/* BACKGROUND STARS */
+/* STARS */
 
 .stars {
     position: absolute;
@@ -104,9 +104,11 @@ body {
     line-height: 1.8;
 }
 
+/* BUTTON */
+
 .btn {
     position: relative;
-    z-index: 5;
+    z-index: 10;
     margin-top: 35px;
     padding: 14px 30px;
     border: 1px solid #d9c5ff;
@@ -129,39 +131,55 @@ body {
     cursor: default;
 }
 
-/* PAGE 2 - DARK ROOM */
+/* =================================
+   PAGE 2 - DARK ROOM
+================================= */
 
 #page2 {
     background: #02030a;
-    transition: background 2s ease;
 }
 
-/* No white light on the left side.
-   The light appears as a soft ambient glow. */
+/* WARM LIGHT EFFECT */
 
 .room-light {
     position: absolute;
     inset: 0;
+    z-index: 1;
     opacity: 0;
-    background:
-        radial-gradient(ellipse at 50% 65%,
-        rgba(255, 190, 116, .32) 0%,
-        rgba(255, 166, 100, .15) 28%,
-        transparent 68%);
-    transition: opacity 3s ease;
     pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            rgba(255, 218, 158, .36) 0%,
+            rgba(255, 181, 111, .22) 22%,
+            rgba(255, 154, 93, .10) 45%,
+            transparent 72%
+        );
+
+    transition: opacity 3s ease;
 }
 
 #page2.lights-on .room-light {
     opacity: 1;
 }
 
+/* FLOOR LIGHT */
+
 .room-floor {
     position: absolute;
-    width: 100%;
-    height: 25%;
     bottom: 0;
-    background: linear-gradient(to top, #171324, transparent);
+    width: 100%;
+    height: 28%;
+    z-index: 2;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(75, 54, 67, .38),
+            transparent
+        );
+
     opacity: 0;
     transition: opacity 2s ease;
 }
@@ -170,41 +188,106 @@ body {
     opacity: 1;
 }
 
-/* SKY */
+/* =================================
+   REAL SKY BACKGROUND IMAGE
+================================= */
 
 .sky {
     position: absolute;
     inset: 0;
+    z-index: 3;
+
     opacity: 0;
-    background:
-        radial-gradient(ellipse at 50% 75%,
-        #192e50 0%,
-        #101c38 35%,
-        #090e21 70%,
-        #03040c 100%);
-    transition: opacity 3s ease;
+    overflow: hidden;
     pointer-events: none;
+
+    background: #071326;
+
+    transition: opacity 3s ease;
 }
+
+.sky-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+
+    filter: brightness(.72) saturate(1.18);
+}
+
+/* Dark cinematic overlay */
+
+.sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(3, 7, 22, .20),
+            rgba(8, 18, 43, .12) 50%,
+            rgba(2, 5, 16, .58)
+        );
+}
+
+/* Show actual sky image */
 
 #page2.sky-visible .sky {
     opacity: 1;
 }
 
-/* Moon */
+/* STARS OVER THE SKY */
+
+#page2 > .stars {
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 3s ease;
+}
+
+#page2.sky-visible > .stars {
+    opacity: .85;
+}
+
+/* =================================
+   MOON
+================================= */
 
 .moon {
     position: absolute;
+    z-index: 5;
+
     width: 105px;
     height: 105px;
+
     border-radius: 50%;
+
     top: 12%;
     left: 50%;
+
     transform: translateX(-50%) scale(.5);
     opacity: 0;
-    background: radial-gradient(circle at 35% 35%, #fffde7, #f5e8b2 65%, #d8c68e);
-    box-shadow: 0 0 35px #fff4c4, 0 0 90px #e7d9a466;
-    transition: opacity 2.5s ease, transform 2.5s ease;
-    z-index: 2;
+
+    background:
+        radial-gradient(
+            circle at 35% 35%,
+            #fffde7,
+            #f5e8b2 65%,
+            #d8c68e
+        );
+
+    box-shadow:
+        0 0 35px #fff4c4,
+        0 0 90px #e7d9a466,
+        0 0 150px #fff2bd33;
+
+    transition:
+        opacity 2.5s ease,
+        transform 2.5s ease;
 }
 
 #page2.moon-visible .moon {
@@ -212,16 +295,21 @@ body {
     transform: translateX(-50%) scale(1);
 }
 
-/* Clouds */
+/* CLOUDS */
 
 .cloud {
     position: absolute;
+    z-index: 5;
+
     width: 180px;
     height: 35px;
+
     border-radius: 50%;
-    background: #607a9d;
-    filter: blur(20px);
+    background: #8199bb;
+
+    filter: blur(25px);
     opacity: 0;
+
     transition: opacity 3s ease;
 }
 
@@ -236,16 +324,20 @@ body {
 }
 
 #page2.sky-visible .cloud {
-    opacity: .18;
+    opacity: .20;
 }
 
-/* Page 2 text */
+/* PAGE 2 TEXT */
 
 .lights-content {
     position: relative;
-    z-index: 5;
+    z-index: 9;
+
     max-width: 420px;
-    transition: opacity 1s ease, transform 1s ease;
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
 }
 
 .lights-content h2 {
@@ -271,25 +363,31 @@ body {
     pointer-events: none;
 }
 
-/* Fireworks canvas */
+/* FIREWORKS */
 
 #fireworks {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     pointer-events: none;
-    z-index: 4;
+    z-index: 8;
 }
 
-/* PAGE 3 */
+/* =================================
+   PAGE 3
+================================= */
 
 #page3 {
     background:
-        radial-gradient(ellipse at center,
-        #243557 0%,
-        #101a32 45%,
-        #050713 100%);
+        radial-gradient(
+            ellipse at center,
+            #243557 0%,
+            #101a32 45%,
+            #050713 100%
+        );
 }
 
 .page3-content {
@@ -334,13 +432,14 @@ body {
     letter-spacing: 2px;
 }
 
-/* Animations */
+/* ANIMATIONS */
 
 @keyframes fadeUp {
     from {
         opacity: 0;
         transform: translateY(35px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -348,11 +447,16 @@ body {
 }
 
 @keyframes cakeFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
 }
 
-/* Responsive */
+/* RESPONSIVE */
 
 @media(max-width: 480px) {
     .moon {
@@ -369,16 +473,23 @@ body {
 
 <body>
 
-<!-- PAGE 1 -->
+<!-- =================================
+     PAGE 1
+================================= -->
 
 <section class="page active" id="page1">
 
     <div class="stars"></div>
 
     <div class="intro">
-        <div class="small-text">A little surprise for you</div>
 
-        <h1>Something Special Is Waiting ✨</h1>
+        <div class="small-text">
+            A little surprise for you
+        </div>
+
+        <h1>
+            Something Special Is Waiting ✨
+        </h1>
 
         <p>
             Sometimes the simplest moments become
@@ -389,41 +500,66 @@ body {
         <button class="btn" onclick="goToLightsPage()">
             Open Your Surprise ✨
         </button>
+
     </div>
 
 </section>
 
 
-<!-- PAGE 2 -->
+<!-- =================================
+     PAGE 2
+================================= -->
 
 <section class="page" id="page2">
 
     <div class="stars"></div>
 
+    <!-- Warm room lighting -->
     <div class="room-light"></div>
     <div class="room-floor"></div>
 
-    <div class="sky"></div>
+    <!-- ACTUAL SKY IMAGE -->
+    <div class="sky">
 
+        <img
+            class="sky-photo"
+            src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1920&q=90"
+            alt="Beautiful starry night sky"
+        >
+
+    </div>
+
+    <!-- Moon -->
     <div class="moon"></div>
 
+    <!-- Clouds -->
     <div class="cloud one"></div>
     <div class="cloud two"></div>
 
+    <!-- Fireworks -->
     <canvas id="fireworks"></canvas>
 
+    <!-- Text -->
     <div class="lights-content" id="lightsContent">
 
-        <div class="small-text">A magical moment</div>
+        <div class="small-text">
+            A magical moment
+        </div>
 
-        <h2>Oye, Turn On The Lights! 💡</h2>
+        <h2>
+            Oye, Turn On The Lights! 💡
+        </h2>
 
         <p>
             It's a little too dark here...
             Let's make this moment beautiful.
         </p>
 
-        <button class="btn" id="lightsButton" onclick="startMagic()">
+        <button
+            class="btn"
+            id="lightsButton"
+            onclick="startMagic()"
+        >
             Turn On The Lights ✨
         </button>
 
@@ -432,7 +568,9 @@ body {
 </section>
 
 
-<!-- PAGE 3 -->
+<!-- =================================
+     PAGE 3
+================================= -->
 
 <section class="page" id="page3">
 
@@ -450,7 +588,9 @@ body {
             May your days be filled with happiness,
             your heart with beautiful memories,
             and your life with countless reasons to smile.
+
             <br><br>
+
             Keep shining, keep smiling, and never
             stop being the wonderful person you are.
         </p>
@@ -466,7 +606,9 @@ body {
 
 <script>
 
-/* PAGE NAVIGATION */
+/* =================================
+   PAGE NAVIGATION
+================================= */
 
 function showPage(pageId) {
 
@@ -482,7 +624,31 @@ function goToLightsPage() {
 }
 
 
-/* LIGHTS → MOON + SKY → FIREWORKS → PAGE 3 */
+/* =================================
+   PRELOAD SKY IMAGE
+================================= */
+
+const skyImage = new Image();
+
+skyImage.src =
+    "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1920&q=90";
+
+// Wait for the image to load before starting the sky transition.
+let skyReady = false;
+
+skyImage.onload = () => {
+    skyReady = true;
+};
+
+skyImage.onerror = () => {
+    console.warn("Sky image could not load. Check internet connection.");
+};
+
+
+/* =================================
+   LIGHTS → SKY + MOON → FIREWORKS
+   → THIRD PAGE
+================================= */
 
 let magicStarted = false;
 
@@ -498,38 +664,67 @@ function startMagic() {
     button.disabled = true;
     button.textContent = 'Let the magic begin... ✨';
 
-    // STEP 1: Room lights turn on
+    /*
+       STEP 1
+       Warm lights turn on.
+       Keep the background dark initially.
+    */
+
     page.classList.add('lights-on');
 
-    // STEP 2: Moon and complete sky appear TOGETHER
+
+    /*
+       STEP 2
+       Wait 2.2 seconds.
+       Show the actual sky background and moon
+       at exactly the same time.
+    */
+
     setTimeout(() => {
 
         page.classList.add('showing-sky');
+
+        // Sky photo appears
         page.classList.add('sky-visible');
+
+        // Moon appears simultaneously
         page.classList.add('moon-visible');
 
     }, 2200);
 
-    // STEP 3: Fireworks start after moon and sky appear
+
+    /*
+       STEP 3
+       Let the sky become visible first.
+       Then fireworks begin.
+    */
+
     setTimeout(() => {
 
         startFireworks();
 
-    }, 5500);
+    }, 5700);
 
-    // STEP 4: Third page opens after fireworks
+
+    /*
+       STEP 4
+       Fireworks continue before page 3 opens.
+    */
+
     setTimeout(() => {
-
-        showPage('page3');
 
         stopFireworks();
 
-    }, 10500);
+        showPage('page3');
+
+    }, 11500);
 
 }
 
 
-/* FIREWORKS ANIMATION */
+/* =================================
+   FIREWORKS ANIMATION
+================================= */
 
 const canvas = document.getElementById('fireworks');
 const ctx = canvas.getContext('2d');
@@ -538,22 +733,25 @@ let particles = [];
 let fireworksRunning = false;
 let animationFrame;
 
+
 function resizeCanvas() {
 
     const rect = canvas.getBoundingClientRect();
 
-    canvas.width = rect.width * window.devicePixelRatio;
-    canvas.height = rect.height * window.devicePixelRatio;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    ctx.setTransform(
-        window.devicePixelRatio, 0,
-        0, window.devicePixelRatio, 0, 0
-    );
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
 window.addEventListener('resize', resizeCanvas);
+
 resizeCanvas();
 
+
+/* PARTICLES */
 
 class Particle {
 
@@ -569,7 +767,6 @@ class Particle {
 
         this.alpha = 1;
         this.gravity = 0.045;
-
         this.friction = 0.985;
 
         this.size = Math.random() * 2 + 1;
@@ -609,6 +806,8 @@ class Particle {
 }
 
 
+/* EXPLOSION */
+
 function explode(x, y) {
 
     const colors = [
@@ -620,11 +819,10 @@ function explode(x, y) {
         '#ffae65'
     ];
 
-    const color = colors[
-        Math.floor(Math.random() * colors.length)
-    ];
+    const color =
+        colors[Math.floor(Math.random() * colors.length)];
 
-    const count = 75;
+    const count = 85;
 
     for (let i = 0; i < count; i++) {
 
@@ -641,24 +839,32 @@ function explode(x, y) {
 }
 
 
+/* RANDOM FIREWORK POSITION */
+
 function randomExplosion() {
 
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
 
-    const x = Math.random() * width * 0.8 + width * 0.1;
-    const y = Math.random() * height * 0.42 + height * 0.08;
+    const x =
+        Math.random() * width * 0.8 + width * 0.1;
+
+    const y =
+        Math.random() * height * 0.42 + height * 0.08;
 
     explode(x, y);
 }
 
+
+/* ANIMATION LOOP */
 
 function animateFireworks() {
 
     if (!fireworksRunning) return;
 
     ctx.clearRect(
-        0, 0,
+        0,
+        0,
         canvas.clientWidth,
         canvas.clientHeight
     );
@@ -683,20 +889,24 @@ function animateFireworks() {
 }
 
 
+/* START FIREWORKS */
+
 function startFireworks() {
 
     fireworksRunning = true;
 
     resizeCanvas();
 
-    // Initial fireworks burst
+    // First big fireworks blast
+    randomExplosion();
     randomExplosion();
     randomExplosion();
 
     animateFireworks();
-
 }
 
+
+/* STOP FIREWORKS */
 
 function stopFireworks() {
 
@@ -707,7 +917,8 @@ function stopFireworks() {
     particles = [];
 
     ctx.clearRect(
-        0, 0,
+        0,
+        0,
         canvas.clientWidth,
         canvas.clientHeight
     );
