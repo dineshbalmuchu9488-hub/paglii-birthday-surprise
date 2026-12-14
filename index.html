@@ -11,20 +11,39 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
-  width:100%;height:100vh;overflow:hidden;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
   background:radial-gradient(ellipse at bottom,#17243b 0%,#080b19 65%,#02040a 100%);
-  color:white;font-family:'Poppins',sans-serif;
+  color:white;
+  font-family:'Poppins',sans-serif;
 }
+
 .page{
-  position:absolute;inset:0;display:flex;align-items:center;
-  justify-content:center;flex-direction:column;text-align:center;
-  padding:25px;opacity:0;visibility:hidden;
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:25px;
+  opacity:0;
+  visibility:hidden;
   transition:opacity 1.5s ease;
 }
-.page.active{opacity:1;visibility:visible}
+
+.page.active{
+  opacity:1;
+  visibility:visible;
+}
+
 .stars{
-  position:absolute;inset:0;pointer-events:none;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
   background-image:
     radial-gradient(2px 2px at 20% 30%,white,transparent),
     radial-gradient(1px 1px at 70% 20%,white,transparent),
@@ -34,55 +53,144 @@ body{
   background-size:300px 300px;
   animation:twinkle 5s ease-in-out infinite alternate;
 }
-@keyframes twinkle{from{opacity:.3}to{opacity:.9}}
-h1{font-size:clamp(30px,7vw,52px);margin-bottom:18px}
-p{font-size:15px;line-height:1.8;color:#e1e5ee}
+
+@keyframes twinkle{
+  from{opacity:.3}
+  to{opacity:.9}
+}
+
+h1{
+  font-size:clamp(30px,7vw,52px);
+  margin-bottom:18px;
+}
+
+p{
+  font-size:15px;
+  line-height:1.8;
+  color:#e1e5ee;
+}
+
 button{
-  margin-top:30px;padding:14px 28px;border:1px solid #e5c46c;
+  margin-top:30px;
+  padding:14px 28px;
+  border:1px solid #e5c46c;
   background:linear-gradient(135deg,#f8dc8b,#bd8a2c);
-  color:#17100a;border-radius:40px;font-size:15px;font-weight:600;
-  cursor:pointer;box-shadow:0 0 25px #e9bd5940;
+  color:#17100a;
+  border-radius:40px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 25px #e9bd5940;
 }
+
 button:active{transform:scale(.97)}
-#page2{background:#050914;overflow:hidden}
+
+#page2{
+  background:#050914;
+  overflow:hidden;
+}
+
 #lightGlow{
-  position:absolute;inset:0;opacity:0;
+  position:absolute;
+  inset:0;
+  opacity:0;
   background:radial-gradient(ellipse at 50% 65%,#e6ad4a55,transparent 65%);
-  transition:opacity 4s ease;pointer-events:none;
+  transition:opacity 4s ease;
+  pointer-events:none;
 }
+
 #moon{
-  position:absolute;width:75px;height:75px;border-radius:50%;
-  background:#fff0c9;box-shadow:0 0 35px #ffe5a1;
-  top:12%;right:15%;opacity:0;transition:opacity 4s;
+  position:absolute;
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:#fff0c9;
+  box-shadow:0 0 35px #ffe5a1;
+  top:12%;
+  right:15%;
+  opacity:0;
+  transition:opacity 4s;
 }
-#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+#fireworks{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
 #birthdayReveal{
-  position:absolute;left:0;right:0;top:43%;padding:0 12px;
+  position:absolute;
+  left:0;
+  right:0;
+  top:43%;
+  padding:0 12px;
   font-family:'Great Vibes',cursive;
   font-size:clamp(40px,10vw,76px);
   color:#ffe6a0;
   text-shadow:0 0 12px #ffc94a,0 0 30px #d99c26;
-  opacity:0;transition:opacity 5s ease;
+  opacity:0;
+  transition:opacity 5s ease-in-out;
   pointer-events:none;
 }
+
+/* Screen shake on every fireworks group */
+@keyframes blastShake{
+  0%{transform:translate(0,0)}
+  15%{transform:translate(-4px,2px)}
+  30%{transform:translate(4px,-2px)}
+  45%{transform:translate(-3px,-1px)}
+  60%{transform:translate(3px,1px)}
+  75%{transform:translate(-1px,1px)}
+  100%{transform:translate(0,0)}
+}
+
+#page2.shake{
+  animation:blastShake .32s ease-out;
+}
+
 #page3{
   background:radial-gradient(ellipse at center,#26334b,#090d1b 75%);
 }
+
 .card{
-  max-width:440px;width:100%;padding:35px 24px;
-  border:1px solid #d8b45d66;border-radius:25px;
-  background:#ffffff0b;box-shadow:0 0 45px #d5a83b20;
+  max-width:440px;
+  width:100%;
+  padding:35px 24px;
+  border:1px solid #d8b45d66;
+  border-radius:25px;
+  background:#ffffff0b;
+  box-shadow:0 0 45px #d5a83b20;
   backdrop-filter:blur(8px);
 }
-.cake{font-size:55px;margin-bottom:20px}
+
+.cake{
+  font-size:55px;
+  margin-bottom:20px;
+}
+
 .card h1{
-  font-family:'Great Vibes',cursive;color:#ffe3a0;
+  font-family:'Great Vibes',cursive;
+  color:#ffe3a0;
   font-size:clamp(40px,9vw,60px);
   text-shadow:0 0 20px #dcae4b;
 }
-.card h2{font-size:17px;color:#f4d58b;margin:14px 0}
+
+.card h2{
+  font-size:17px;
+  color:#f4d58b;
+  margin:14px 0;
+}
+
 .card p{font-size:14px}
-.signature{margin-top:25px;color:#e7c879;font-size:11px;letter-spacing:2px}
+
+.signature{
+  margin-top:25px;
+  color:#e7c879;
+  font-size:11px;
+  letter-spacing:2px;
+}
 </style>
 </head>
 
@@ -125,9 +233,9 @@ button:active{transform:scale(.97)}
 </section>
 
 <audio id="music" loop></audio>
-<audio id="blastSound"></audio>
 
 <script>
+/* ADD YOUR AUDIO LINKS HERE */
 const MUSIC_URL = "PASTE_YOUR_MUSIC_URL_HERE";
 const FIRECRACKER_URL = "PASTE_YOUR_FIRECRACKER_SOUND_URL_HERE";
 
@@ -144,53 +252,92 @@ let fireworksInterval=null;
 let animationFrame=null;
 let magicStarted=false;
 
-const colors=["#FFD700","#FFF1A8","#FFC247","#FFE082","#FFB000"];
+const colors=[
+  "#FFD700",
+  "#FFF1A8",
+  "#FFC247",
+  "#FFE082",
+  "#FFB000"
+];
 
 function openSecondPage(){
   page1.classList.remove("active");
   page2.classList.add("active");
 }
 
-function playBlastSound(){
-  if(!FIRECRACKER_URL || FIRECRACKER_URL.includes("PASTE_"))return;
-  const sound=new Audio(FIRECRACKER_URL);
-  sound.volume=.55;
-  sound.play().catch(()=>{});
-}
-
 function resizeCanvas(){
   const dpr=Math.min(window.devicePixelRatio||1,1.5);
+
   canvas.width=Math.floor(innerWidth*dpr);
   canvas.height=Math.floor(innerHeight*dpr);
+
   ctx.setTransform(dpr,0,0,dpr,0,0);
 }
+
 window.addEventListener("resize",resizeCanvas);
 resizeCanvas();
 
+function playBlastSound(){
+  if(!FIRECRACKER_URL ||
+     FIRECRACKER_URL.includes("PASTE_"))return;
+
+  const sound=new Audio(FIRECRACKER_URL);
+  sound.volume=.45;
+  sound.play().catch(()=>{});
+}
+
+function shakeScreen(){
+  page2.classList.remove("shake");
+  void page2.offsetWidth;
+  page2.classList.add("shake");
+}
+
 function createFirework(x,y,power=1){
-  const count=Math.floor(65*power);
+  const count=Math.floor(75*power);
+
   for(let i=0;i<count;i++){
     const angle=Math.random()*Math.PI*2;
-    const speed=(Math.random()*4+1.5)*power;
+    const speed=(Math.random()*4.5+1.5)*power;
+
     particles.push({
       x,y,
       vx:Math.cos(angle)*speed,
       vy:Math.sin(angle)*speed,
       alpha:1,
-      decay:Math.random()*.009+.006,
-      radius:Math.random()*2+1,
+      decay:Math.random()*.008+.005,
+      radius:Math.random()*2.2+1,
       color:colors[Math.floor(Math.random()*colors.length)]
     });
   }
-  if(particles.length>650){
-    particles.splice(0,particles.length-650);
+
+  if(particles.length>950){
+    particles.splice(0,particles.length-950);
   }
+}
+
+function burstGroup(){
+  const w=innerWidth;
+  const h=innerHeight;
+
+  // 4–6 fireworks explode together
+  const amount=4+Math.floor(Math.random()*3);
+
+  for(let i=0;i<amount;i++){
+    const x=w*(.10+Math.random()*.80);
+    const y=h*(.12+Math.random()*.42);
+
+    createFirework(x,y,.9+Math.random()*.4);
+  }
+
+  shakeScreen();
   playBlastSound();
 }
 
 function drawFireworks(){
   if(!fireworksRunning)return;
+
   ctx.clearRect(0,0,innerWidth,innerHeight);
+
   particles=particles.filter(p=>p.alpha>.03);
 
   particles.forEach(p=>{
@@ -203,6 +350,7 @@ function drawFireworks(){
 
     ctx.globalAlpha=Math.max(0,p.alpha);
     ctx.fillStyle=p.color;
+
     ctx.beginPath();
     ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
     ctx.fill();
@@ -212,37 +360,37 @@ function drawFireworks(){
   animationFrame=requestAnimationFrame(drawFireworks);
 }
 
-function burstGroup(){
-  const w=innerWidth;
-  const h=innerHeight;
-  const burstCount=Math.random()<.5?3:4;
-
-  for(let i=0;i<burstCount;i++){
-    const x=w*(.15+Math.random()*.7);
-    const y=h*(.15+Math.random()*.38);
-    createFirework(x,y,.9+Math.random()*.35);
-  }
-}
-
 function startFireworks(){
   if(fireworksRunning)return;
+
   resizeCanvas();
   fireworksRunning=true;
   particles=[];
+
   drawFireworks();
+
+  // First group immediately
   burstGroup();
 
-  // 3–4 bursts together, then a short pause
-  fireworksInterval=setInterval(burstGroup,2600);
+  // Continuous overlapping groups
+  fireworksInterval=setInterval(()=>{
+    burstGroup();
+  },850);
 }
 
 function stopFireworks(){
   fireworksRunning=false;
-  clearInterval(fireworksInterval);
-  fireworksInterval=null;
 
-  if(animationFrame)cancelAnimationFrame(animationFrame);
-  animationFrame=null;
+  if(fireworksInterval){
+    clearInterval(fireworksInterval);
+    fireworksInterval=null;
+  }
+
+  if(animationFrame){
+    cancelAnimationFrame(animationFrame);
+    animationFrame=null;
+  }
+
   particles=[];
   ctx.clearRect(0,0,innerWidth,innerHeight);
 }
@@ -254,6 +402,7 @@ function startMagic(){
   document.getElementById("lightsButton").style.display="none";
 
   const music=document.getElementById("music");
+
   if(MUSIC_URL && !MUSIC_URL.includes("PASTE_")){
     music.src=MUSIC_URL;
     music.volume=.55;
@@ -270,18 +419,19 @@ function startMagic(){
     startFireworks();
   },3500);
 
-  // Keep fireworks running for a while
+  // Fireworks run continuously for 15.5 seconds
   setTimeout(()=>{
     stopFireworks();
     reveal.style.opacity="1";
   },19000);
 
-  // Move to the birthday card after the slow reveal
+  // Open birthday card after message reveal
   setTimeout(()=>{
     page2.classList.remove("active");
     page3.classList.add("active");
   },26500);
 }
 </script>
+
 </body>
 </html>
