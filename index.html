@@ -161,10 +161,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  animation-delay:.95s;grid-column:1 / -1;
  width:calc(50% - 8px);justify-self:center
 }
-.memory-card img{
- width:100%;height:100%;object-fit:cover;
- border-radius:12px;display:block
-}
+.memory-card img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
 @keyframes memoryAppear{
  from{opacity:0;transform:translateY(30px) scale(.94)}
  to{opacity:1;transform:translateY(0) scale(1)}
@@ -222,7 +219,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  <div class="intro">
   <div class="eyebrow">A LITTLE SOMETHING ✦</div>
   <h1>There's<br>something <span>for you</span></h1>
-  <p>A tiny  surprise, made just for you.</p>
+  <p>A tiny surprise, made just for you.</p>
   <div class="envelope">
    <div class="env-back"></div>
    <div class="env-flap"></div>
@@ -242,6 +239,10 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  <div class="stars"></div>
  <div id="moon"></div>
  <canvas id="fireworks"></canvas>
+
+ <!-- AUDIO FILES: KEEP BESIDE index.html -->
+ <audio id="firecrackerSound" src="firecrackers.mp3" preload="auto" loop></audio>
+ <audio id="birthdayWishSound" src="birthday-wish.mp3" preload="auto"></audio>
 
  <div id="birthdayReveal">Happiest Birthday Paglii 🫰🏻</div>
 
@@ -263,7 +264,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 
   <div class="cake-stage" id="cakeStage">
    <div class="cake-art">
-
     <div class="cake-half left">
      <div class="cake-design">
       <div class="candles">
@@ -295,7 +295,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
       <div class="cake-dots">• • • • • • •</div>
      </div>
     </div>
-
    </div>
    <div class="cut-line"></div>
    <div class="cake-plate"></div>
@@ -309,20 +308,13 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 <!-- PAGE 4 - FIVE PHOTO MEMORIES -->
 <section class="page" id="page4">
  <div class="page-sparkles"></div>
-
  <div class="memory-content">
   <div class="final-label">OUR BEAUTIFUL MEMORIES ✦</div>
 
-  <h1 class="memory-title">
-   Little Moments,<br>Big Memories ❤️
-  </h1>
-
-  <p class="memory-subtitle">
-   ✨
-  </p>
+  <h1 class="memory-title">Little Moments,<br>Big Memories ❤️</h1>
+  <p class="memory-subtitle">✨</p>
 
   <div class="memory-gallery">
-
    <div class="memory-card">
     <img src="https://github.com/dineshbalmuchu9488-hub/paglii-birthday-surprise/blob/main/IMG_20240112_164041_882.webp?raw=true" alt="Memory 1">
    </div>
@@ -342,16 +334,10 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
    <div class="memory-card">
     <img src="https://github.com/dineshbalmuchu9488-hub/paglii-birthday-surprise/blob/main/WhatsApp%20Image%202026-12-14%20at%2010.47.56%20PM.jpeg?raw=true" alt="Memory 5">
    </div>
-
   </div>
 
-  <div class="memory-caption">
-   Some moments are simply unforgettable ❤️
-  </div>
-
-  <button id="photoContinue">
-   Continue to Your Gift 🎁
-  </button>
+  <div class="memory-caption">Some moments are simply unforgettable ❤️</div>
+  <button id="photoContinue">Continue to Your Gift 🎁</button>
  </div>
 </section>
 
@@ -362,19 +348,20 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  <div class="final-content">
   <div class="final-label">A LITTLE SURPRISE FOR YOU ✦</div>
   <h1 class="final-title">Something special<br>is waiting!</h1>
-  
 
   <button id="giftButton" aria-label="Open gift">🎁</button>
   <div id="giftHint">Tap the gift to open it ✨</div>
 
   <div id="giftMessage">
    <h2>Dear Paglii,</h2>
-   <p>Tujhe pata hai, tu meri life ke un  logon mein se hai jinki jagah koi kabhi nahi le sakta.  Kabhi hasi, kabhi ladayi, kabhi masti aur kabhi faltu ki baatein… tere saath har ek moment special hai. 🫶🏻
-Bas yahi dua hai ki teri life hamesha khushiyon se bhari rahe, tere saare dreams poore ho, tere face par ye cute si smile hamesha bani rahe aur tujhe kabhi kisi cheez ki kami na ho. 🥹✨
-Pata nahi future mein hum kitne paas ya door honge, lekin meri life mein teri jagah hamesha special rahegi. Kabhi khud ko akela mat samajhna, main hamesha tere saath hoon. ❤️
-Aur haan, zyada attitude mat dikhana, warna birthday par bhi ladayi kar lunga! 😂❤️
-Once again, happiest birthday menu Pagliiii! 🎂🎀
-Hamesha khush rehna, haste rehna aur aise hi pagalpan karti rehna..</p>
+   <p>
+    Tujhe pata hai, tu meri life ke un logon mein se hai jinki jagah koi kabhi nahi le sakta. Kabhi hasi, kabhi ladayi, kabhi masti aur kabhi faltu ki baatein… tere saath har ek moment special hai. 🫶🏻
+    Bas yahi dua hai ki teri life hamesha khushiyon se bhari rahe, tere saare dreams poore ho, tere face par ye cute si smile hamesha bani rahe aur tujhe kabhi kisi cheez ki kami na ho. 🥹✨
+    Pata nahi future mein hum kitne paas ya door honge, lekin meri life mein teri jagah hamesha special rahegi. Kabhi khud ko akela mat samajhna, main hamesha tere saath hoon. ❤️
+    Aur haan, zyada attitude mat dikhana, warna birthday par bhi ladayi kar lunga! 😂❤️
+    Once again, happiest birthday menu Pagliiii! 🎂🎀
+    Hamesha khush rehna, haste rehna aur aise hi pagalpan karti rehna..
+   </p>
    <p class="blessing">May Mahadev always bless you, protect you and guide you towards happiness.</p>
    <p>Stay blessed always! 🫰🏻</p>
    <p><strong>Your friend, aree nanhi biggest enemy 😂</strong></p>
@@ -386,9 +373,9 @@ Hamesha khush rehna, haste rehna aur aise hi pagalpan karti rehna..</p>
 <script>
 "use strict";
 
-/* OPTIONAL AUDIO */
-const FIRECRACKER_URL = "";
-const MUSIC_URL = "";
+/* AUDIO ELEMENTS */
+const firecrackerAudio = document.getElementById("firecrackerSound");
+const birthdayAudio = document.getElementById("birthdayWishSound");
 
 /* PAGE ELEMENTS */
 const pages = {
@@ -449,6 +436,36 @@ function later(fn,delay){
 function clearTimers(){
  sequenceTimers.forEach(clearTimeout);
  sequenceTimers=[];
+}
+
+/* AUDIO FUNCTIONS */
+function playFirecrackerSound(){
+ firecrackerAudio.volume=0.65;
+ firecrackerAudio.loop=true;
+
+ firecrackerAudio.play().catch(err=>{
+  console.log("Firecracker audio could not play:",err);
+ });
+}
+
+function stopFirecrackerSound(){
+ firecrackerAudio.pause();
+ firecrackerAudio.currentTime=0;
+}
+
+function playBirthdayWishSound(){
+ birthdayAudio.pause();
+ birthdayAudio.currentTime=0;
+ birthdayAudio.volume=0.85;
+
+ birthdayAudio.play().catch(err=>{
+  console.log("Birthday audio could not play:",err);
+ });
+}
+
+function stopBirthdayWishSound(){
+ birthdayAudio.pause();
+ birthdayAudio.currentTime=0;
 }
 
 /* CANVAS */
@@ -603,6 +620,9 @@ function startFireworks(){
  particles=[];
  rockets=[];
 
+ /* FIRECRACKER SOUND STARTS WITH FIREWORKS */
+ playFirecrackerSound();
+
  burstGroup();
  launchRocket();
 
@@ -622,25 +642,12 @@ function stopFireworks(){
  rocketTimer=null;
  frameId=null;
 
+ /* STOP FIRECRACKER SOUND */
+ stopFirecrackerSound();
+
  particles=[];
  rockets=[];
  ctx.clearRect(0,0,canvasWidth,canvasHeight);
-}
-
-/* OPTIONAL SOUND */
-function playFirecrackerSound(){
- if(!FIRECRACKER_URL)return;
- const sound=new Audio(FIRECRACKER_URL);
- sound.volume=0.35;
- sound.play().catch(()=>{});
-}
-
-function playMusic(){
- if(!MUSIC_URL)return;
- const music=new Audio(MUSIC_URL);
- music.loop=true;
- music.volume=0.4;
- music.play().catch(()=>{});
 }
 
 /* PAGE 2 SEQUENCE */
@@ -649,7 +656,6 @@ function startMagic(){
  magicStarted=true;
 
  lightsButton.style.display="none";
- playMusic();
 
  document.getElementById("lightGlow").style.opacity="1";
 
@@ -661,9 +667,13 @@ function startMagic(){
   startFireworks();
  },2300);
 
+ /* BIRTHDAY WISH TEXT AND SOUND */
  later(()=>{
   birthdayText.style.visibility="visible";
   birthdayText.style.opacity="1";
+
+  playBirthdayWishSound();
+
  },4800);
 
  later(()=>{
@@ -672,7 +682,9 @@ function startMagic(){
 
  later(()=>{
   birthdayText.style.visibility="hidden";
+
   stopFireworks();
+  stopBirthdayWishSound();
 
   pages.two.classList.add("pink-theme");
   teddy.classList.add("show");
@@ -772,6 +784,7 @@ function restartSurprise(){
 
  clearTimers();
  stopFireworks();
+ stopBirthdayWishSound();
 
  magicStarted=false;
  cakeCut=false;
@@ -800,7 +813,7 @@ function restartSurprise(){
 
  document.querySelectorAll(".confetti").forEach(el=>el.remove());
 
- /* Reset photo frame animations */
+ /* RESET PHOTO FRAME ANIMATIONS */
  document.querySelectorAll(".memory-card").forEach(card=>{
   card.style.animation="none";
   void card.offsetWidth;
