@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,27 +6,17 @@
 <meta name="theme-color" content="#fff3f7">
 <title>Happiest Birthday Paglii 🫰🏻</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
   width:100%;
   height:100vh;
   overflow:hidden;
   font-family:'Poppins',sans-serif;
-  background:#fff3f7;
-}
-
-button{
-  font-family:'Poppins',sans-serif;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
+  background:#080b19;
 }
 
 .page{
@@ -41,18 +30,13 @@ button{
   padding:22px;
   opacity:0;
   visibility:hidden;
-  transition:opacity .8s ease;
+  transition:opacity 1s ease;
   overflow:hidden;
 }
 
-.page.active{
-  opacity:1;
-  visibility:visible;
-}
+.page.active{opacity:1;visibility:visible}
 
-/* =========================
-   PAGE 1 - ENVELOPE
-========================= */
+/* PAGE 1 */
 
 #page1{
   color:#29212a;
@@ -83,9 +67,7 @@ button{
   margin-bottom:14px;
 }
 
-.intro-title span{
-  color:#d84d7c;
-}
+.intro-title span{color:#d84d7c}
 
 .intro-subtitle{
   font-size:14px;
@@ -160,6 +142,7 @@ button{
   font-size:15px;
   font-weight:600;
   box-shadow:0 8px 24px #d94e8350;
+  cursor:pointer;
 }
 
 .bottom-note{
@@ -169,15 +152,15 @@ button{
   color:#b58b96;
 }
 
-/* =========================
-   PAGE 2 - FIREWORKS
-========================= */
+/* PAGE 2 - ORIGINAL DARK BACKGROUND */
 
 #page2{
   color:white;
   background:radial-gradient(ellipse at bottom,#17243b,#080b19 65%,#02040a);
   transition:background 2.5s ease;
 }
+
+/* PINK-WHITE BACKGROUND ONLY WHEN TEDDY APPEARS */
 
 #page2.pink-theme{
   background:radial-gradient(
@@ -230,7 +213,7 @@ button{
   transition:opacity 4s;
 }
 
-/* Fireworks stay behind birthday text */
+/* FIREWORKS BEHIND BIRTHDAY TEXT */
 
 #fireworks{
   position:absolute;
@@ -245,49 +228,24 @@ button{
   position:absolute;
   left:0;
   right:0;
-  top:27%;
-  padding:0 10px;
-  font-family:'Playfair Display',serif;
-  font-weight:800;
-  font-size:clamp(36px,9vw,65px);
-  line-height:1.35;
+  top:29%;
+  padding:0 12px;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(42px,10vw,76px);
+  line-height:1.3;
   color:#ffe6a0;
-  text-shadow:
-    0 0 5px #fff2b5,
-    0 0 12px #ffc94a,
-    0 0 25px #d99c26,
-    0 0 45px #ffbd38;
+  text-shadow:0 0 12px #ffc94a,0 0 30px #d99c26;
   opacity:0;
-  visibility:hidden;
+  transition:opacity 7s ease;
   z-index:6;
   pointer-events:none;
-  transition:opacity 2s ease,visibility 2s;
-  animation:goldenShine 3s linear infinite;
-}
-
-#birthdayReveal.show{
-  opacity:1;
-  visibility:visible;
-}
-
-#birthdayReveal.hide{
-  opacity:0;
-  visibility:hidden;
-}
-
-@keyframes goldenShine{
-  0%,100%{
-    text-shadow:0 0 8px #fff2b5,0 0 20px #ffc94a,0 0 35px #d99c26;
-  }
-  50%{
-    text-shadow:0 0 15px white,0 0 30px #fff0a1,0 0 55px #ffbd38;
-  }
 }
 
 #lightsButton{
   position:absolute;
   bottom:15%;
   z-index:8;
+  margin:0;
   border:1px solid #ffe2a0;
   border-radius:50px;
   padding:15px 24px;
@@ -295,6 +253,7 @@ button{
   color:#39230c;
   font-weight:600;
   box-shadow:0 0 25px #f4c96c70;
+  cursor:pointer;
 }
 
 /* TEDDY */
@@ -302,20 +261,21 @@ button{
 .teddy-wrap{
   position:absolute;
   left:50%;
-  top:48%;
-  width:245px;
-  height:245px;
+  top:53%;
+  width:190px;
+  height:190px;
   transform:translateX(-50%);
   opacity:0;
   visibility:hidden;
   z-index:7;
   pointer-events:none;
+  transition:opacity 1.5s,visibility 1.5s;
 }
 
 .teddy-wrap.show{
   opacity:1;
   visibility:visible;
-  animation:teddyEntrance 1.6s ease forwards;
+  animation:teddyEntrance 1.5s ease forwards;
 }
 
 .teddy-picture{
@@ -324,24 +284,17 @@ button{
   height:100%;
   object-fit:contain;
   animation:teddyFloat 2.8s ease-in-out infinite;
-  filter:drop-shadow(0 7px 12px #0002);
-}
-
-.teddy-fallback{
-  display:none;
-  font-size:155px;
-  line-height:1.5;
-  animation:teddyFloat 2.8s ease-in-out infinite;
+  filter:drop-shadow(0 5px 10px #0005);
 }
 
 @keyframes teddyEntrance{
   0%{
     opacity:0;
-    transform:translateX(-50%) translateY(35px) scale(.65);
+    transform:translateX(-50%) translateY(25px) scale(.7);
   }
   70%{
     opacity:1;
-    transform:translateX(-50%) translateY(-7px) scale(1.06);
+    transform:translateX(-50%) translateY(-6px) scale(1.05);
   }
   100%{
     opacity:1;
@@ -351,14 +304,14 @@ button{
 
 @keyframes teddyFloat{
   0%,100%{transform:translateY(0) rotate(-2deg)}
-  50%{transform:translateY(-10px) rotate(2deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
 }
 
-/* THERE'S MORE */
+/* PAGE 2 BUTTON */
 
 #moreButton{
   position:absolute;
-  top:81%;
+  top:78%;
   left:50%;
   transform:translateX(-50%) translateY(20px);
   display:flex;
@@ -367,13 +320,14 @@ button{
   gap:12px;
   width:220px;
   min-height:55px;
+  margin:0;
   border:1px solid #ffe0ec;
   border-radius:50px;
   background:linear-gradient(135deg,#ffe3ed,#e98eaf);
   color:#57243a;
   font-size:15px;
   font-weight:600;
-  box-shadow:0 0 25px #f4a6c770,0 8px 25px #0002;
+  box-shadow:0 0 25px #f4a6c770,0 8px 25px #0005;
   opacity:0;
   visibility:hidden;
   pointer-events:none;
@@ -388,9 +342,11 @@ button{
   transform:translateX(-50%) translateY(0);
 }
 
-/* =========================
-   PAGE 3 - CAKE CUTTING
-========================= */
+#moreButton:active{
+  transform:translateX(-50%) scale(.96);
+}
+
+/* PAGE 3 CAKE */
 
 #page3{
   background:radial-gradient(ellipse at 50% 45%,#fffdf5,#fff8e9 70%,#f7eddf);
@@ -504,40 +460,26 @@ button{
 }
 
 .tier-top{
-  width:150px;
-  height:65px;
-  left:65px;
-  top:80px;
+  width:150px;height:65px;left:65px;top:80px;
   background:#f5a5c1;
 }
 
 .tier-middle{
-  width:210px;
-  height:65px;
-  left:35px;
-  top:145px;
+  width:210px;height:65px;left:35px;top:145px;
   background:#e6eaf6;
   box-shadow:inset 0 -9px 0 #b9b8df;
 }
 
 .tier-bottom{
-  width:270px;
-  height:68px;
-  left:5px;
-  top:210px;
+  width:270px;height:68px;left:5px;top:210px;
   background:#e96f99;
   box-shadow:inset 0 -9px 0 #cf527e;
 }
 
-.tier-top:after,
-.tier-middle:after,
-.tier-bottom:after{
+.tier-top:after,.tier-middle:after,.tier-bottom:after{
   content:"";
   position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  height:11px;
+  left:0;right:0;bottom:0;height:11px;
   background:#f6d36d;
   opacity:.95;
 }
@@ -565,9 +507,7 @@ button{
 }
 
 .candle{
-  width:10px;
-  height:43px;
-  border-radius:4px;
+  width:10px;height:43px;border-radius:4px;
   background:repeating-linear-gradient(135deg,#fff 0px,#fff 7px,#82c8c2 7px,#82c8c2 13px);
   position:relative;
 }
@@ -578,10 +518,8 @@ button{
 
 .candle-flame{
   position:absolute;
-  width:14px;
-  height:20px;
-  left:-2px;
-  top:-20px;
+  width:14px;height:20px;
+  left:-2px;top:-20px;
   border-radius:50% 50% 45% 45%;
   background:radial-gradient(ellipse at 50% 65%,#fff9c0,#ffcf4e 55%,#ff9d37 75%,transparent 80%);
   filter:drop-shadow(0 0 7px #ffbd45);
@@ -609,8 +547,7 @@ button{
   position:absolute;
   left:50%;
   bottom:20px;
-  width:18px;
-  height:18px;
+  width:18px;height:18px;
   border:3px solid #e66d91;
   border-radius:50%;
   background:#fff8ef;
@@ -626,9 +563,7 @@ button{
   transform:translateX(48px) rotate(5deg);
 }
 
-.cake-stage.cut .cake-cut-line{
-  opacity:0;
-}
+.cake-stage.cut .cake-cut-line{opacity:0}
 
 #cakeMessage{
   font-family:'Playfair Display',serif;
@@ -643,28 +578,23 @@ button{
   visibility:hidden;
   pointer-events:none;
   margin-top:10px;
-  padding:13px 28px;
+  padding:12px 25px;
   border:0;
   border-radius:40px;
   background:linear-gradient(135deg,#f58db0,#d94e83);
   color:white;
-  font-size:15px;
   font-weight:600;
   box-shadow:0 6px 20px #d94e8340;
-  transition:opacity 1s,transform .3s;
-  transform:translateY(10px);
+  transition:opacity 1s;
 }
 
 #cakeNext.show{
   opacity:1;
   visibility:visible;
   pointer-events:auto;
-  transform:translateY(0);
 }
 
-/* =========================
-   CONFETTI
-========================= */
+/* CONFETTI */
 
 .party-confetti{
   position:absolute;
@@ -677,31 +607,19 @@ button{
 }
 
 @keyframes confettiFall{
-  0%{
-    transform:translate3d(0,-20px,0) rotate(0deg);
-    opacity:1;
-  }
-  100%{
-    transform:translate3d(var(--drift),105vh,0) rotate(900deg);
-    opacity:0;
-  }
+  0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:1}
+  100%{transform:translate3d(var(--drift),105vh,0) rotate(900deg);opacity:0}
 }
 
-/* =========================
-   PAGE 4 - FINAL WISHES
-========================= */
+/* PAGE 4 */
 
 #page4{
   color:#513044;
   background:radial-gradient(ellipse at center,#fffafd,#ffeaf2 65%,#f8dbe8);
-  overflow-y:auto;
-  justify-content:flex-start;
-  padding-top:6vh;
-  padding-bottom:25px;
 }
 
 .page4-sparkles{
-  position:fixed;
+  position:absolute;
   inset:0;
   pointer-events:none;
   background-image:
@@ -721,7 +639,6 @@ button{
   display:flex;
   flex-direction:column;
   align-items:center;
-  margin:auto;
 }
 
 .final-label{
@@ -736,80 +653,71 @@ button{
   font-size:clamp(32px,8vw,44px);
   color:#713c59;
   line-height:1.2;
-  margin-bottom:8px;
+  margin-bottom:12px;
 }
 
 .final-subtitle{
   color:#9b7186;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.gift-button{
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  font-size:100px;
+  line-height:1.2;
+  filter:drop-shadow(0 10px 12px #9f577455);
+  animation:giftFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes giftFloat{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-12px) rotate(3deg)}
+}
+
+.gift-hint{
   font-size:13px;
-  margin-bottom:5px;
+  color:#b16e8b;
+  margin-top:8px;
 }
 
-/* FINAL TEDDY WITH CAKE */
-
-.final-teddy{
-  width:240px;
-  height:225px;
-  margin:0 auto 5px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  animation:finalTeddyFloat 3s ease-in-out infinite;
-}
-
-.final-teddy img{
+.gift-message{
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transition:max-height 1.5s ease,opacity 1.5s ease,margin 1.5s ease;
   width:100%;
-  height:100%;
-  object-fit:contain;
-  filter:drop-shadow(0 8px 12px #9f577433);
 }
 
-.teddy-cake-fallback{
-  display:none;
-  font-size:130px;
+.gift-message.show{
+  max-height:500px;
+  opacity:1;
+  margin-top:15px;
 }
 
-@keyframes finalTeddyFloat{
-  0%,100%{transform:translateY(0) rotate(-2deg)}
-  50%{transform:translateY(-9px) rotate(2deg)}
-}
-
-.final-wishes{
-  width:100%;
-  padding:17px 19px;
-  border:1px solid #f5c8d9;
-  border-radius:20px;
-  background:#ffffffb8;
-  box-shadow:0 8px 25px #d98eaa20;
-}
-
-.final-wishes h2{
+.gift-message h2{
   font-family:'Great Vibes',cursive;
   font-size:37px;
   color:#d34f83;
   margin-bottom:8px;
 }
 
-.final-wishes p{
-  font-size:12.5px;
-  line-height:1.85;
+.gift-message p{
+  font-size:13px;
+  line-height:1.9;
   color:#76596b;
-  margin-bottom:10px;
+  margin-bottom:9px;
 }
 
-.final-wishes .blessing{
+.gift-message .blessing{
   color:#b34d7a;
   font-weight:600;
 }
 
-.final-wishes .signature{
-  color:#a13f70;
-  font-weight:700;
-  margin-bottom:0;
-}
-
 .again-button{
-  margin-top:16px;
+  margin-top:15px;
   padding:13px 25px;
   border:0;
   border-radius:40px;
@@ -817,75 +725,53 @@ button{
   color:white;
   font-weight:600;
   box-shadow:0 6px 20px #d94e8340;
+  cursor:pointer;
 }
 
-/* SHAKE */
+/* SCREEN SHAKE */
 
 @keyframes blastShake{
   0%{transform:translate(0,0)}
-  20%{transform:translate(-2px,1px)}
-  40%{transform:translate(2px,-1px)}
-  60%{transform:translate(-1px,-1px)}
-  80%{transform:translate(1px,1px)}
+  15%{transform:translate(-3px,2px)}
+  30%{transform:translate(3px,-2px)}
+  45%{transform:translate(-2px,-1px)}
+  60%{transform:translate(2px,1px)}
   100%{transform:translate(0,0)}
 }
 
-#page2.shake{
-  animation:blastShake .2s ease-out;
-}
-
-/* MOBILE */
+#page2.shake{animation:blastShake .25s ease-out}
 
 @media(max-width:480px){
   .intro-title{font-size:39px}
   .envelope{height:180px}
-  #birthdayReveal{top:25%}
-  .teddy-wrap{
-    top:47%;
-    width:235px;
-    height:235px;
-  }
-  #moreButton{top:81%}
-  .final-teddy{
-    width:210px;
-    height:195px;
-  }
+  #birthdayReveal{top:27%}
+  .teddy-wrap{top:51%}
+  #moreButton{top:78%}
 }
 
 @media(max-height:700px){
   .teddy-wrap{
-    top:43%;
-    width:185px;
-    height:185px;
-  }
-  #moreButton{top:80%}
-  .cake-stage{
-    transform:scale(.82);
-    transform-origin:top center;
-    margin-bottom:-45px;
-  }
-  .cake-heading{font-size:32px}
-  .cake-instruction{margin-bottom:5px}
-  #page4{padding-top:3vh}
-  .final-teddy{
-    width:175px;
+    top:48%;
+    width:165px;
     height:165px;
   }
-  .final-wishes{padding:12px 15px}
+  #moreButton{top:79%}
+  .cake-stage{
+    transform:scale(.85);
+    transform-origin:top center;
+    margin-bottom:-35px;
+  }
+  .final-content{transform:scale(.9)}
 }
 </style>
 </head>
 
 <body>
 
-<!-- =========================
-     PAGE 1
-========================= -->
+<!-- PAGE 1 -->
 
 <section class="page active" id="page1">
-
   <div class="intro-content">
-
     <div class="little-label">a little something ✦</div>
 
     <h1 class="intro-title">
@@ -910,45 +796,26 @@ button{
       ♥ Open Your Surprise ✨
     </button>
 
-    <div class="bottom-note">
-      MADE WITH CARE & LOTS OF WISHES
-    </div>
-
+    <div class="bottom-note">MADE WITH CARE & LOTS OF WISHES</div>
   </div>
 </section>
 
-
-<!-- =========================
-     PAGE 2
-========================= -->
+<!-- PAGE 2 -->
 
 <section class="page" id="page2">
-
   <div id="lightGlow"></div>
   <div class="stars"></div>
   <div id="moon"></div>
-
   <canvas id="fireworks"></canvas>
 
-  <div id="birthdayReveal">
-    Happiest Birthday<br>
-    Paglii 🫰🏻
-  </div>
+  <div id="birthdayReveal">Happiest Birthday Paglii 🫰🏻</div>
 
   <div class="teddy-wrap" id="teddyWrap">
-
     <img
       src="teddy-transparent.png"
       class="teddy-picture"
-      id="teddyImage"
-      alt="Cute teddy bear"
-      onerror="this.style.display='none';document.getElementById('teddyFallback').style.display='block';"
+      alt="Brown teddy holding pink heart balloons"
     >
-
-    <div class="teddy-fallback" id="teddyFallback">
-      🧸
-    </div>
-
   </div>
 
   <button id="moreButton" onclick="openCakePage()">
@@ -959,155 +826,89 @@ button{
   <button id="lightsButton" onclick="startMagic()">
     Oye, Turn On The Lights! 💡
   </button>
-
 </section>
 
-
-<!-- =========================
-     PAGE 3 - CAKE CUTTING
-========================= -->
+<!-- PAGE 3 -->
 
 <section class="page" id="page3">
-
   <div class="cake-section">
+    <div class="cake-small-title">Cake time ✦</div>
 
-    <div class="cake-small-title">
-      Cake time ✦
-    </div>
-
-    <h1 class="cake-heading">
-      Make the first cut ✨
-    </h1>
+    <h1 class="cake-heading">Make the first cut ✨</h1>
 
     <p class="cake-instruction">
       Swipe down across the cake, top to bottom.
     </p>
 
     <div class="cake-stage" id="cakeStage">
-
       <div class="cake-art">
 
-        <!-- LEFT HALF -->
-
         <div class="cake-side left">
-
           <div class="cake-full">
-
             <div class="cake-candles">
               <div class="candle"><div class="candle-flame"></div></div>
               <div class="candle"><div class="candle-flame"></div></div>
               <div class="candle"><div class="candle-flame"></div></div>
               <div class="candle"><div class="candle-flame"></div></div>
             </div>
-
             <div class="cake-tier tier-top"></div>
             <div class="cake-tier tier-middle"></div>
             <div class="cake-tier tier-bottom"></div>
-
-            <div class="cake-decoration top-decoration">
-              🍒 🍒 🍒
-            </div>
-
-            <div class="cake-decoration middle-decoration">
-              • • • • • • • • •
-            </div>
-
+            <div class="cake-decoration top-decoration">🍒 🍒 🍒</div>
+            <div class="cake-decoration middle-decoration">• • • • • • • • •</div>
           </div>
         </div>
-
-        <!-- RIGHT HALF -->
 
         <div class="cake-side right">
-
           <div class="cake-full">
-
             <div class="cake-candles">
               <div class="candle"><div class="candle-flame"></div></div>
               <div class="candle"><div class="candle-flame"></div></div>
               <div class="candle"><div class="candle-flame"></div></div>
               <div class="candle"><div class="candle-flame"></div></div>
             </div>
-
             <div class="cake-tier tier-top"></div>
             <div class="cake-tier tier-middle"></div>
             <div class="cake-tier tier-bottom"></div>
-
-            <div class="cake-decoration top-decoration">
-              🍒 🍒 🍒
-            </div>
-
-            <div class="cake-decoration middle-decoration">
-              • • • • • • • • •
-            </div>
-
+            <div class="cake-decoration top-decoration">🍒 🍒 🍒</div>
+            <div class="cake-decoration middle-decoration">• • • • • • • • •</div>
           </div>
         </div>
-
       </div>
 
       <div class="cake-cut-line"></div>
       <div class="cake-cut-circle"></div>
-
     </div>
 
     <div class="cake-plate"></div>
 
-    <p id="cakeMessage">
-      Make the first cut ✨
-    </p>
+    <p id="cakeMessage">Make the first cut ✨</p>
 
     <button id="cakeNext" onclick="openFinalPage()">
-      Made a Wish ✨
+      One More Surprise ➜
     </button>
-
   </div>
 </section>
 
-
-<!-- =========================
-     PAGE 4 - FINAL WISHES
-========================= -->
+<!-- PAGE 4 -->
 
 <section class="page" id="page4">
-
   <div class="page4-sparkles"></div>
 
   <div class="final-content">
+    <div class="final-label">A LITTLE SURPRISE FOR YOU ✦</div>
 
-    <div class="final-label">
-      A LITTLE SURPRISE FOR YOU ✦
-    </div>
+    <h1 class="final-title">Something special<br>is waiting!</h1>
 
-    <h1 class="final-title">
-      Happiest Birthday<br>
-      Paglii! ❤️
-    </h1>
+    <p class="final-subtitle">A little gift, with lots of good wishes.</p>
 
-    <p class="final-subtitle">
-      A special day deserves a special smile.
-    </p>
+    <button class="gift-button" id="giftButton" onclick="openGift()">
+      🎁
+    </button>
 
-    <!-- TEDDY HOLDING CAKE -->
+    <div class="gift-hint" id="giftHint">Tap the gift to open it ✨</div>
 
-    <div class="final-teddy">
-
-      <img
-        src="teddy-cake.png"
-        id="finalTeddyImage"
-        alt="Teddy bear holding birthday cake"
-        onerror="this.style.display='none';document.getElementById('finalTeddyFallback').style.display='block';"
-      >
-
-      <div class="teddy-cake-fallback" id="finalTeddyFallback">
-        🧸🎂
-      </div>
-
-    </div>
-
-    <!-- BIRTHDAY MESSAGE -->
-
-    <div class="final-wishes">
-
+    <div class="gift-message" id="giftMessage">
       <h2>Dear Paglii,</h2>
 
       <p>
@@ -1123,48 +924,28 @@ button{
 
       <p class="blessing">
         May Mahadev always bless you, protect you
-        and guide you towards happiness.
-        Har Har Mahadev! 🙏
+        and guide you towards happiness. Har Har Mahadev! 🙏
       </p>
 
-      <p>
-        Stay blessed always! 🫰🏻
-      </p>
+      <p>Stay blessed always! 🫰🏻</p>
 
-      <p class="signature">
-        Your friend, always ❤️
-      </p>
+      <p><strong>Your friend, always ❤️</strong></p>
 
+      <button class="again-button" onclick="restartSurprise()">
+        Experience Again ✨
+      </button>
     </div>
-
-    <button class="again-button" onclick="restartSurprise()">
-      Experience Again ✨
-    </button>
-
   </div>
-
 </section>
-
 
 <audio id="music" loop preload="none"></audio>
 
-
 <script>
 
-/* =========================
-   OPTIONAL AUDIO
-========================= */
+/* OPTIONAL AUDIO LINKS */
 
-const FIRECRACKER_URL =
-"PASTE_YOUR_FIRECRACKER_SOUND_URL_HERE";
-
-const MUSIC_URL =
-"PASTE_YOUR_HAPPY_BIRTHDAY_MUSIC_URL_HERE";
-
-
-/* =========================
-   ELEMENTS
-========================= */
+const FIRECRACKER_URL = "PASTE_YOUR_FIRECRACKER_SOUND_URL_HERE";
+const MUSIC_URL = "PASTE_YOUR_HAPPY_BIRTHDAY_MUSIC_URL_HERE";
 
 const page1 = document.getElementById("page1");
 const page2 = document.getElementById("page2");
@@ -1173,26 +954,14 @@ const page4 = document.getElementById("page4");
 
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
-
 const music = document.getElementById("music");
 
 const reveal = document.getElementById("birthdayReveal");
 const teddyWrap = document.getElementById("teddyWrap");
 const moreButton = document.getElementById("moreButton");
-const lightsButton = document.getElementById("lightsButton");
-
-const cakeStage = document.getElementById("cakeStage");
-const cakeMessage = document.getElementById("cakeMessage");
-const cakeNext = document.getElementById("cakeNext");
-
-
-/* =========================
-   VARIABLES
-========================= */
 
 let fireworksRunning = false;
 let magicStarted = false;
-
 let fireworksInterval = null;
 let rocketInterval = null;
 let animationFrame = null;
@@ -1202,138 +971,72 @@ let rockets = [];
 
 let cakeHasBeenCut = false;
 let cakePointerStart = null;
-let giftOpened = false;
 
-let sequenceTimers = [];
-
-
-/* =========================
-   PAGE NAVIGATION
-========================= */
+/* PAGE NAVIGATION */
 
 function showPage(page){
-
   document.querySelectorAll(".page").forEach(p=>{
     p.classList.remove("active");
   });
-
   page.classList.add("active");
 }
 
 function openSecondPage(){
-
   showPage(page2);
-
 }
 
 function openCakePage(){
-
   stopFireworks();
-
   showPage(page3);
-
 }
 
 function openFinalPage(){
-
   showPage(page4);
-
-  launchGiftConfetti();
-
 }
 
-
-/* =========================
-   TIMER MANAGEMENT
-========================= */
-
-function sequenceTimeout(callback,delay){
-
-  const timer = setTimeout(callback,delay);
-
-  sequenceTimers.push(timer);
-
-}
-
-function clearSequenceTimers(){
-
-  sequenceTimers.forEach(timer=>clearTimeout(timer));
-
-  sequenceTimers=[];
-
-}
-
-
-/* =========================
-   CANVAS SIZE
-========================= */
+/* CANVAS SIZE */
 
 function resizeCanvas(){
-
   const dpr = Math.min(window.devicePixelRatio || 1,1.5);
 
   canvas.width = Math.floor(innerWidth*dpr);
   canvas.height = Math.floor(innerHeight*dpr);
 
   ctx.setTransform(dpr,0,0,dpr,0,0);
-
 }
 
 window.addEventListener("resize",resizeCanvas);
-
 resizeCanvas();
 
-
-/* =========================
-   AUDIO
-========================= */
+/* AUDIO */
 
 function playBlastSound(){
-
-  if(!FIRECRACKER_URL ||
-     FIRECRACKER_URL.includes("PASTE_")) return;
+  if(!FIRECRACKER_URL || FIRECRACKER_URL.includes("PASTE_")) return;
 
   const sound = new Audio(FIRECRACKER_URL);
-
-  sound.volume=0.3;
-
+  sound.volume = 0.35;
   sound.play().catch(()=>{});
-
 }
 
 function playBirthdayMusic(){
+  if(!MUSIC_URL || MUSIC_URL.includes("PASTE_")) return;
 
-  if(!MUSIC_URL ||
-     MUSIC_URL.includes("PASTE_")) return;
-
-  music.src=MUSIC_URL;
-  music.volume=0.5;
-
+  music.src = MUSIC_URL;
+  music.volume = 0.5;
   music.play().catch(()=>{});
-
 }
 
-
-/* =========================
-   SCREEN SHAKE
-========================= */
+/* SCREEN SHAKE */
 
 function shakeScreen(){
-
   page2.classList.remove("shake");
-
   void page2.offsetWidth;
-
   page2.classList.add("shake");
-
 }
 
+/* REALISTIC GOLDEN FIREWORKS */
 
-/* =========================
-   GOLDEN FIREWORKS
-========================= */
-
-const colors=[
+const colors = [
   "#FFF6C7",
   "#FFD700",
   "#FFC247",
@@ -1343,208 +1046,148 @@ const colors=[
 ];
 
 function randomColor(){
-
-  return colors[
-    Math.floor(Math.random()*colors.length)
-  ];
-
+  return colors[Math.floor(Math.random()*colors.length)];
 }
-
 
 function createFirework(x,y,power=1){
-
-  const count=Math.floor(65*power);
+  const count = Math.floor(85*power);
 
   for(let i=0;i<count;i++){
-
-    const angle=Math.random()*Math.PI*2;
-
-    const speed=(Math.random()*5+1.2)*power;
+    const angle = Math.random()*Math.PI*2;
+    const speed = (Math.random()*5+1.2)*power;
 
     particles.push({
-
       x:x,
       y:y,
-
       oldX:x,
       oldY:y,
-
       vx:Math.cos(angle)*speed,
       vy:Math.sin(angle)*speed,
-
       gravity:0.035+Math.random()*0.025,
-
       alpha:1,
-
       decay:Math.random()*0.012+0.006,
-
       width:Math.random()*1.6+0.5,
-
       color:randomColor()
-
     });
-
   }
 
-  if(particles.length>1400){
+  for(let i=0;i<22;i++){
+    const angle=Math.random()*Math.PI*2;
+    const speed=Math.random()*2.5;
 
-    particles.splice(0,particles.length-1400);
-
+    particles.push({
+      x:x,
+      y:y,
+      oldX:x,
+      oldY:y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      gravity:0.02,
+      alpha:1,
+      decay:0.018,
+      width:1,
+      color:"#FFFBE8"
+    });
   }
 
+  if(particles.length>1800){
+    particles.splice(0,particles.length-1800);
+  }
 }
 
-
-/* =========================
-   FIREWORK GROUPS
-========================= */
+/* FIREWORK GROUPS */
 
 function burstGroup(){
-
   if(!fireworksRunning) return;
 
   const w=innerWidth;
   const h=innerHeight;
 
-  const amount=2+Math.floor(Math.random()*3);
+  const amount=3+Math.floor(Math.random()*3);
 
   for(let i=0;i<amount;i++){
-
     const x=w*(0.10+Math.random()*0.80);
-
     const y=h*(0.10+Math.random()*0.43);
 
-    createFirework(
-      x,
-      y,
-      0.8+Math.random()*0.7
-    );
-
+    createFirework(x,y,0.75+Math.random()*0.65);
   }
 
   shakeScreen();
-
   playBlastSound();
-
 }
 
-
-/* =========================
-   ROCKETS
-========================= */
+/* ROCKETS */
 
 function launchRocket(){
-
-  if(!fireworksRunning || rockets.length>=7) return;
+  if(!fireworksRunning || rockets.length>=9) return;
 
   rockets.push({
-
     x:innerWidth*(0.12+Math.random()*0.76),
-
     y:innerHeight+10,
-
     targetY:innerHeight*(0.10+Math.random()*0.32),
-
     speed:5+Math.random()*2.5,
-
     trail:[],
-
     color:randomColor()
-
   });
-
 }
-
 
 function explodeRocket(rocket){
-
-  createFirework(
-    rocket.x,
-    rocket.y,
-    0.9+Math.random()*0.5
-  );
-
+  createFirework(rocket.x,rocket.y,1+Math.random()*0.5);
+  shakeScreen();
   playBlastSound();
-
 }
 
-
-/* =========================
-   DRAW FIREWORKS
-========================= */
+/* DRAW ANIMATION */
 
 function drawFireworks(){
-
   if(!fireworksRunning) return;
 
   ctx.clearRect(0,0,innerWidth,innerHeight);
 
-  /* ROCKETS */
-
-  const remainingRockets=[];
-
   rockets.forEach(rocket=>{
+    rocket.trail.push({x:rocket.x,y:rocket.y});
 
-    rocket.trail.push({
-      x:rocket.x,
-      y:rocket.y
-    });
-
-    if(rocket.trail.length>10){
-
-      rocket.trail.shift();
-
-    }
+    if(rocket.trail.length>12) rocket.trail.shift();
 
     rocket.y-=rocket.speed;
 
     rocket.trail.forEach((point,index)=>{
-
-      ctx.globalAlpha=(index/rocket.trail.length)*0.6;
-
+      ctx.globalAlpha=(index/rocket.trail.length)*0.65;
       ctx.strokeStyle=rocket.color;
       ctx.lineWidth=2;
-
       ctx.beginPath();
-
       ctx.moveTo(point.x,point.y);
       ctx.lineTo(point.x,point.y+7);
-
       ctx.stroke();
-
     });
 
     ctx.globalAlpha=1;
-
     ctx.fillStyle="#FFF9D6";
+    ctx.shadowBlur=12;
+    ctx.shadowColor=rocket.color;
 
     ctx.beginPath();
-
     ctx.arc(rocket.x,rocket.y,2,0,Math.PI*2);
-
     ctx.fill();
 
+    ctx.shadowBlur=0;
+  });
+
+  const remainingRockets=[];
+
+  rockets.forEach(rocket=>{
     if(rocket.y<=rocket.targetY){
-
       explodeRocket(rocket);
-
     }else{
-
       remainingRockets.push(rocket);
-
     }
-
   });
 
   rockets=remainingRockets;
 
-
-  /* PARTICLES */
-
   particles=particles.filter(p=>p.alpha>0.025);
 
   particles.forEach(p=>{
-
     p.oldX=p.x;
     p.oldY=p.y;
 
@@ -1553,290 +1196,185 @@ function drawFireworks(){
 
     p.vx*=0.985;
     p.vy*=0.985;
-
     p.vy+=p.gravity;
 
     p.alpha-=p.decay;
 
     ctx.globalAlpha=Math.max(0,p.alpha);
-
     ctx.strokeStyle=p.color;
     ctx.lineWidth=p.width;
     ctx.lineCap="round";
+    ctx.shadowBlur=5;
+    ctx.shadowColor=p.color;
 
     ctx.beginPath();
-
     ctx.moveTo(p.oldX,p.oldY);
     ctx.lineTo(p.x,p.y);
-
     ctx.stroke();
 
+    ctx.shadowBlur=0;
   });
 
   ctx.globalAlpha=1;
 
   animationFrame=requestAnimationFrame(drawFireworks);
-
 }
 
-
-/* =========================
-   START FIREWORKS
-========================= */
+/* START FIREWORKS */
 
 function startFireworks(){
-
   if(fireworksRunning) return;
 
   resizeCanvas();
 
   fireworksRunning=true;
-
   particles=[];
   rockets=[];
 
   drawFireworks();
-
   burstGroup();
 
-  /* Continuous fireworks */
-
   fireworksInterval=setInterval(()=>{
-
     burstGroup();
-
-  },1300);
-
-
-  /* Rocket launches */
+  },1100);
 
   function launchGroup(){
-
     launchRocket();
-
-    setTimeout(()=>launchRocket(),300);
-
+    setTimeout(()=>launchRocket(),250);
+    setTimeout(()=>launchRocket(),500);
   }
 
   launchGroup();
 
-  rocketInterval=setInterval(launchGroup,1400);
-
+  rocketInterval=setInterval(launchGroup,1800);
 }
 
-
-/* =========================
-   STOP FIREWORKS
-========================= */
+/* STOP FIREWORKS */
 
 function stopFireworks(){
-
   fireworksRunning=false;
 
   if(fireworksInterval){
-
     clearInterval(fireworksInterval);
-
     fireworksInterval=null;
-
   }
 
   if(rocketInterval){
-
     clearInterval(rocketInterval);
-
     rocketInterval=null;
-
   }
 
   if(animationFrame){
-
     cancelAnimationFrame(animationFrame);
-
     animationFrame=null;
-
   }
 
   particles=[];
   rockets=[];
 
   ctx.clearRect(0,0,innerWidth,innerHeight);
-
 }
 
-
-/* =========================
-   PAGE 2 MAGIC SEQUENCE
-========================= */
+/* PAGE 2 BIRTHDAY SEQUENCE */
 
 function startMagic(){
-
   if(magicStarted) return;
 
   magicStarted=true;
 
-  lightsButton.style.display="none";
+  document.getElementById("lightsButton").style.display="none";
 
   playBirthdayMusic();
 
-  /* Golden lighting */
-
   document.getElementById("lightGlow").style.opacity="1";
-
 
   /* Moon appears */
 
-  sequenceTimeout(()=>{
-
+  setTimeout(()=>{
     document.getElementById("moon").style.opacity="1";
-
   },1500);
 
+  /* Fireworks begin */
 
-  /* Fireworks start */
-
-  sequenceTimeout(()=>{
-
+  setTimeout(()=>{
     startFireworks();
+  },3200);
 
-  },3000);
+  /* Birthday text slowly appears */
 
+  setTimeout(()=>{
+    reveal.style.opacity="1";
+  },6500);
 
-  /* Birthday text appears */
-
-  sequenceTimeout(()=>{
-
-    reveal.classList.remove("hide");
-
-    reveal.classList.add("show");
-
-  },5500);
-
-
-  /* After fireworks finish:
-     Stop fireworks.
-     Remove birthday text.
-     Change background to pink-white.
-     Show teddy.
-     Show There's More button.
+  /* AFTER FIREWORKS FINISH:
+     CHANGE BACKGROUND TO PINK-WHITE,
+     THEN SHOW TEDDY AND BUTTON.
   */
 
-  sequenceTimeout(()=>{
-
+  setTimeout(()=>{
     stopFireworks();
 
-    /* Remove birthday text first */
+    page2.classList.add("pink-theme");
 
-    reveal.classList.remove("show");
-    reveal.classList.add("hide");
+    teddyWrap.classList.add("show");
+    moreButton.classList.add("show");
 
-    /* Then change background */
-
-    sequenceTimeout(()=>{
-
-      page2.classList.add("pink-theme");
-
-      /* Teddy appears only after the text disappears */
-
-      sequenceTimeout(()=>{
-
-        teddyWrap.classList.add("show");
-
-        /* Button appears after teddy */
-
-        sequenceTimeout(()=>{
-
-          moreButton.classList.add("show");
-
-        },800);
-
-      },700);
-
-    },1300);
-
-  },22000);
-
+  },23000);
 }
 
+/* PAGE 3 MANUAL CAKE CUTTING */
 
-/* =========================
-   PAGE 3 - MANUAL CAKE CUT
-========================= */
+const cakeStage=document.getElementById("cakeStage");
+const cakeMessage=document.getElementById("cakeMessage");
+const cakeNext=document.getElementById("cakeNext");
 
 cakeStage.addEventListener("pointerdown",function(e){
-
   if(cakeHasBeenCut) return;
 
   cakePointerStart={
-
     x:e.clientX,
     y:e.clientY
-
   };
 
   cakeStage.setPointerCapture(e.pointerId);
-
 });
 
-
 cakeStage.addEventListener("pointerup",function(e){
-
   if(!cakePointerStart || cakeHasBeenCut) return;
 
   const distanceY=e.clientY-cakePointerStart.y;
-
-  const distanceX=Math.abs(
-    e.clientX-cakePointerStart.x
-  );
+  const distanceX=Math.abs(e.clientX-cakePointerStart.x);
 
   if(distanceY>125 && distanceX<85){
-
     cakeHasBeenCut=true;
 
     cakeStage.classList.add("cut");
 
-    cakeMessage.textContent=
-      "The first slice is ready! 🎉";
+    cakeMessage.textContent="The first slice is ready! 🎉";
 
     launchPartyConfetti();
 
-    /* Made a Wish button appears after cutting */
-
     setTimeout(()=>{
-
       cakeNext.classList.add("show");
-
     },1500);
 
   }else{
-
-    cakeMessage.textContent=
-      "Swipe from the top to the bottom ✨";
-
+    cakeMessage.textContent="Swipe from the top to the bottom ✨";
   }
 
   cakePointerStart=null;
-
 });
-
 
 cakeStage.addEventListener("pointercancel",function(){
-
   cakePointerStart=null;
-
 });
 
-
-/* =========================
-   PAGE 3 CONFETTI
-========================= */
+/* PAGE 3 CONFETTI */
 
 function launchPartyConfetti(){
-
   const page=page3;
 
   const confettiColors=[
-
     "#f45c91",
     "#ffd166",
     "#a8d8ea",
@@ -1844,25 +1382,18 @@ function launchPartyConfetti(){
     "#ff9f68",
     "#8ed6b5",
     "#ffffff"
-
   ];
 
   for(let wave=0;wave<3;wave++){
-
     setTimeout(()=>{
-
-      for(let i=0;i<55;i++){
-
+      for(let i=0;i<65;i++){
         const piece=document.createElement("div");
 
         piece.className="party-confetti";
-
         piece.style.left=Math.random()*100+"%";
 
         piece.style.background=
-          confettiColors[
-            Math.floor(Math.random()*confettiColors.length)
-          ];
+          confettiColors[Math.floor(Math.random()*confettiColors.length)];
 
         piece.style.borderRadius=
           Math.random()>0.5?"50%":"2px";
@@ -1877,152 +1408,105 @@ function launchPartyConfetti(){
           (Math.random()*260-130)+"px"
         );
 
-        piece.style.animationDelay=
-          (Math.random()*0.7)+"s";
+        piece.style.animationDelay=(Math.random()*0.7)+"s";
 
         page.appendChild(piece);
 
         setTimeout(()=>piece.remove(),6000);
-
       }
-
     },wave*450);
-
   }
-
 }
 
+/* PAGE 4 GIFT REVEAL */
 
-/* =========================
-   PAGE 4 CONFETTI
-========================= */
+let giftOpened=false;
+
+function openGift(){
+  if(giftOpened) return;
+
+  giftOpened=true;
+
+  document.getElementById("giftButton").textContent="🎊";
+  document.getElementById("giftHint").textContent="Your surprise is here!";
+
+  document.getElementById("giftMessage").classList.add("show");
+
+  launchGiftConfetti();
+}
+
+/* PAGE 4 CONFETTI */
 
 function launchGiftConfetti(){
-
   const page=page4;
 
-  const confettiColors=[
-
+  const colors=[
     "#f45c91",
     "#ffd166",
     "#b99be8",
     "#ff9fba",
     "#8ed6b5",
     "#ffffff"
-
   ];
 
   for(let wave=0;wave<3;wave++){
-
     setTimeout(()=>{
-
       for(let i=0;i<35;i++){
-
         const piece=document.createElement("div");
 
         piece.className="party-confetti";
-
         piece.style.left=Math.random()*100+"%";
+        piece.style.background=colors[Math.floor(Math.random()*colors.length)];
 
-        piece.style.background=
-          confettiColors[
-            Math.floor(Math.random()*confettiColors.length)
-          ];
-
-        piece.style.setProperty(
-          "--duration",
-          (3+Math.random()*2)+"s"
-        );
-
-        piece.style.setProperty(
-          "--drift",
-          (Math.random()*200-100)+"px"
-        );
+        piece.style.setProperty("--duration",(3+Math.random()*2)+"s");
+        piece.style.setProperty("--drift",(Math.random()*200-100)+"px");
 
         page.appendChild(piece);
 
         setTimeout(()=>piece.remove(),6000);
-
       }
-
     },wave*500);
-
   }
-
 }
 
-
-/* =========================
-   RESTART EVERYTHING
-========================= */
+/* RESTART */
 
 function restartSurprise(){
-
   stopFireworks();
 
-  clearSequenceTimers();
-
   magicStarted=false;
-
   cakeHasBeenCut=false;
-
   cakePointerStart=null;
-
   giftOpened=false;
 
-  /* Reset birthday text */
-
-  reveal.classList.remove("show");
-  reveal.classList.remove("hide");
-
-  reveal.style.opacity="";
-  reveal.style.visibility="";
-
-
-  /* Reset teddy */
+  reveal.style.opacity="0";
 
   teddyWrap.classList.remove("show");
-
   moreButton.classList.remove("show");
 
-
-  /* Restore original background */
+  /* RESTORE DARK BACKGROUND FOR NEXT PLAY */
 
   page2.classList.remove("pink-theme");
 
-
-  /* Reset lights */
-
   document.getElementById("moon").style.opacity="0";
-
   document.getElementById("lightGlow").style.opacity="0";
 
-  lightsButton.style.display="block";
-
-
-  /* Reset cake */
+  document.getElementById("lightsButton").style.display="block";
 
   cakeStage.classList.remove("cut");
-
   cakeMessage.textContent="Make the first cut ✨";
-
   cakeNext.classList.remove("show");
 
-
-  /* Reset final teddy animation */
+  document.getElementById("giftButton").textContent="🎁";
+  document.getElementById("giftHint").textContent="Tap the gift to open it ✨";
+  document.getElementById("giftMessage").classList.remove("show");
 
   showPage(page1);
 
-
-  /* Stop music */
-
   music.pause();
-
   music.currentTime=0;
-
 }
 
 </script>
-
 </body>
 </html>
