@@ -130,6 +130,7 @@ body{
   font-size:25px;
   bottom:25px;
 }
+
 .flower-left{left:15px}
 .flower-right{right:15px}
 
@@ -152,12 +153,24 @@ body{
   color:#b58b96;
 }
 
-/* PAGE 2 - PINK AND WHITE THEME */
+/* PAGE 2 - ORIGINAL DARK BACKGROUND */
 
 #page2{
-  color:#713c59;
-  background:
-    radial-gradient(ellipse at 50% 35%,#ffffff 0%,#fff7fa 42%,#fce5ef 100%);
+  color:white;
+  background:radial-gradient(ellipse at bottom,#17243b,#080b19 65%,#02040a);
+  transition:background 2.5s ease;
+}
+
+/* PINK-WHITE BACKGROUND ONLY WHEN TEDDY APPEARS */
+
+#page2.pink-theme{
+  background:radial-gradient(
+    ellipse at center,
+    #ffffff 0%,
+    #fff8fb 40%,
+    #ffeaf2 72%,
+    #f8dce9 100%
+  );
 }
 
 .stars{
@@ -165,11 +178,11 @@ body{
   inset:0;
   pointer-events:none;
   background-image:
-    radial-gradient(2px 2px at 20% 30%,#eaa2bd,transparent),
-    radial-gradient(2px 2px at 70% 20%,#eaa2bd,transparent),
-    radial-gradient(2px 2px at 85% 65%,#eaa2bd,transparent),
-    radial-gradient(1px 1px at 35% 80%,#d88bad,transparent),
-    radial-gradient(2px 2px at 55% 50%,#eaa2bd,transparent);
+    radial-gradient(2px 2px at 20% 30%,white,transparent),
+    radial-gradient(1px 1px at 70% 20%,white,transparent),
+    radial-gradient(2px 2px at 85% 65%,white,transparent),
+    radial-gradient(1px 1px at 35% 80%,white,transparent),
+    radial-gradient(1px 1px at 55% 50%,white,transparent);
   background-size:300px 300px;
   animation:twinkle 5s ease-in-out infinite alternate;
 }
@@ -183,7 +196,7 @@ body{
   position:absolute;
   inset:0;
   opacity:0;
-  background:radial-gradient(ellipse at 50% 65%,#f6b6d055,transparent 65%);
+  background:radial-gradient(ellipse at 50% 65%,#e6ad4a55,transparent 65%);
   transition:opacity 4s;
   pointer-events:none;
 }
@@ -193,15 +206,15 @@ body{
   width:75px;
   height:75px;
   border-radius:50%;
-  background:#fff4df;
-  box-shadow:0 0 35px #f4c7d8,0 0 80px #f4c7d855;
+  background:#fff0c9;
+  box-shadow:0 0 35px #ffe5a1,0 0 80px #ffe5a155;
   top:12%;
   right:15%;
   opacity:0;
   transition:opacity 4s;
 }
 
-/* FIREWORKS BEHIND TEXT */
+/* FIREWORKS BEHIND BIRTHDAY TEXT */
 
 #fireworks{
   position:absolute;
@@ -212,43 +225,21 @@ body{
   z-index:2;
 }
 
-/* BIRTHDAY TEXT - BOLD GOLDEN SHINE */
-
 #birthdayReveal{
   position:absolute;
   left:0;
   right:0;
   top:29%;
   padding:0 12px;
-  font-family:'Playfair Display',serif;
-  font-size:clamp(35px,8.5vw,68px);
-  font-weight:700;
-  letter-spacing:.4px;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(42px,10vw,76px);
   line-height:1.3;
-  background:linear-gradient(
-    110deg,
-    #a94d75 10%,
-    #e5a34c 30%,
-    #fff0bd 45%,
-    #d77a9d 60%,
-    #a94d75 80%
-  );
-  background-size:250% auto;
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 5px #d88bad65);
+  color:#ffe6a0;
+  text-shadow:0 0 12px #ffc94a,0 0 30px #d99c26;
   opacity:0;
   transition:opacity 7s ease;
   z-index:6;
   pointer-events:none;
-  animation:textShine 4s linear infinite;
-}
-
-@keyframes textShine{
-  0%{background-position:100% center}
-  100%{background-position:-150% center}
 }
 
 #lightsButton{
@@ -256,17 +247,17 @@ body{
   bottom:15%;
   z-index:8;
   margin:0;
-  border:1px solid #e9a8c0;
+  border:1px solid #ffe2a0;
   border-radius:50px;
   padding:15px 24px;
-  background:linear-gradient(135deg,#fff0f6,#f3b5ce);
-  color:#713c59;
+  background:linear-gradient(135deg,#fff0c7,#d9a64b);
+  color:#39230c;
   font-weight:600;
-  box-shadow:0 0 25px #e9a8c070;
+  box-shadow:0 0 25px #f4c96c70;
   cursor:pointer;
 }
 
-/* TEDDY - HIDDEN UNTIL WISHES FINISH */
+/* TEDDY */
 
 .teddy-wrap{
   position:absolute;
@@ -274,18 +265,18 @@ body{
   top:53%;
   width:190px;
   height:190px;
-  transform:translateX(-50%) scale(.75);
+  transform:translateX(-50%);
   opacity:0;
   visibility:hidden;
   z-index:7;
   pointer-events:none;
-  transition:opacity 1.5s ease,visibility 1.5s ease;
+  transition:opacity 1.5s,visibility 1.5s;
 }
 
 .teddy-wrap.show{
   opacity:1;
   visibility:visible;
-  animation:teddyEntrance 1.5s cubic-bezier(.2,.8,.2,1) forwards;
+  animation:teddyEntrance 1.5s ease forwards;
 }
 
 .teddy-picture{
@@ -294,17 +285,17 @@ body{
   height:100%;
   object-fit:contain;
   animation:teddyFloat 2.8s ease-in-out infinite;
-  filter:drop-shadow(0 5px 10px #b77b9250);
+  filter:drop-shadow(0 5px 10px #0005);
 }
 
 @keyframes teddyEntrance{
   0%{
     opacity:0;
-    transform:translateX(-50%) translateY(35px) scale(.65);
+    transform:translateX(-50%) translateY(25px) scale(.7);
   }
   70%{
     opacity:1;
-    transform:translateX(-50%) translateY(-7px) scale(1.05);
+    transform:translateX(-50%) translateY(-6px) scale(1.05);
   }
   100%{
     opacity:1;
@@ -337,7 +328,7 @@ body{
   color:#57243a;
   font-size:15px;
   font-weight:600;
-  box-shadow:0 0 25px #f4a6c770,0 8px 25px #0002;
+  box-shadow:0 0 25px #f4a6c770,0 8px 25px #0005;
   opacity:0;
   visibility:hidden;
   pointer-events:none;
@@ -742,14 +733,14 @@ body{
 
 @keyframes blastShake{
   0%{transform:translate(0,0)}
-  15%{transform:translate(-2px,1px)}
-  30%{transform:translate(2px,-1px)}
-  45%{transform:translate(-1px,-1px)}
-  60%{transform:translate(1px,1px)}
+  15%{transform:translate(-3px,2px)}
+  30%{transform:translate(3px,-2px)}
+  45%{transform:translate(-2px,-1px)}
+  60%{transform:translate(2px,1px)}
   100%{transform:translate(0,0)}
 }
 
-#page2.shake{animation:blastShake .22s ease-out}
+#page2.shake{animation:blastShake .25s ease-out}
 
 @media(max-width:480px){
   .intro-title{font-size:39px}
@@ -820,7 +811,6 @@ body{
 
   <div id="birthdayReveal">Happiest Birthday Paglii 🫰🏻</div>
 
-  <!-- TEDDY APPEARS ONLY AFTER THE WISHES FINISH -->
   <div class="teddy-wrap" id="teddyWrap">
     <img
       src="teddy-transparent.png"
@@ -976,7 +966,6 @@ let magicStarted = false;
 let fireworksInterval = null;
 let rocketInterval = null;
 let animationFrame = null;
-let lastFrameTime = 0;
 
 let particles = [];
 let rockets = [];
@@ -1026,7 +1015,7 @@ function playBlastSound(){
   if(!FIRECRACKER_URL || FIRECRACKER_URL.includes("PASTE_")) return;
 
   const sound = new Audio(FIRECRACKER_URL);
-  sound.volume = 0.25;
+  sound.volume = 0.35;
   sound.play().catch(()=>{});
 }
 
@@ -1046,7 +1035,7 @@ function shakeScreen(){
   page2.classList.add("shake");
 }
 
-/* FIREWORK COLORS */
+/* REALISTIC GOLDEN FIREWORKS */
 
 const colors = [
   "#FFF6C7",
@@ -1054,19 +1043,15 @@ const colors = [
   "#FFC247",
   "#FFE8A0",
   "#FFB52E",
-  "#FFFDF0",
-  "#FF9FC5",
-  "#F6C5DB"
+  "#FFFDF0"
 ];
 
 function randomColor(){
   return colors[Math.floor(Math.random()*colors.length)];
 }
 
-/* OPTIMIZED FIREWORK BURSTS */
-
 function createFirework(x,y,power=1){
-  const count = Math.floor(52*power);
+  const count = Math.floor(85*power);
 
   for(let i=0;i<count;i++){
     const angle = Math.random()*Math.PI*2;
@@ -1087,7 +1072,7 @@ function createFirework(x,y,power=1){
     });
   }
 
-  for(let i=0;i<12;i++){
+  for(let i=0;i<22;i++){
     const angle=Math.random()*Math.PI*2;
     const speed=Math.random()*2.5;
 
@@ -1106,12 +1091,12 @@ function createFirework(x,y,power=1){
     });
   }
 
-  if(particles.length>850){
-    particles.splice(0,particles.length-850);
+  if(particles.length>1800){
+    particles.splice(0,particles.length-1800);
   }
 }
 
-/* GROUP BURSTS */
+/* FIREWORK GROUPS */
 
 function burstGroup(){
   if(!fireworksRunning) return;
@@ -1119,13 +1104,13 @@ function burstGroup(){
   const w=innerWidth;
   const h=innerHeight;
 
-  const amount=2+Math.floor(Math.random()*2);
+  const amount=3+Math.floor(Math.random()*3);
 
   for(let i=0;i<amount;i++){
     const x=w*(0.10+Math.random()*0.80);
     const y=h*(0.10+Math.random()*0.43);
 
-    createFirework(x,y,0.8+Math.random()*0.5);
+    createFirework(x,y,0.75+Math.random()*0.65);
   }
 
   shakeScreen();
@@ -1135,7 +1120,7 @@ function burstGroup(){
 /* ROCKETS */
 
 function launchRocket(){
-  if(!fireworksRunning || rockets.length>=5) return;
+  if(!fireworksRunning || rockets.length>=9) return;
 
   rockets.push({
     x:innerWidth*(0.12+Math.random()*0.76),
@@ -1148,50 +1133,45 @@ function launchRocket(){
 }
 
 function explodeRocket(rocket){
-  createFirework(rocket.x,rocket.y,1);
+  createFirework(rocket.x,rocket.y,1+Math.random()*0.5);
+  shakeScreen();
+  playBlastSound();
 }
 
-/* DRAW FIREWORKS - REDUCED SHADOW WORK */
+/* DRAW ANIMATION */
 
-function drawFireworks(timestamp){
+function drawFireworks(){
   if(!fireworksRunning) return;
 
-  if(timestamp-lastFrameTime<30){
-    animationFrame=requestAnimationFrame(drawFireworks);
-    return;
-  }
-
-  lastFrameTime=timestamp;
-
   ctx.clearRect(0,0,innerWidth,innerHeight);
-
-  /* ROCKETS */
 
   rockets.forEach(rocket=>{
     rocket.trail.push({x:rocket.x,y:rocket.y});
 
-    if(rocket.trail.length>9) rocket.trail.shift();
+    if(rocket.trail.length>12) rocket.trail.shift();
 
     rocket.y-=rocket.speed;
 
-    ctx.strokeStyle=rocket.color;
-    ctx.lineWidth=2;
-    ctx.globalAlpha=.55;
-
-    ctx.beginPath();
-
     rocket.trail.forEach((point,index)=>{
-      if(index===0) ctx.moveTo(point.x,point.y);
-      else ctx.lineTo(point.x,point.y);
+      ctx.globalAlpha=(index/rocket.trail.length)*0.65;
+      ctx.strokeStyle=rocket.color;
+      ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.moveTo(point.x,point.y);
+      ctx.lineTo(point.x,point.y+7);
+      ctx.stroke();
     });
 
-    ctx.stroke();
     ctx.globalAlpha=1;
-
     ctx.fillStyle="#FFF9D6";
+    ctx.shadowBlur=12;
+    ctx.shadowColor=rocket.color;
+
     ctx.beginPath();
     ctx.arc(rocket.x,rocket.y,2,0,Math.PI*2);
     ctx.fill();
+
+    ctx.shadowBlur=0;
   });
 
   const remainingRockets=[];
@@ -1206,11 +1186,7 @@ function drawFireworks(timestamp){
 
   rockets=remainingRockets;
 
-  /* PARTICLES */
-
   particles=particles.filter(p=>p.alpha>0.025);
-
-  ctx.lineCap="round";
 
   particles.forEach(p=>{
     p.oldX=p.x;
@@ -1228,11 +1204,16 @@ function drawFireworks(timestamp){
     ctx.globalAlpha=Math.max(0,p.alpha);
     ctx.strokeStyle=p.color;
     ctx.lineWidth=p.width;
+    ctx.lineCap="round";
+    ctx.shadowBlur=5;
+    ctx.shadowColor=p.color;
 
     ctx.beginPath();
     ctx.moveTo(p.oldX,p.oldY);
     ctx.lineTo(p.x,p.y);
     ctx.stroke();
+
+    ctx.shadowBlur=0;
   });
 
   ctx.globalAlpha=1;
@@ -1250,26 +1231,23 @@ function startFireworks(){
   fireworksRunning=true;
   particles=[];
   rockets=[];
-  lastFrameTime=0;
 
-  animationFrame=requestAnimationFrame(drawFireworks);
-
+  drawFireworks();
   burstGroup();
 
   fireworksInterval=setInterval(()=>{
     burstGroup();
-  },1250);
+  },1100);
 
   function launchGroup(){
     launchRocket();
-    setTimeout(()=>{
-      if(fireworksRunning) launchRocket();
-    },300);
+    setTimeout(()=>launchRocket(),250);
+    setTimeout(()=>launchRocket(),500);
   }
 
   launchGroup();
 
-  rocketInterval=setInterval(launchGroup,1900);
+  rocketInterval=setInterval(launchGroup,1800);
 }
 
 /* STOP FIREWORKS */
@@ -1298,7 +1276,7 @@ function stopFireworks(){
   ctx.clearRect(0,0,innerWidth,innerHeight);
 }
 
-/* BIRTHDAY SEQUENCE */
+/* PAGE 2 BIRTHDAY SEQUENCE */
 
 function startMagic(){
   if(magicStarted) return;
@@ -1311,33 +1289,41 @@ function startMagic(){
 
   document.getElementById("lightGlow").style.opacity="1";
 
+  /* Moon appears */
+
   setTimeout(()=>{
     document.getElementById("moon").style.opacity="1";
   },1500);
+
+  /* Fireworks begin */
 
   setTimeout(()=>{
     startFireworks();
   },3200);
 
+  /* Birthday text slowly appears */
+
   setTimeout(()=>{
     reveal.style.opacity="1";
   },6500);
 
-  /* TEDDY APPEARS ONLY AFTER THE WISHING SHOW IS COMPLETE */
+  /* AFTER FIREWORKS FINISH:
+     CHANGE BACKGROUND TO PINK-WHITE,
+     THEN SHOW TEDDY AND BUTTON.
+  */
 
   setTimeout(()=>{
     stopFireworks();
 
-    teddyWrap.classList.add("show");
+    page2.classList.add("pink-theme");
 
-    setTimeout(()=>{
-      moreButton.classList.add("show");
-    },700);
+    teddyWrap.classList.add("show");
+    moreButton.classList.add("show");
 
   },23000);
 }
 
-/* CAKE CUTTING */
+/* PAGE 3 MANUAL CAKE CUTTING */
 
 const cakeStage=document.getElementById("cakeStage");
 const cakeMessage=document.getElementById("cakeMessage");
@@ -1433,7 +1419,7 @@ function launchPartyConfetti(){
   }
 }
 
-/* PAGE 4 GIFT */
+/* PAGE 4 GIFT REVEAL */
 
 let giftOpened=false;
 
@@ -1450,7 +1436,7 @@ function openGift(){
   launchGiftConfetti();
 }
 
-/* GIFT CONFETTI */
+/* PAGE 4 CONFETTI */
 
 function launchGiftConfetti(){
   const page=page4;
@@ -1498,6 +1484,10 @@ function restartSurprise(){
 
   teddyWrap.classList.remove("show");
   moreButton.classList.remove("show");
+
+  /* RESTORE DARK BACKGROUND FOR NEXT PLAY */
+
+  page2.classList.remove("pink-theme");
 
   document.getElementById("moon").style.opacity="0";
   document.getElementById("lightGlow").style.opacity="0";
