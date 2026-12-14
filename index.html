@@ -14,6 +14,7 @@
 html,body{width:100%;height:100%;overflow:hidden}
 body{font-family:Poppins,sans-serif;background:#080b19}
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
 .page{
  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
  flex-direction:column;padding:20px;overflow:hidden;
@@ -83,8 +84,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .cake-plate{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:290px;height:25px;border-radius:50%;background:linear-gradient(#fff,#e8e1d8);box-shadow:0 7px 12px #9e8c7b35}
 .cake-art{position:absolute;width:280px;height:240px;left:50%;bottom:28px;transform:translateX(-50%)}
 .cake-half{position:absolute;top:0;width:140px;height:240px;overflow:hidden;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.cake-half.left{left:0}
-.cake-half.right{right:0}
+.cake-half.left{left:0}.cake-half.right{right:0}
 .cake-design{position:absolute;top:0;width:280px;height:240px}
 .cake-half.left .cake-design{left:0}
 .cake-half.right .cake-design{left:-140px}
@@ -105,7 +105,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .cake-stage.cut .cake-half.left{transform:translateX(-42px) rotate(-5deg)}
 .cake-stage.cut .cake-half.right{transform:translateX(42px) rotate(5deg)}
 .cake-stage.cut .cut-line{opacity:0}
-#cakeMessage{font:16px "Playfair Display",serif;color:#d34f7c;min-height:25px;margin-top:0}
+#cakeMessage{font:16px "Playfair Display",serif;color:#d34f7c;min-height:25px}
 #cakeNext{margin-top:12px;padding:13px 27px;border:0;border-radius:40px;background:linear-gradient(135deg,#f58db0,#d94e83);color:white;font-weight:600;box-shadow:0 6px 20px #d94e8340;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s}
 #cakeNext.show{opacity:1;visibility:visible;pointer-events:auto}
 
@@ -114,13 +114,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .memory-content{width:100%;max-width:430px;text-align:center;z-index:2}
 .memory-title{font:600 clamp(28px,7vw,38px)/1.2 "Playfair Display",serif;color:#713c59}
 .memory-subtitle{font-size:12px;color:#a77a90;margin:10px 0 18px}
-.upload-label{
- display:inline-block;padding:13px 25px;border-radius:40px;
- background:linear-gradient(135deg,#f58db0,#d94e83);
- color:white;font-size:13px;font-weight:600;cursor:pointer;
- box-shadow:0 7px 20px #d94e8335
-}
-#photoUpload{display:none}
 #photoCount{font-size:11px;color:#b16e8b;margin:10px 0}
 .photo-frame{
  width:min(75vw,290px);height:min(43vh,350px);min-height:190px;
@@ -133,12 +126,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  0%{opacity:0;transform:scale(1.09)}
  100%{opacity:1;transform:scale(1)}
 }
-#startSlideshow{
- border:0;border-radius:40px;padding:13px 26px;
- background:linear-gradient(135deg,#f58db0,#d94e83);
- color:white;font-weight:600;
-}
-#startSlideshow:disabled{opacity:.45;cursor:not-allowed}
 .photo-controls{display:flex;justify-content:center;align-items:center;gap:15px;margin:10px 0}
 .photo-controls button{
  border:0;border-radius:30px;padding:10px 19px;
@@ -225,7 +212,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  </div>
 
  <button id="lightsButton">Oye, Turn On The Lights! 💡</button>
- <button id="moreButton">There's More <span>➜</span></button>
+ <button id="moreButton">There's More ➜</button>
 </section>
 
 <!-- PAGE 3 - CAKE -->
@@ -280,7 +267,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  </div>
 </section>
 
-<!-- PAGE 4 - PHOTO MEMORIES -->
+<!-- PAGE 4 - AUTOMATIC PHOTO MEMORIES -->
 <section class="page" id="page4">
  <div class="page-sparkles"></div>
 
@@ -295,21 +282,11 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
    Every picture holds a beautiful memory.
   </p>
 
-  <label for="photoUpload" class="upload-label">
-   📸 Choose Your Photos
-  </label>
-
-  <input type="file" id="photoUpload" accept="image/*" multiple>
-
-  <p id="photoCount">Select your favourite photos to begin ✨</p>
+  <p id="photoCount">A collection of beautiful memories ❤️</p>
 
   <div class="photo-frame">
    <img id="memoryPhoto" alt="Birthday memories">
   </div>
-
-  <button id="startSlideshow" disabled>
-   Start Our Memories ✨
-  </button>
 
   <div class="photo-controls">
    <button id="previousPhoto" disabled>❮</button>
@@ -352,6 +329,18 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 /* OPTIONAL AUDIO */
 const FIRECRACKER_URL = "";
 const MUSIC_URL = "";
+
+/* YOUR PHOTO DIRECT LINKS
+   Replace these sample links with your ImgBB DIRECT LINKS.
+   Add more links by copying the same format.
+*/
+const uploadedPhotos = [
+ "PASTE_YOUR_FIRST_DIRECT_IMAGE_LINK_HERE",
+ "PASTE_YOUR_SECOND_DIRECT_IMAGE_LINK_HERE",
+ "PASTE_YOUR_THIRD_DIRECT_IMAGE_LINK_HERE",
+ "PASTE_YOUR_FOURTH_DIRECT_IMAGE_LINK_HERE",
+ "PASTE_YOUR_FIFTH_DIRECT_IMAGE_LINK_HERE"
+];
 
 /* PAGE ELEMENTS */
 const pages = {
@@ -401,6 +390,7 @@ moreButton.addEventListener("click",()=>{
 
 cakeNext.addEventListener("click",()=>{
  showPage(pages.four);
+ startMemories();
 });
 
 function later(fn,delay){
@@ -711,21 +701,18 @@ function launchConfetti(parent,amount){
  }
 }
 
-/* PHOTO MEMORIES SLIDESHOW */
-const photoUpload=document.getElementById("photoUpload");
+/* AUTOMATIC PHOTO MEMORIES */
 const memoryPhoto=document.getElementById("memoryPhoto");
 const photoCount=document.getElementById("photoCount");
 const photoNumber=document.getElementById("photoNumber");
-
-const startSlideshow=document.getElementById("startSlideshow");
 const previousPhoto=document.getElementById("previousPhoto");
 const nextPhoto=document.getElementById("nextPhoto");
 const photoContinue=document.getElementById("photoContinue");
 
-let uploadedPhotos=[];
 let currentPhoto=0;
 let photoTimer=null;
 let slideshowStarted=false;
+let validPhotos=[];
 
 function stopSlideshow(){
  if(photoTimer){
@@ -734,41 +721,15 @@ function stopSlideshow(){
  }
 }
 
-photoUpload.addEventListener("change",function(){
-
- stopSlideshow();
-
- uploadedPhotos.forEach(url=>URL.revokeObjectURL(url));
-
- uploadedPhotos=Array.from(this.files)
-  .filter(file=>file.type.startsWith("image/"))
-  .map(file=>URL.createObjectURL(file));
-
- currentPhoto=0;
- slideshowStarted=false;
-
- memoryPhoto.classList.remove("visible");
- memoryPhoto.removeAttribute("src");
-
- photoContinue.classList.remove("show");
-
- photoCount.textContent=uploadedPhotos.length
-  +" beautiful photos selected ❤️";
-
- photoNumber.textContent="0 / "+uploadedPhotos.length;
-
- startSlideshow.disabled=uploadedPhotos.length===0;
- previousPhoto.disabled=true;
- nextPhoto.disabled=true;
-
- if(uploadedPhotos.length>0){
-  showPhoto(0);
- }
-});
+function preparePhotos(){
+ validPhotos=uploadedPhotos.filter(url=>
+  url.startsWith("https://") &&
+  !url.includes("PASTE_YOUR_")
+ );
+}
 
 function showPhoto(index){
-
- if(!uploadedPhotos.length)return;
+ if(!validPhotos.length)return;
 
  currentPhoto=index;
 
@@ -780,74 +741,73 @@ function showPhoto(index){
   memoryPhoto.classList.add("visible");
  };
 
- memoryPhoto.src=uploadedPhotos[currentPhoto];
+ memoryPhoto.onerror=()=>{
+  photoCount.textContent="This photo could not load. Please check its direct link.";
+ };
 
- photoNumber.textContent=(currentPhoto+1)
-  +" / "+uploadedPhotos.length;
+ memoryPhoto.src=validPhotos[currentPhoto];
+
+ photoNumber.textContent=
+  (currentPhoto+1)+" / "+validPhotos.length;
 
  previousPhoto.disabled=currentPhoto===0;
- nextPhoto.disabled=currentPhoto===uploadedPhotos.length-1;
+ nextPhoto.disabled=currentPhoto===validPhotos.length-1;
 }
 
 function finishSlideshow(){
-
  stopSlideshow();
 
+ photoCount.textContent="Every memory is special! ❤️";
  photoContinue.classList.add("show");
- photoCount.textContent="All your beautiful memories! ❤️";
 }
 
-startSlideshow.addEventListener("click",()=>{
-
- if(!uploadedPhotos.length)return;
-
- stopSlideshow();
+function startMemories(){
+ if(slideshowStarted)return;
 
  slideshowStarted=true;
- currentPhoto=0;
+ preparePhotos();
 
+ if(!validPhotos.length){
+  photoCount.textContent="No photo links added yet. Please add your image URLs.";
+  photoNumber.textContent="0 / 0";
+  return;
+ }
+
+ currentPhoto=0;
  photoContinue.classList.remove("show");
 
- showPhoto(currentPhoto);
+ photoCount.textContent="Made with love, just for you ❤️";
+
+ showPhoto(0);
 
  photoTimer=setInterval(()=>{
-
-  if(currentPhoto<uploadedPhotos.length-1){
+  if(currentPhoto<validPhotos.length-1){
    showPhoto(currentPhoto+1);
   }else{
    finishSlideshow();
   }
-
- },3500);
-
-});
+ },4000);
+}
 
 previousPhoto.addEventListener("click",()=>{
-
  if(currentPhoto>0){
   showPhoto(currentPhoto-1);
  }
-
 });
 
 nextPhoto.addEventListener("click",()=>{
-
- if(currentPhoto<uploadedPhotos.length-1){
+ if(currentPhoto<validPhotos.length-1){
   showPhoto(currentPhoto+1);
  }
-
 });
 
 photoContinue.addEventListener("click",()=>{
-
  stopSlideshow();
  showPage(pages.five);
-
 });
 
 /* GIFT */
 function openGift(){
-
  if(giftOpened)return;
  giftOpened=true;
 
@@ -862,7 +822,6 @@ document.getElementById("giftButton").addEventListener("click",openGift);
 
 /* RESTART EVERYTHING */
 function restartSurprise(){
-
  clearTimers();
  stopFireworks();
  stopSlideshow();
@@ -871,6 +830,7 @@ function restartSurprise(){
  cakeCut=false;
  giftOpened=false;
  pointerStart=null;
+ slideshowStarted=false;
 
  birthdayText.style.opacity="0";
  birthdayText.style.visibility="hidden";
@@ -894,20 +854,11 @@ function restartSurprise(){
 
  document.querySelectorAll(".confetti").forEach(el=>el.remove());
 
- /* Reset slideshow */
- uploadedPhotos.forEach(url=>URL.revokeObjectURL(url));
- uploadedPhotos=[];
- currentPhoto=0;
- slideshowStarted=false;
-
- photoUpload.value="";
+ /* Reset photos */
  memoryPhoto.removeAttribute("src");
  memoryPhoto.classList.remove("visible");
-
- photoCount.textContent="Select your favourite photos to begin ✨";
+ photoCount.textContent="A collection of beautiful memories ❤️";
  photoNumber.textContent="0 / 0";
-
- startSlideshow.disabled=true;
  previousPhoto.disabled=true;
  nextPhoto.disabled=true;
  photoContinue.classList.remove("show");
