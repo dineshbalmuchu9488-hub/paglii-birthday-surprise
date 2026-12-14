@@ -3,910 +3,285 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#080b19">
 <title>Happy Birthday Madam Jii ✨</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  width:100%;height:100vh;overflow:hidden;
+  background:radial-gradient(ellipse at bottom,#17243b 0%,#080b19 65%,#02040a 100%);
+  color:white;font-family:'Poppins',sans-serif;
 }
-
-body {
-    width: 100%;
-    min-height: 100vh;
-    overflow: hidden;
-    font-family: 'Segoe UI', sans-serif;
-    color: white;
-    background: #050914;
+.page{
+  position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;text-align:center;
+  padding:25px;opacity:0;visibility:hidden;
+  transition:opacity 1.5s ease;
 }
-
-.page {
-    position: fixed;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 25px;
-    overflow: hidden;
+.page.active{opacity:1;visibility:visible}
+.stars{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,white,transparent),
+    radial-gradient(1px 1px at 70% 20%,white,transparent),
+    radial-gradient(2px 2px at 85% 65%,white,transparent),
+    radial-gradient(1px 1px at 35% 80%,white,transparent),
+    radial-gradient(1px 1px at 55% 50%,white,transparent);
+  background-size:300px 300px;
+  animation:twinkle 5s ease-in-out infinite alternate;
 }
-
-.page.active {
-    display: flex;
+@keyframes twinkle{from{opacity:.3}to{opacity:.9}}
+h1{font-size:clamp(30px,7vw,52px);margin-bottom:18px}
+p{font-size:15px;line-height:1.8;color:#e1e5ee}
+button{
+  margin-top:30px;padding:14px 28px;border:1px solid #e5c46c;
+  background:linear-gradient(135deg,#f8dc8b,#bd8a2c);
+  color:#17100a;border-radius:40px;font-size:15px;font-weight:600;
+  cursor:pointer;box-shadow:0 0 25px #e9bd5940;
 }
-
-/* PAGE 1 */
-
-#page1 {
-    background:
-        radial-gradient(ellipse at 50% 40%, #1c2a3a 0%, #080d19 55%, #000 100%);
+button:active{transform:scale(.97)}
+#page2{background:#050914;overflow:hidden}
+#lightGlow{
+  position:absolute;inset:0;opacity:0;
+  background:radial-gradient(ellipse at 50% 65%,#e6ad4a55,transparent 65%);
+  transition:opacity 4s ease;pointer-events:none;
 }
-
-.stars {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        radial-gradient(2px 2px at 20% 30%, white, transparent),
-        radial-gradient(2px 2px at 70% 20%, white, transparent),
-        radial-gradient(1px 1px at 40% 70%, white, transparent),
-        radial-gradient(2px 2px at 85% 65%, white, transparent),
-        radial-gradient(1px 1px at 15% 85%, white, transparent),
-        radial-gradient(2px 2px at 55% 50%, white, transparent);
-    background-size: 250px 250px;
-    animation: starsMove 35s linear infinite;
+#moon{
+  position:absolute;width:75px;height:75px;border-radius:50%;
+  background:#fff0c9;box-shadow:0 0 35px #ffe5a1;
+  top:12%;right:15%;opacity:0;transition:opacity 4s;
 }
-
-@keyframes starsMove {
-    from { transform: translateY(0); }
-    to { transform: translateY(-250px); }
+#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#birthdayReveal{
+  position:absolute;left:0;right:0;top:43%;padding:0 12px;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(40px,10vw,76px);
+  color:#ffe6a0;
+  text-shadow:0 0 12px #ffc94a,0 0 30px #d99c26;
+  opacity:0;transition:opacity 5s ease;
+  pointer-events:none;
 }
-
-.content {
-    position: relative;
-    z-index: 5;
-    max-width: 500px;
-    animation: fadeIn 1.5s ease;
+#page3{
+  background:radial-gradient(ellipse at center,#26334b,#090d1b 75%);
 }
-
-h1 {
-    font-size: clamp(30px, 7vw, 48px);
-    margin-bottom: 18px;
-    text-shadow: 0 0 20px #b5c9ff66;
+.card{
+  max-width:440px;width:100%;padding:35px 24px;
+  border:1px solid #d8b45d66;border-radius:25px;
+  background:#ffffff0b;box-shadow:0 0 45px #d5a83b20;
+  backdrop-filter:blur(8px);
 }
-
-p {
-    color: #d4d9e8;
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 25px;
+.cake{font-size:55px;margin-bottom:20px}
+.card h1{
+  font-family:'Great Vibes',cursive;color:#ffe3a0;
+  font-size:clamp(40px,9vw,60px);
+  text-shadow:0 0 20px #dcae4b;
 }
-
-button {
-    border: 1px solid #ffffff66;
-    border-radius: 35px;
-    padding: 14px 27px;
-    color: white;
-    font-size: 15px;
-    font-weight: 600;
-    background: linear-gradient(135deg, #6578c8, #9a70bd);
-    box-shadow: 0 0 25px #8c82ff55;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:active {
-    transform: scale(.95);
-}
-
-button:disabled {
-    opacity: .7;
-    cursor: default;
-}
-
-/* PAGE 2 */
-
-#page2 {
-    background: #02040a;
-}
-
-.room-light {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    background:
-        radial-gradient(ellipse at 50% 45%,
-        #ffe8a8 0%,
-        #d49b4d55 18%,
-        #704b2430 42%,
-        transparent 70%);
-    transition: opacity 2.5s ease;
-    pointer-events: none;
-    z-index: 1;
-}
-
-#page2.lights-on .room-light {
-    opacity: 1;
-}
-
-/* SIMPLE NIGHT SKY */
-
-.sky {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    z-index: 2;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 75%, #182b49 0%, transparent 55%),
-        linear-gradient(to bottom, #020817 0%, #07152b 55%, #101d32 100%);
-    transition: opacity 3s ease;
-}
-
-#page2.sky-visible .sky {
-    opacity: 1;
-}
-
-.sky-stars {
-    position: absolute;
-    inset: 0;
-    background-image:
-        radial-gradient(1.5px 1.5px at 15% 22%, #ffffffaa, transparent),
-        radial-gradient(1px 1px at 38% 15%, #ffffff88, transparent),
-        radial-gradient(1.5px 1.5px at 72% 30%, #ffffff99, transparent),
-        radial-gradient(1px 1px at 88% 55%, #ffffff88, transparent);
-}
-
-/* MOON */
-
-.moon {
-    position: absolute;
-    z-index: 3;
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    top: 13%;
-    right: 16%;
-    background: #fff5d5;
-    box-shadow:
-        0 0 25px #fff2c9,
-        0 0 70px #fff2c977,
-        0 0 130px #fff2c944;
-    opacity: 0;
-    transform: scale(.5);
-    transition: all 2s ease;
-}
-
-#page2.moon-visible .moon {
-    opacity: 1;
-    transform: scale(1);
-}
-
-/* FIREWORK CANVAS */
-
-#fireworks {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 4;
-    pointer-events: none;
-}
-
-/* SMALL BLAST FLASH */
-
-.blast-flash {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    pointer-events: none;
-    background: white;
-    opacity: 0;
-}
-
-.blast-flash.flash {
-    animation: blastFlash .45s ease-out;
-}
-
-@keyframes blastFlash {
-    0% { opacity: .22; }
-    100% { opacity: 0; }
-}
-
-/* GENTLE SCREEN IMPACT */
-
-#page2.shake {
-    animation: screenShake .3s ease;
-}
-
-@keyframes screenShake {
-    0% { transform: translate(0, 0); }
-    25% { transform: translate(-2px, 1px); }
-    50% { transform: translate(2px, -1px); }
-    75% { transform: translate(-1px, 1px); }
-    100% { transform: translate(0, 0); }
-}
-
-/* PAGE 2 CONTENT */
-
-.page2-content {
-    position: relative;
-    z-index: 5;
-    width: 100%;
-    max-width: 500px;
-    transition: opacity 1s ease;
-}
-
-#page2.sky-visible .page2-content {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* GOLDEN BIRTHDAY MESSAGE */
-
-.birthday-reveal {
-    position: absolute;
-    z-index: 7;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 20px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 5s ease-in-out;
-}
-
-.birthday-reveal.show {
-    opacity: 1;
-}
-
-.birthday-reveal h1 {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(52px, 11vw, 88px);
-    font-weight: normal;
-    line-height: 1.5;
-    max-width: 750px;
-    margin: 0;
-    background: linear-gradient(
-        120deg,
-        #fffbe6,
-        #ffe7a0,
-        #dba83e,
-        #fff2bd,
-        #c58b25
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 12px #ffc857)
-            drop-shadow(0 0 28px #d99b2b);
-    animation: goldenGlow 4s ease-in-out infinite alternate;
-}
-
-@keyframes goldenGlow {
-    from {
-        filter: drop-shadow(0 0 8px #e9b84c);
-    }
-    to {
-        filter: drop-shadow(0 0 24px #ffe29a)
-                drop-shadow(0 0 38px #d99b2b);
-    }
-}
-
-/* PAGE 3 */
-
-#page3 {
-    background:
-        radial-gradient(ellipse at 50% 35%, #263a59 0%, #0a1020 55%, #02040a 100%);
-}
-
-.birthday-card {
-    position: relative;
-    z-index: 5;
-    max-width: 500px;
-    animation: fadeIn 1.8s ease;
-}
-
-.cake {
-    font-size: 75px;
-    margin-bottom: 20px;
-    filter: drop-shadow(0 0 20px #ffb5d5);
-}
-
-#page3 h1 {
-    color: #ffe0ef;
-    text-shadow: 0 0 25px #ff8fc6;
-}
-
-.wish {
-    color: #f1dced;
-    font-size: 17px;
-    line-height: 1.8;
-}
-
-.signature {
-    margin-top: 30px;
-    color: #d6c4ff;
-    letter-spacing: 3px;
-    font-size: 12px;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+.card h2{font-size:17px;color:#f4d58b;margin:14px 0}
+.card p{font-size:14px}
+.signature{margin-top:25px;color:#e7c879;font-size:11px;letter-spacing:2px}
 </style>
 </head>
 
 <body>
 
 <!-- PAGE 1 -->
-
 <section class="page active" id="page1">
-    <div class="stars"></div>
-
-    <div class="content">
-        <h1>Something Special Is Waiting ✨</h1>
-        <p>
-            A little surprise is waiting for you.
-            Are you ready to see it?
-        </p>
-        <button onclick="showPage2()">
-            Open Your Surprise ✨
-        </button>
-    </div>
+  <div class="stars"></div>
+  <h1>Something Special Is Waiting ✨</h1>
+  <p>A little surprise is waiting just for you...</p>
+  <button onclick="openSecondPage()">Open Your Surprise ✨</button>
 </section>
 
 <!-- PAGE 2 -->
-
 <section class="page" id="page2">
-
-    <div class="room-light"></div>
-
-    <div class="sky">
-        <div class="sky-stars"></div>
-    </div>
-
-    <div class="moon"></div>
-
-    <canvas id="fireworks"></canvas>
-    <div class="blast-flash" id="blastFlash"></div>
-
-    <div class="page2-content">
-        <h1>Oye, Turn On The Lights! 💡</h1>
-        <p>
-            Something magical is about to happen...
-        </p>
-        <button id="lightsButton" onclick="startMagic()">
-            Turn On The Lights ✨
-        </button>
-    </div>
-
-    <div class="birthday-reveal" id="birthdayReveal">
-        <h1>Happy Birthday Madam Jii ✨</h1>
-    </div>
-
+  <div id="lightGlow"></div>
+  <div class="stars"></div>
+  <div id="moon"></div>
+  <canvas id="fireworks"></canvas>
+  <div id="birthdayReveal">Happy Birthday Madam Jii ✨</div>
+  <button id="lightsButton" onclick="startMagic()">Oye, Turn On The Lights! 💡</button>
 </section>
 
 <!-- PAGE 3 -->
-
 <section class="page" id="page3">
-
-    <div class="birthday-card">
-        <div class="cake">🎂</div>
-
-        <h1>Happy Birthday Madam Jii! ✨</h1>
-
-        <p style="color:#f5d9ee;">
-            To Someone Truly Special 💛
-        </p>
-
-        <div class="wish">
-            May your special day be filled with happiness,
-            beautiful memories, endless smiles and wonderful
-            surprises.
-
-            <br><br>
-
-            Keep smiling, keep shining and never stop
-            being the amazing person you are.
-
-            <br><br>
-
-            Wishing you a beautiful year ahead! ✨
-        </div>
-
-        <div class="signature">
-            A LITTLE WISH FROM YOUR FRIEND ✨
-        </div>
-    </div>
-
+  <div class="card">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday Madam Jii! ✨</h1>
+    <h2>To Someone Truly Special 💛</h2>
+    <p>
+      Wishing you a day filled with happiness, laughter,
+      beautiful memories and countless reasons to smile.
+      May this new year bring you success, peace and
+      everything wonderful you deserve.
+      <br><br>
+      Keep smiling and keep shining. Have an amazing birthday!
+    </p>
+    <div class="signature">A LITTLE WISH FROM YOUR FRIEND ✨</div>
+  </div>
 </section>
 
+<audio id="music" loop></audio>
+<audio id="blastSound"></audio>
+
 <script>
-
-/* PAGE SWITCHING */
-
-function showPage(pageId) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
-}
-
-function showPage2() {
-    showPage("page2");
-}
-
-/* =====================================
-   AUDIO URL SETTINGS
-===================================== */
-
 const MUSIC_URL = "PASTE_YOUR_MUSIC_URL_HERE";
-
 const FIRECRACKER_URL = "PASTE_YOUR_FIRECRACKER_SOUND_URL_HERE";
 
-/* BACKGROUND MUSIC */
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const page3=document.getElementById("page3");
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+const reveal=document.getElementById("birthdayReveal");
 
-const bgMusic = new Audio();
-bgMusic.loop = true;
-bgMusic.volume = 0.45;
-bgMusic.preload = "auto";
+let particles=[];
+let fireworksRunning=false;
+let fireworksInterval=null;
+let animationFrame=null;
+let magicStarted=false;
 
-function startAudioSystem() {
+const colors=["#FFD700","#FFF1A8","#FFC247","#FFE082","#FFB000"];
 
-    if (!MUSIC_URL || MUSIC_URL.includes("PASTE_YOUR")) {
-        console.warn("Add your background music URL.");
-        return;
-    }
-
-    bgMusic.src = MUSIC_URL;
-
-    bgMusic.play().catch(error => {
-        console.error("Music playback error:", error);
-    });
+function openSecondPage(){
+  page1.classList.remove("active");
+  page2.classList.add("active");
 }
 
-/* FIRECRACKER SOUND */
-
-function playBlastSound() {
-
-    if (!FIRECRACKER_URL ||
-        FIRECRACKER_URL.includes("PASTE_YOUR")) {
-        return;
-    }
-
-    const sound = new Audio(FIRECRACKER_URL);
-    sound.volume = 0.85;
-
-    sound.play().catch(error => {
-        console.error("Firecracker playback error:", error);
-    });
-
-    sound.addEventListener("ended", () => {
-        sound.remove();
-    });
+function playBlastSound(){
+  if(!FIRECRACKER_URL || FIRECRACKER_URL.includes("PASTE_"))return;
+  const sound=new Audio(FIRECRACKER_URL);
+  sound.volume=.55;
+  sound.play().catch(()=>{});
 }
 
-/* BIRTHDAY MESSAGE */
-
-function showBirthdayMessage() {
-
-    const reveal = document.getElementById("birthdayReveal");
-
-    reveal.classList.add("show");
-
-    setTimeout(() => {
-        showPage("page3");
-    }, 7500);
+function resizeCanvas(){
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  canvas.width=Math.floor(innerWidth*dpr);
+  canvas.height=Math.floor(innerHeight*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-
-/* LIGHTS AND FIREWORK SEQUENCE */
-
-let magicStarted = false;
-
-function startMagic() {
-
-    if (magicStarted) return;
-
-    magicStarted = true;
-
-    const page2 = document.getElementById("page2");
-    const button = document.getElementById("lightsButton");
-
-    button.disabled = true;
-    button.textContent = "Watch The Magic ✨";
-
-    startAudioSystem();
-
-    // Warm light appears.
-    page2.classList.add("lights-on");
-
-    // Night sky and moon appear.
-    setTimeout(() => {
-        page2.classList.add("sky-visible");
-        page2.classList.add("moon-visible");
-    }, 2500);
-
-    // Fireworks begin.
-    setTimeout(() => {
-        startFireworks();
-    }, 6000);
-
-    // Stop rockets, but keep sky fireworks running.
-    setTimeout(() => {
-        stopLaunchingFireworks();
-    }, 16500);
-
-    // End fireworks and slowly reveal the message.
-    setTimeout(() => {
-        stopFireworks();
-        showBirthdayMessage();
-    }, 22000);
-}
-
-/* =====================================
-   SMOOTH GOLDEN FIREWORKS ENGINE
-   LIGHTWEIGHT - NO ROUND RINGS
-===================================== */
-
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
-
-const blastFlash = document.getElementById("blastFlash");
-
-let particles = [];
-let rockets = [];
-
-let fireworksRunning = false;
-let launchingRockets = false;
-let animationFrame = null;
-let finaleTimer = null;
-let burstTimeouts = [];
-
-const MAX_PARTICLES = 650;
-
-/* CANVAS SIZE */
-
-function resizeCanvas() {
-
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-
-    canvas.width = window.innerWidth * ratio;
-    canvas.height = window.innerHeight * ratio;
-
-    canvas.style.width = window.innerWidth + "px";
-    canvas.style.height = window.innerHeight + "px";
-
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-}
-
+window.addEventListener("resize",resizeCanvas);
 resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
 
-/* GOLDEN COLOURS */
-
-const goldColors = [
-    "#fffbd5",
-    "#fff1a8",
-    "#ffd76b",
-    "#ffca50",
-    "#fff4d1"
-];
-
-function randomGold() {
-    return goldColors[
-        Math.floor(Math.random() * goldColors.length)
-    ];
-}
-
-/* CREATE GOLDEN EXPLOSION */
-
-function createFirework(x, y, big = true) {
-
-    const count = big ? 90 : 60;
-    const available = Math.max(0, MAX_PARTICLES - particles.length);
-    const total = Math.min(count, available);
-
-    // Main golden trails.
-    for (let i = 0; i < total; i++) {
-
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5 + 2.5;
-
-        particles.push({
-            x: x,
-            y: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: Math.random() * 0.008 + 0.008,
-            gravity: 0.035,
-            radius: Math.random() * 1.6 + 0.8,
-            color: randomGold(),
-            trail: true
-        });
-    }
-
-    // Golden glitter.
-    const glitterCount = Math.min(25, MAX_PARTICLES - particles.length);
-
-    for (let i = 0; i < glitterCount; i++) {
-
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 3.5 + 1;
-
-        particles.push({
-            x: x,
-            y: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: 0.022,
-            gravity: 0.045,
-            radius: Math.random() * 1.3 + 0.5,
-            color: "#fff4c0",
-            trail: false
-        });
-    }
-
-    // Small flash, without circular shockwaves.
-    blastFlash.classList.remove("flash");
-    void blastFlash.offsetWidth;
-    blastFlash.classList.add("flash");
-
-    // Gentle impact.
-    page2.classList.remove("shake");
-    void page2.offsetWidth;
-    page2.classList.add("shake");
-
-    playBlastSound();
-}
-
-/* ONLY TWO ROCKETS */
-
-function launchRocket() {
-
-    if (!launchingRockets) return;
-
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-
-    const x = width * (0.30 + Math.random() * 0.40);
-
-    rockets.push({
-        x: x,
-        y: height + 10,
-        targetY: height * (0.40 + Math.random() * 0.10),
-        speed: 7,
-        trail: []
+function createFirework(x,y,power=1){
+  const count=Math.floor(65*power);
+  for(let i=0;i<count;i++){
+    const angle=Math.random()*Math.PI*2;
+    const speed=(Math.random()*4+1.5)*power;
+    particles.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      alpha:1,
+      decay:Math.random()*.009+.006,
+      radius:Math.random()*2+1,
+      color:colors[Math.floor(Math.random()*colors.length)]
     });
+  }
+  if(particles.length>650){
+    particles.splice(0,particles.length-650);
+  }
+  playBlastSound();
 }
 
-/* SLOW FIREWORKS ACROSS THE SKY */
+function drawFireworks(){
+  if(!fireworksRunning)return;
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  particles=particles.filter(p=>p.alpha>.03);
 
-function launchSkyBursts() {
+  particles.forEach(p=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vx*=.985;
+    p.vy*=.985;
+    p.vy+=.025;
+    p.alpha-=p.decay;
 
-    if (!fireworksRunning) return;
+    ctx.globalAlpha=Math.max(0,p.alpha);
+    ctx.fillStyle=p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fill();
+  });
 
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-
-    const positions = [
-        [0.20, 0.30],
-        [0.50, 0.22],
-        [0.80, 0.32]
-    ];
-
-    positions.forEach((pos, index) => {
-
-        const timer = setTimeout(() => {
-
-            if (!fireworksRunning) return;
-
-            createFirework(
-                width * pos[0],
-                height * pos[1],
-                true
-            );
-
-        }, index * 650);
-
-        burstTimeouts.push(timer);
-    });
+  ctx.globalAlpha=1;
+  animationFrame=requestAnimationFrame(drawFireworks);
 }
 
-/* ANIMATION */
+function burstGroup(){
+  const w=innerWidth;
+  const h=innerHeight;
+  const burstCount=Math.random()<.5?3:4;
 
-function animateFireworks() {
-
-    if (!fireworksRunning) return;
-
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Rocket trails.
-    for (let i = rockets.length - 1; i >= 0; i--) {
-
-        const rocket = rockets[i];
-
-        rocket.trail.push({
-            x: rocket.x,
-            y: rocket.y
-        });
-
-        if (rocket.trail.length > 5) {
-            rocket.trail.shift();
-        }
-
-        rocket.y -= rocket.speed;
-
-        ctx.strokeStyle = "#ffe9a8";
-        ctx.lineWidth = 2;
-
-        ctx.beginPath();
-
-        rocket.trail.forEach((point, index) => {
-
-            if (index === 0) {
-                ctx.moveTo(point.x, point.y);
-            } else {
-                ctx.lineTo(point.x, point.y);
-            }
-
-        });
-
-        ctx.stroke();
-
-        ctx.fillStyle = "#ffffff";
-
-        ctx.beginPath();
-        ctx.arc(rocket.x, rocket.y, 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (rocket.y <= rocket.targetY) {
-
-            createFirework(rocket.x, rocket.y, true);
-
-            rockets.splice(i, 1);
-        }
-    }
-
-    // Golden particles.
-    for (let i = particles.length - 1; i >= 0; i--) {
-
-        const p = particles[i];
-
-        const oldX = p.x;
-        const oldY = p.y;
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        p.vx *= 0.985;
-        p.vy *= 0.985;
-        p.vy += p.gravity;
-
-        p.alpha -= p.decay;
-
-        ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.fillStyle = p.color;
-
-        if (p.trail) {
-
-            ctx.strokeStyle = p.color;
-            ctx.lineWidth = p.radius;
-
-            ctx.beginPath();
-            ctx.moveTo(oldX, oldY);
-            ctx.lineTo(p.x, p.y);
-            ctx.stroke();
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (p.alpha <= 0) {
-            particles.splice(i, 1);
-        }
-    }
-
-    ctx.globalAlpha = 1;
-
-    animationFrame = requestAnimationFrame(animateFireworks);
+  for(let i=0;i<burstCount;i++){
+    const x=w*(.15+Math.random()*.7);
+    const y=h*(.15+Math.random()*.38);
+    createFirework(x,y,.9+Math.random()*.35);
+  }
 }
 
-/* START FIREWORK SHOW */
+function startFireworks(){
+  if(fireworksRunning)return;
+  resizeCanvas();
+  fireworksRunning=true;
+  particles=[];
+  drawFireworks();
+  burstGroup();
 
-function startFireworks() {
-
-    fireworksRunning = true;
-    launchingRockets = true;
-
-    // First rocket.
-    launchRocket();
-
-    // Second and final rocket.
-    setTimeout(() => {
-        if (fireworksRunning && launchingRockets) {
-            launchRocket();
-        }
-    }, 900);
-
-    // First direct sky explosions.
-    setTimeout(() => {
-        launchSkyBursts();
-    }, 1400);
-
-    // Continuous but slower fireworks.
-    finaleTimer = setInterval(() => {
-
-        if (fireworksRunning) {
-            launchSkyBursts();
-        }
-
-    }, 3800);
-
-    animateFireworks();
+  // 3–4 bursts together, then a short pause
+  fireworksInterval=setInterval(burstGroup,2600);
 }
 
-/* STOP ROCKETS */
+function stopFireworks(){
+  fireworksRunning=false;
+  clearInterval(fireworksInterval);
+  fireworksInterval=null;
 
-function stopLaunchingFireworks() {
-
-    launchingRockets = false;
-    rockets = [];
+  if(animationFrame)cancelAnimationFrame(animationFrame);
+  animationFrame=null;
+  particles=[];
+  ctx.clearRect(0,0,innerWidth,innerHeight);
 }
 
-/* STOP ALL FIREWORKS */
+function startMagic(){
+  if(magicStarted)return;
+  magicStarted=true;
 
-function stopFireworks() {
+  document.getElementById("lightsButton").style.display="none";
 
-    fireworksRunning = false;
-    launchingRockets = false;
+  const music=document.getElementById("music");
+  if(MUSIC_URL && !MUSIC_URL.includes("PASTE_")){
+    music.src=MUSIC_URL;
+    music.volume=.55;
+    music.play().catch(()=>{});
+  }
 
-    if (finaleTimer) {
-        clearInterval(finaleTimer);
-        finaleTimer = null;
-    }
+  document.getElementById("lightGlow").style.opacity="1";
 
-    burstTimeouts.forEach(timer => clearTimeout(timer));
-    burstTimeouts = [];
+  setTimeout(()=>{
+    document.getElementById("moon").style.opacity="1";
+  },1800);
 
-    cancelAnimationFrame(animationFrame);
+  setTimeout(()=>{
+    startFireworks();
+  },3500);
 
-    rockets = [];
-    particles = [];
+  // Keep fireworks running for a while
+  setTimeout(()=>{
+    stopFireworks();
+    reveal.style.opacity="1";
+  },19000);
 
-    ctx.clearRect(
-        0,
-        0,
-        canvas.clientWidth,
-        canvas.clientHeight
-    );
+  // Move to the birthday card after the slow reveal
+  setTimeout(()=>{
+    page2.classList.remove("active");
+    page3.classList.add("active");
+  },26500);
 }
-
 </script>
-
 </body>
 </html>
