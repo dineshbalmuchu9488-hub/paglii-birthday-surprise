@@ -219,7 +219,7 @@ button:disabled {
 }
 
 @keyframes blastFlash {
-    0% { opacity: .55; }
+    0% { opacity: .35; }
     100% { opacity: 0; }
 }
 
@@ -231,10 +231,10 @@ button:disabled {
 
 @keyframes screenShake {
     0% { transform: translate(0, 0); }
-    20% { transform: translate(-5px, 3px); }
-    40% { transform: translate(5px, -3px); }
-    60% { transform: translate(-3px, 2px); }
-    80% { transform: translate(3px, -2px); }
+    20% { transform: translate(-4px, 2px); }
+    40% { transform: translate(4px, -2px); }
+    60% { transform: translate(-2px, 1px); }
+    80% { transform: translate(2px, -1px); }
     100% { transform: translate(0, 0); }
 }
 
@@ -544,21 +544,26 @@ function startMagic() {
 
     startAudioSystem();
 
+    // Warm light.
     page2.classList.add("lights-on");
 
+    // Night sky and moon.
     setTimeout(() => {
         page2.classList.add("sky-visible");
         page2.classList.add("moon-visible");
     }, 2500);
 
+    // Fireworks begin.
     setTimeout(() => {
         startFireworks();
     }, 6000);
 
+    // Stop rockets.
     setTimeout(() => {
         stopLaunchingFireworks();
     }, 16500);
 
+    // Finish fireworks and show birthday message.
     setTimeout(() => {
         stopFireworks();
         showBirthdayMessage();
@@ -566,28 +571,28 @@ function startMagic() {
 }
 
 /* =====================================
-   BIG GOLDEN FIREWORKS ENGINE
-   INSPIRED BY YOUR VIDEO
+   SMOOTH GOLDEN FIREWORKS ENGINE
+   NO ROUND SHOCKWAVE RINGS
 ===================================== */
 
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
-const page2 = document.getElementById("page2");
 const blastFlash = document.getElementById("blastFlash");
 
 let particles = [];
 let rockets = [];
-let shockwaves = [];
 
 let fireworksRunning = false;
 let launchingRockets = false;
-let animationFrame;
-let rocketTimer = null;
+let animationFrame = null;
+let finaleTimer = null;
+
+const MAX_PARTICLES = 850;
 
 function resizeCanvas() {
 
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvas.width = window.innerWidth * ratio;
     canvas.height = window.innerHeight * ratio;
@@ -601,18 +606,15 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
-/* GOLDEN FIREWORK COLOURS */
+/* GOLDEN COLOURS */
 
 const goldColors = [
     "#fffbd5",
     "#fff1a8",
     "#ffd76b",
     "#ffca50",
-    "#fff4d1",
-    "#ffdf8a"
+    "#fff4d1"
 ];
-
-/* RANDOM GOLD */
 
 function randomGold() {
     return goldColors[
@@ -620,45 +622,19 @@ function randomGold() {
     ];
 }
 
-/* CREATE HUGE CHRYSANTHEMUM EXPLOSION */
+/* BIG GOLDEN EXPLOSION */
 
 function createFirework(x, y, big = true) {
 
-    const mainColor = randomGold();
+    const count = big ? 105 : 65;
+    const available = Math.max(0, MAX_PARTICLES - particles.length);
+    const total = Math.min(count, available);
 
-    const count = big ? 260 : 160;
-    const radius = big ? 1 : 0.75;
-
-    // Long straight golden rays.
-    for (let i = 0; i < count; i++) {
-
-        const angle = (Math.PI * 2 * i / count)
-            + (Math.random() - 0.5) * 0.035;
-
-        const speed = (Math.random() * 5.5 + 3.5) * radius;
-
-        const isBright = Math.random() > 0.35;
-
-        particles.push({
-            x: x,
-            y: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            life: 1,
-            decay: Math.random() * 0.004 + 0.005,
-            gravity: 0.025,
-            radius: isBright ? 2.1 : 1.4,
-            color: isBright ? "#fff8d8" : mainColor,
-            trail: true
-        });
-    }
-
-    // Extra long outer streaks.
-    for (let i = 0; i < 95; i++) {
+    // Main explosion trails.
+    for (let i = 0; i < total; i++) {
 
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 7 + 4;
+        const speed = Math.random() * 5.5 + 2.5;
 
         particles.push({
             x: x,
@@ -666,19 +642,21 @@ function createFirework(x, y, big = true) {
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             alpha: 1,
-            decay: Math.random() * 0.004 + 0.004,
+            decay: Math.random() * 0.009 + 0.009,
             gravity: 0.035,
-            radius: 1.8,
-            color: "#fff0b0",
+            radius: Math.random() * 1.8 + 1,
+            color: randomGold(),
             trail: true
         });
     }
 
-    // Small glittering stars.
-    for (let i = 0; i < 170; i++) {
+    // Extra golden glitter.
+    const glitterCount = Math.min(35, MAX_PARTICLES - particles.length);
+
+    for (let i = 0; i < glitterCount; i++) {
 
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 7 + 1;
+        const speed = Math.random() * 4 + 1;
 
         particles.push({
             x: x,
@@ -686,93 +664,82 @@ function createFirework(x, y, big = true) {
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             alpha: 1,
-            decay: Math.random() * 0.015 + 0.012,
+            decay: 0.025,
             gravity: 0.045,
-            radius: Math.random() * 2 + 0.5,
-            color: randomGold(),
+            radius: Math.random() * 1.5 + 0.5,
+            color: "#fff4c0",
             trail: false
         });
     }
 
-    // Bright explosion centre.
-    shockwaves.push({
-        x: x,
-        y: y,
-        radius: 5,
-        alpha: 1,
-        color: "#fff2bd",
-        width: 5
-    });
-
-    // Second outer shockwave.
-    shockwaves.push({
-        x: x,
-        y: y,
-        radius: 12,
-        alpha: 0.8,
-        color: "#ffd76b",
-        width: 3
-    });
-
-    // Explosion flash.
+    // Small central flash only. No rings.
     blastFlash.classList.remove("flash");
     void blastFlash.offsetWidth;
     blastFlash.classList.add("flash");
 
-    // Screen shake.
+    // Gentle screen shake.
     page2.classList.remove("shake");
     void page2.offsetWidth;
     page2.classList.add("shake");
 
-    // Play sound at the explosion.
+    // Firecracker sound.
     playBlastSound();
 }
 
-/* LAUNCH GOLDEN ROCKET */
+/* ONLY ONE OR TWO ROCKETS RISE */
 
 function launchRocket() {
+
+    if (!launchingRockets) return;
 
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
 
-    const x = Math.random() * (width * 0.82) + width * 0.09;
-
-    const targetY = Math.random() * (height * 0.42) + height * 0.10;
+    const x = width * (0.30 + Math.random() * 0.40);
 
     rockets.push({
         x: x,
-        y: height + 15,
-        targetY: targetY,
-        speed: 6 + Math.random() * 3,
-        color: "#fff1b8",
+        y: height + 10,
+        targetY: height * (0.40 + Math.random() * 0.10),
+        speed: 8,
         trail: []
     });
 }
 
-/* CREATE SIMULTANEOUS BURSTS */
+/* DIRECT FIREWORKS ACROSS THE SKY */
 
-function launchFinaleGroup() {
+function launchSkyBursts() {
+
+    if (!fireworksRunning) return;
 
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
 
-    // Three large bursts spread across the sky.
     const positions = [
-        { x: width * 0.22, y: height * 0.28 },
-        { x: width * 0.50, y: height * 0.19 },
-        { x: width * 0.78, y: height * 0.31 }
+        [0.18, 0.30],
+        [0.38, 0.22],
+        [0.62, 0.28],
+        [0.82, 0.35],
+        [0.50, 0.42]
     ];
 
-    positions.forEach((position, index) => {
+    positions.forEach((pos, index) => {
+
         setTimeout(() => {
-            if (fireworksRunning) {
-                createFirework(position.x, position.y, true);
-            }
-        }, index * 260);
+
+            if (!fireworksRunning) return;
+
+            createFirework(
+                width * pos[0],
+                height * pos[1],
+                true
+            );
+
+        }, index * 230);
     });
 }
 
-/* DRAW FIREWORK ANIMATION */
+/* FIREWORK ANIMATION */
 
 function animateFireworks() {
 
@@ -783,8 +750,7 @@ function animateFireworks() {
 
     ctx.clearRect(0, 0, width, height);
 
-    /* ROCKETS */
-
+    // Rising rockets.
     for (let i = rockets.length - 1; i >= 0; i--) {
 
         const rocket = rockets[i];
@@ -794,41 +760,39 @@ function animateFireworks() {
             y: rocket.y
         });
 
-        if (rocket.trail.length > 12) {
+        if (rocket.trail.length > 5) {
             rocket.trail.shift();
         }
 
         rocket.y -= rocket.speed;
 
-        // Rocket trail.
-        for (let j = 0; j < rocket.trail.length; j++) {
-
-            const point = rocket.trail[j];
-
-            ctx.globalAlpha = j / rocket.trail.length;
-            ctx.fillStyle = rocket.color;
-            ctx.shadowBlur = 14;
-            ctx.shadowColor = "#ffdf86";
-
-            ctx.beginPath();
-            ctx.arc(point.x, point.y, 2.5, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        ctx.globalAlpha = 1;
-
-        // Rocket head.
-        ctx.fillStyle = "#ffffff";
-        ctx.shadowBlur = 22;
-        ctx.shadowColor = "#fff0b5";
+        ctx.strokeStyle = "#ffe9a8";
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = "#ffd76b";
 
         ctx.beginPath();
-        ctx.arc(rocket.x, rocket.y, 4, 0, Math.PI * 2);
+
+        rocket.trail.forEach((point, index) => {
+
+            if (index === 0) {
+                ctx.moveTo(point.x, point.y);
+            } else {
+                ctx.lineTo(point.x, point.y);
+            }
+
+        });
+
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.beginPath();
+        ctx.arc(rocket.x, rocket.y, 3, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.shadowBlur = 0;
 
-        // Explode at the top.
         if (rocket.y <= rocket.targetY) {
 
             createFirework(rocket.x, rocket.y, true);
@@ -837,8 +801,7 @@ function animateFireworks() {
         }
     }
 
-    /* PARTICLES AND LONG GOLDEN TRAILS */
-
+    // Sparkling golden particles.
     for (let i = particles.length - 1; i >= 0; i--) {
 
         const p = particles[i];
@@ -849,22 +812,19 @@ function animateFireworks() {
         p.x += p.vx;
         p.y += p.vy;
 
+        p.vx *= 0.985;
+        p.vy *= 0.985;
         p.vy += p.gravity;
-
-        p.vx *= 0.986;
-        p.vy *= 0.986;
 
         p.alpha -= p.decay;
 
         ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
 
         if (p.trail) {
 
-            // Long sparkling streak.
             ctx.strokeStyle = p.color;
             ctx.lineWidth = p.radius;
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = p.color;
 
             ctx.beginPath();
             ctx.moveTo(oldX, oldY);
@@ -872,55 +832,12 @@ function animateFireworks() {
             ctx.stroke();
         }
 
-        // Bright sparkling tip.
-        ctx.fillStyle = p.color;
-        ctx.shadowBlur = 13;
-        ctx.shadowColor = p.color;
-
         ctx.beginPath();
-        ctx.arc(
-            p.x,
-            p.y,
-            p.radius,
-            0,
-            Math.PI * 2
-        );
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
 
-        // Remove faded particles.
         if (p.alpha <= 0) {
             particles.splice(i, 1);
-        }
-    }
-
-    /* EXPANDING GOLDEN SHOCKWAVES */
-
-    for (let i = shockwaves.length - 1; i >= 0; i--) {
-
-        const wave = shockwaves[i];
-
-        wave.radius += 5;
-        wave.alpha -= 0.022;
-
-        ctx.globalAlpha = Math.max(0, wave.alpha);
-        ctx.strokeStyle = wave.color;
-        ctx.lineWidth = wave.width;
-        ctx.shadowBlur = 22;
-        ctx.shadowColor = wave.color;
-
-        ctx.beginPath();
-        ctx.arc(
-            wave.x,
-            wave.y,
-            wave.radius,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.stroke();
-
-        if (wave.alpha <= 0) {
-            shockwaves.splice(i, 1);
         }
     }
 
@@ -937,43 +854,28 @@ function startFireworks() {
     fireworksRunning = true;
     launchingRockets = true;
 
-    // Initial rockets.
+    // Only two rockets.
     launchRocket();
 
     setTimeout(() => {
-        if (launchingRockets) launchRocket();
-    }, 350);
-
-    setTimeout(() => {
-        if (launchingRockets) launchRocket();
-    }, 700);
-
-    setTimeout(() => {
-        if (launchingRockets) launchRocket();
-    }, 1050);
-
-    // More rockets continuously.
-    rocketTimer = setInterval(() => {
-
-        if (launchingRockets) {
+        if (fireworksRunning && launchingRockets) {
             launchRocket();
         }
+    }, 700);
 
-    }, 650);
+    // Direct explosions begin shortly afterwards.
+    setTimeout(() => {
+        launchSkyBursts();
+    }, 1200);
 
-    // A group of huge fireworks every few seconds.
-    const finaleTimer = setInterval(() => {
+    // Repeated golden fireworks finale.
+    finaleTimer = setInterval(() => {
 
-        if (!launchingRockets) {
-            clearInterval(finaleTimer);
-            return;
+        if (fireworksRunning) {
+            launchSkyBursts();
         }
 
-        launchFinaleGroup();
-
-    }, 2800);
-
-    window.finalFireworkTimer = finaleTimer;
+    }, 2400);
 
     animateFireworks();
 }
@@ -984,30 +886,25 @@ function stopLaunchingFireworks() {
 
     launchingRockets = false;
 
-    if (rocketTimer) {
-        clearInterval(rocketTimer);
-        rocketTimer = null;
-    }
-
-    if (window.finalFireworkTimer) {
-        clearInterval(window.finalFireworkTimer);
-        window.finalFireworkTimer = null;
-    }
+    rockets = [];
 }
 
 /* STOP ALL FIREWORKS */
 
 function stopFireworks() {
 
-    stopLaunchingFireworks();
-
     fireworksRunning = false;
+    launchingRockets = false;
+
+    if (finaleTimer) {
+        clearInterval(finaleTimer);
+        finaleTimer = null;
+    }
 
     cancelAnimationFrame(animationFrame);
 
     rockets = [];
     particles = [];
-    shockwaves = [];
 
     ctx.clearRect(
         0,
