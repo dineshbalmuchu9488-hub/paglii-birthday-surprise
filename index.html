@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fff3f7">
 <title>Happiest Birthday Paglii 🫰🏻</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -192,7 +192,7 @@ body{
   transition:opacity 4s;
 }
 
-/* FIREWORKS: KEEP BEHIND ALL PAGE 2 CONTENT */
+/* FIREWORKS BEHIND BIRTHDAY TEXT */
 
 #fireworks{
   position:absolute;
@@ -200,10 +200,8 @@ body{
   width:100%;
   height:100%;
   pointer-events:none;
-  z-index:1;
+  z-index:2;
 }
-
-/* BIRTHDAY TEXT: FRONT LAYER + GOLDEN SHINE */
 
 #birthdayReveal{
   position:absolute;
@@ -211,36 +209,15 @@ body{
   right:0;
   top:29%;
   padding:0 12px;
-  font-family:'Playfair Display',serif;
-  font-size:clamp(36px,9vw,70px);
-  font-weight:900;
-  letter-spacing:-1px;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(42px,10vw,76px);
   line-height:1.3;
   color:#ffe6a0;
-  background:linear-gradient(
-    110deg,
-    #fff5c9 0%,
-    #e6b54d 20%,
-    #fffbe0 38%,
-    #d99b2c 52%,
-    #fff5c9 68%,
-    #ffe7a0 85%
-  );
-  background-size:250% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 5px #ffc94a) drop-shadow(0 0 16px #d99c26);
+  text-shadow:0 0 12px #ffc94a,0 0 30px #d99c26;
   opacity:0;
   transition:opacity 7s ease;
-  z-index:10;
+  z-index:6;
   pointer-events:none;
-  animation:goldenShine 4s linear infinite;
-}
-
-@keyframes goldenShine{
-  from{background-position:100% center}
-  to{background-position:-150% center}
 }
 
 #lightsButton{
@@ -1149,15 +1126,13 @@ function openFinalPage(){
 
 /* CANVAS SIZE */
 
-let canvasDpr=1;
-
 function resizeCanvas(){
-  canvasDpr=Math.min(window.devicePixelRatio || 1,1.25);
+  const dpr = Math.min(window.devicePixelRatio || 1,1.5);
 
-  canvas.width=Math.floor(innerWidth*canvasDpr);
-  canvas.height=Math.floor(innerHeight*canvasDpr);
+  canvas.width = Math.floor(innerWidth*dpr);
+  canvas.height = Math.floor(innerHeight*dpr);
 
-  ctx.setTransform(canvasDpr,0,0,canvasDpr,0,0);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 
 window.addEventListener("resize",resizeCanvas);
@@ -1183,14 +1158,7 @@ function playBirthdayMusic(){
 
 /* SCREEN SHAKE */
 
-let lastShakeTime=0;
-
 function shakeScreen(){
-  const now=performance.now();
-
-  if(now-lastShakeTime<700)return;
-  lastShakeTime=now;
-
   page2.classList.remove("shake");
   void page2.offsetWidth;
   page2.classList.add("shake");
@@ -1211,18 +1179,14 @@ function randomColor(){
   return colors[Math.floor(Math.random()*colors.length)];
 }
 
-/* Optimised streak sparks */
-
-const MAX_PARTICLES=650;
+/* Create streak-like sparks rather than bubble particles */
 
 function createFirework(x,y,power=1){
-  const count=Math.floor(48*power);
+  const count = Math.floor(85*power);
 
   for(let i=0;i<count;i++){
-    if(particles.length>=MAX_PARTICLES)break;
-
-    const angle=Math.random()*Math.PI*2;
-    const speed=(Math.random()*4+1.2)*power;
+    const angle = Math.random()*Math.PI*2;
+    const speed = (Math.random()*5+1.2)*power;
 
     particles.push({
       x:x,
@@ -1234,18 +1198,16 @@ function createFirework(x,y,power=1){
       gravity:0.035+Math.random()*0.025,
       alpha:1,
       decay:Math.random()*0.012+0.006,
-      width:Math.random()*1.4+0.5,
+      width:Math.random()*1.6+0.5,
       color:randomColor()
     });
   }
 
-  /* Small glitter sparks */
+  /* Small glitter sparks around the main burst */
 
-  for(let i=0;i<10;i++){
-    if(particles.length>=MAX_PARTICLES)break;
-
+  for(let i=0;i<22;i++){
     const angle=Math.random()*Math.PI*2;
-    const speed=Math.random()*2.2;
+    const speed=Math.random()*2.5;
 
     particles.push({
       x:x,
@@ -1261,6 +1223,10 @@ function createFirework(x,y,power=1){
       color:"#FFFBE8"
     });
   }
+
+  if(particles.length>1800){
+    particles.splice(0,particles.length-1800);
+  }
 }
 
 /* FIREWORK GROUPS */
@@ -1271,13 +1237,13 @@ function burstGroup(){
   const w=innerWidth;
   const h=innerHeight;
 
-  const amount=2+Math.floor(Math.random()*2);
+  const amount=3+Math.floor(Math.random()*3);
 
   for(let i=0;i<amount;i++){
     const x=w*(0.10+Math.random()*0.80);
     const y=h*(0.10+Math.random()*0.43);
 
-    createFirework(x,y,0.8+Math.random()*0.5);
+    createFirework(x,y,0.75+Math.random()*0.65);
   }
 
   shakeScreen();
@@ -1287,7 +1253,7 @@ function burstGroup(){
 /* ROCKETS */
 
 function launchRocket(){
-  if(!fireworksRunning || rockets.length>=5) return;
+  if(!fireworksRunning || rockets.length>=9) return;
 
   rockets.push({
     x:innerWidth*(0.12+Math.random()*0.76),
@@ -1300,82 +1266,69 @@ function launchRocket(){
 }
 
 function explodeRocket(rocket){
-  createFirework(rocket.x,rocket.y,1+Math.random()*0.35);
+  createFirework(rocket.x,rocket.y,1+Math.random()*0.5);
   shakeScreen();
   playBlastSound();
 }
 
 /* DRAW ANIMATION */
 
-let lastDrawTime=0;
-const FRAME_INTERVAL=1000/40;
-
-function drawFireworks(timestamp){
-  if(!fireworksRunning)return;
-
-  animationFrame=requestAnimationFrame(drawFireworks);
-
-  /* Limit drawing to 40 FPS to reduce load */
-
-  if(timestamp-lastDrawTime<FRAME_INTERVAL)return;
-  lastDrawTime=timestamp;
+function drawFireworks(){
+  if(!fireworksRunning) return;
 
   ctx.clearRect(0,0,innerWidth,innerHeight);
 
   /* Draw rising rockets */
 
-  for(let r=0;r<rockets.length;r++){
-    const rocket=rockets[r];
-
+  rockets.forEach(rocket=>{
     rocket.trail.push({x:rocket.x,y:rocket.y});
 
-    if(rocket.trail.length>8)rocket.trail.shift();
+    if(rocket.trail.length>12) rocket.trail.shift();
 
     rocket.y-=rocket.speed;
 
-    ctx.globalAlpha=0.55;
-    ctx.strokeStyle=rocket.color;
-    ctx.lineWidth=1.5;
-    ctx.beginPath();
-
-    for(let t=0;t<rocket.trail.length;t++){
-      const point=rocket.trail[t];
-
-      if(t===0)ctx.moveTo(point.x,point.y);
-      else ctx.lineTo(point.x,point.y);
-    }
-
-    ctx.stroke();
+    rocket.trail.forEach((point,index)=>{
+      ctx.globalAlpha=(index/rocket.trail.length)*0.65;
+      ctx.strokeStyle=rocket.color;
+      ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.moveTo(point.x,point.y);
+      ctx.lineTo(
+        point.x,
+        point.y+7
+      );
+      ctx.stroke();
+    });
 
     ctx.globalAlpha=1;
     ctx.fillStyle="#FFF9D6";
+    ctx.shadowBlur=12;
+    ctx.shadowColor=rocket.color;
 
     ctx.beginPath();
     ctx.arc(rocket.x,rocket.y,2,0,Math.PI*2);
     ctx.fill();
-  }
+
+    ctx.shadowBlur=0;
+  });
 
   const remainingRockets=[];
 
-  for(let r=0;r<rockets.length;r++){
-    const rocket=rockets[r];
-
+  rockets.forEach(rocket=>{
     if(rocket.y<=rocket.targetY){
       explodeRocket(rocket);
     }else{
       remainingRockets.push(rocket);
     }
-  }
+  });
 
   rockets=remainingRockets;
 
-  /* Draw glowing streak particles without expensive per-particle shadows */
+  /* Draw glowing streak particles */
 
-  ctx.lineCap="round";
+  particles=particles.filter(p=>p.alpha>0.025);
 
-  for(let i=particles.length-1;i>=0;i--){
-    const p=particles[i];
-
+  particles.forEach(p=>{
     p.oldX=p.x;
     p.oldY=p.y;
 
@@ -1388,22 +1341,24 @@ function drawFireworks(timestamp){
 
     p.alpha-=p.decay;
 
-    if(p.alpha<=0.025){
-      particles.splice(i,1);
-      continue;
-    }
-
-    ctx.globalAlpha=p.alpha;
+    ctx.globalAlpha=Math.max(0,p.alpha);
     ctx.strokeStyle=p.color;
     ctx.lineWidth=p.width;
+    ctx.lineCap="round";
+    ctx.shadowBlur=5;
+    ctx.shadowColor=p.color;
 
     ctx.beginPath();
     ctx.moveTo(p.oldX,p.oldY);
     ctx.lineTo(p.x,p.y);
     ctx.stroke();
-  }
+
+    ctx.shadowBlur=0;
+  });
 
   ctx.globalAlpha=1;
+
+  animationFrame=requestAnimationFrame(drawFireworks);
 }
 
 /* START FIREWORKS */
@@ -1416,26 +1371,23 @@ function startFireworks(){
   fireworksRunning=true;
   particles=[];
   rockets=[];
-  lastDrawTime=0;
 
-  animationFrame=requestAnimationFrame(drawFireworks);
-
+  drawFireworks();
   burstGroup();
 
   fireworksInterval=setInterval(()=>{
     burstGroup();
-  },1250);
+  },1100);
 
   function launchGroup(){
     launchRocket();
-    setTimeout(()=>{
-      if(fireworksRunning)launchRocket();
-    },350);
+    setTimeout(()=>launchRocket(),250);
+    setTimeout(()=>launchRocket(),500);
   }
 
   launchGroup();
 
-  rocketInterval=setInterval(launchGroup,1900);
+  rocketInterval=setInterval(launchGroup,1800);
 }
 
 /* STOP FIREWORKS */
