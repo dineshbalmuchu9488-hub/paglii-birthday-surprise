@@ -235,14 +235,14 @@ body{
   cursor:pointer;
 }
 
-/* PINK ANIMATED TEDDY */
+/* BROWN TEDDY WITH PINK HEART BALLOONS */
 
 .teddy-wrap{
   position:absolute;
   left:50%;
   top:53%;
-  width:165px;
-  height:185px;
+  width:190px;
+  height:190px;
   transform:translateX(-50%);
   opacity:0;
   visibility:hidden;
@@ -251,197 +251,27 @@ body{
   transition:opacity 1.5s,visibility 1.5s;
 }
 
-.teddy-wrap.show{opacity:1;visibility:visible}
+.teddy-wrap.show{
+  opacity:1;
+  visibility:visible;
+}
 
-.teddy{
-  position:absolute;
-  width:135px;
-  height:170px;
-  left:50%;
-  bottom:0;
-  transform:translateX(-50%);
+.teddy-picture{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
   animation:teddyFloat 2.8s ease-in-out infinite;
-}
-
-.teddy-body{
-  position:absolute;
-  width:82px;
-  height:83px;
-  left:27px;
-  bottom:0;
-  border-radius:48% 48% 40% 40%;
-  background:linear-gradient(135deg,#ffd5e4,#e98eaf 72%,#bd6488);
-  box-shadow:inset -8px -8px 12px #a94d7150,inset 7px 5px 12px #fff5,0 7px 12px #0005;
-}
-
-.teddy-belly{
-  position:absolute;
-  width:48px;
-  height:52px;
-  left:17px;
-  top:17px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#fff0e9,#f6c8d8);
-  box-shadow:inset 2px 3px 7px #fff8;
-}
-
-.teddy-ear{
-  position:absolute;
-  width:39px;
-  height:42px;
-  top:0;
-  border-radius:50%;
-  background:linear-gradient(145deg,#ffc9dc,#d9779c);
-  box-shadow:inset -4px -4px 6px #a94d7166,inset 4px 3px 6px #fff8;
-  z-index:2;
-}
-
-.teddy-ear:after{
-  content:"";
-  position:absolute;
-  inset:9px;
-  border-radius:50%;
-  background:#f7a9c3;
-}
-
-.teddy-ear.left{left:13px}
-.teddy-ear.right{right:13px}
-
-.teddy-head{
-  position:absolute;
-  width:98px;
-  height:91px;
-  left:18px;
-  top:12px;
-  border-radius:48% 48% 46% 46%;
-  background:radial-gradient(ellipse at 35% 25%,#ffe2eb 0%,#f4b6cc 55%,#d77c9e 100%);
-  box-shadow:inset -7px -7px 12px #a94d7150,inset 6px 5px 10px #fff7,0 5px 9px #0005;
-  z-index:3;
-}
-
-.teddy-eye{
-  position:absolute;
-  width:8px;
-  height:11px;
-  top:35px;
-  border-radius:50%;
-  background:#42212c;
-  box-shadow:0 0 3px white;
-  animation:teddyBlink 4s infinite;
-}
-.teddy-eye.left{left:27px}
-.teddy-eye.right{right:27px}
-
-.teddy-muzzle{
-  position:absolute;
-  width:43px;
-  height:31px;
-  left:27px;
-  top:48px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#fff0e9,#f2c6d4);
-}
-
-.teddy-nose{
-  position:absolute;
-  width:13px;
-  height:10px;
-  left:15px;
-  top:5px;
-  border-radius:50% 50% 55% 55%;
-  background:#783e50;
-}
-
-.teddy-smile{
-  position:absolute;
-  width:21px;
-  height:11px;
-  left:11px;
-  top:12px;
-  border-bottom:3px solid #8b435c;
-  border-radius:0 0 50% 50%;
-}
-
-.teddy-cheek{
-  position:absolute;
-  top:56px;
-  width:16px;
-  height:9px;
-  border-radius:50%;
-  background:#f184a6;
-  opacity:.8;
-  filter:blur(1px);
-}
-.teddy-cheek.left{left:10px}
-.teddy-cheek.right{right:10px}
-
-.teddy-arm{
-  position:absolute;
-  width:29px;
-  height:53px;
-  top:91px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#ffd5e4,#d9779c);
-  box-shadow:inset -4px -4px 7px #a94d7166;
-  z-index:4;
-}
-
-.teddy-arm.left{
-  left:8px;
-  transform:rotate(25deg);
-}
-
-.teddy-arm.right{
-  right:4px;
-  top:80px;
-  transform-origin:top center;
-  animation:teddyWave 1.2s ease-in-out infinite;
-}
-
-.teddy-paw{
-  position:absolute;
-  width:26px;
-  height:26px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#ffe1e9,#e99bb7);
-  bottom:-3px;
-  left:1px;
-}
-
-.teddy-foot{
-  position:absolute;
-  width:39px;
-  height:25px;
-  bottom:-5px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#ffdce7,#d77f9f);
-  z-index:5;
-}
-.teddy-foot.left{left:24px}
-.teddy-foot.right{right:24px}
-
-.teddy-foot:after{
-  content:"";
-  position:absolute;
-  width:18px;
-  height:11px;
-  left:10px;
-  top:7px;
-  border-radius:50%;
-  background:#fff0e9;
+  filter:drop-shadow(0 5px 10px #0005);
 }
 
 @keyframes teddyFloat{
-  0%,100%{transform:translateX(-50%) translateY(0) rotate(-1deg)}
-  50%{transform:translateX(-50%) translateY(-8px) rotate(1deg)}
-}
-@keyframes teddyWave{
-  0%,100%{transform:rotate(-12deg)}
-  50%{transform:rotate(48deg)}
-}
-@keyframes teddyBlink{
-  0%,44%,48%,100%{transform:scaleY(1)}
-  46%{transform:scaleY(.12)}
+  0%,100%{
+    transform:translateY(0) rotate(-2deg);
+  }
+  50%{
+    transform:translateY(-9px) rotate(2deg);
+  }
 }
 
 /* PAGE 2 BUTTON */
@@ -858,7 +688,11 @@ body{
   #moreButton{top:78%}
 }
 @media(max-height:700px){
-  .teddy-wrap{top:48%;transform:translateX(-50%) scale(.85)}
+  .teddy-wrap{
+    top:48%;
+    width:165px;
+    height:165px;
+  }
   #moreButton{top:79%}
   .cake-stage{transform:scale(.85);transform-origin:top center;margin-bottom:-35px}
   .final-content{transform:scale(.9)}
@@ -910,38 +744,13 @@ body{
 
   <div id="birthdayReveal">Happiest Birthday Paglii 🫰🏻</div>
 
-  <!-- PINK TEDDY -->
+  <!-- BROWN TEDDY WITH PINK HEART BALLOONS -->
   <div class="teddy-wrap" id="teddyWrap">
-    <div class="teddy">
-      <div class="teddy-ear left"></div>
-      <div class="teddy-ear right"></div>
-
-      <div class="teddy-body">
-        <div class="teddy-belly"></div>
-      </div>
-
-      <div class="teddy-foot left"></div>
-      <div class="teddy-foot right"></div>
-
-      <div class="teddy-arm left">
-        <div class="teddy-paw"></div>
-      </div>
-
-      <div class="teddy-arm right">
-        <div class="teddy-paw"></div>
-      </div>
-
-      <div class="teddy-head">
-        <div class="teddy-eye left"></div>
-        <div class="teddy-eye right"></div>
-        <div class="teddy-cheek left"></div>
-        <div class="teddy-cheek right"></div>
-        <div class="teddy-muzzle">
-          <div class="teddy-nose"></div>
-          <div class="teddy-smile"></div>
-        </div>
-      </div>
-    </div>
+    <img
+      src="teddy-transparent.png"
+      class="teddy-picture"
+      alt="Brown teddy holding pink heart balloons"
+    >
   </div>
 
   <button id="moreButton" onclick="openCakePage()">
