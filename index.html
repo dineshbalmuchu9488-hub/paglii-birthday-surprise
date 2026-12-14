@@ -46,8 +46,7 @@ body {
 /* PAGE 1 */
 
 #page1 {
-    background:
-        radial-gradient(ellipse at 50% 40%, #1c2a3a 0%, #080d19 55%, #000 100%);
+    background: radial-gradient(ellipse at 50% 40%, #1c2a3a 0%, #080d19 55%, #000 100%);
 }
 
 .stars {
@@ -362,7 +361,6 @@ button:disabled {
 
 <section class="page active" id="page1">
     <div class="stars"></div>
-
     <div class="content">
         <h1>Something Special Is Waiting ✨</h1>
         <p>
@@ -457,128 +455,68 @@ function showPage2() {
     showPage("page2");
 }
 
-/* AUDIO SYSTEM */
+/* ==================================
+   AUDIO URL SETTINGS
+   PASTE YOUR OWN SOUND URLS BELOW
+================================== */
 
-const AudioContextClass =
-    window.AudioContext || window.webkitAudioContext;
+const MUSIC_URL = "PASTE_YOUR_MUSIC_URL_HERE";
 
-let audioContext = null;
-let musicBuffer = null;
-let blastBuffer = null;
-let musicSource = null;
-let audioLoadPromise = null;
+const FIRECRACKER_URL = "PASTE_YOUR_FIRECRACKER_SOUND_URL_HERE";
+
+/* BACKGROUND MUSIC */
+
+const bgMusic = new Audio();
+bgMusic.loop = true;
+bgMusic.volume = 0.45;
+bgMusic.preload = "auto";
 
 function startAudioSystem() {
 
-    if (!AudioContextClass) {
-        console.error("Web Audio is not supported.");
+    if (!MUSIC_URL || MUSIC_URL.includes("PASTE_YOUR")) {
+        console.warn("Please add your background music URL.");
         return;
     }
 
-    // Create audio context directly from the button tap.
-    if (!audioContext) {
-        audioContext = new AudioContextClass();
+    if (!bgMusic.src) {
+        bgMusic.src = MUSIC_URL;
     }
 
-    audioContext.resume().catch(error => {
-        console.error("Audio context error:", error);
-    });
-
-    if (!audioLoadPromise) {
-
-        audioLoadPromise = Promise.all([
-
-            fetch("./music.mp3").then(response => {
-                if (!response.ok) {
-                    throw new Error("music.mp3 not found");
-                }
-                return response.arrayBuffer();
-            }),
-
-            fetch("./firecracker.mp3").then(response => {
-                if (!response.ok) {
-                    throw new Error("firecracker.mp3 not found");
-                }
-                return response.arrayBuffer();
-            })
-
-        ])
-        .then(async ([musicData, blastData]) => {
-
-            musicBuffer = await audioContext.decodeAudioData(musicData);
-            blastBuffer = await audioContext.decodeAudioData(blastData);
-
-            await audioContext.resume();
-
-            startBackgroundMusic();
-
-            console.log("Both audio files loaded successfully!");
-
+    bgMusic.play()
+        .then(() => {
+            console.log("Background music started!");
         })
         .catch(error => {
-            console.error("Audio loading failed:", error);
+            console.error("Music playback error:", error);
         });
-    }
-
-    return audioLoadPromise;
 }
 
-function startBackgroundMusic() {
+/* FIRECRACKER SOUND AT EVERY EXPLOSION */
 
-    if (!musicBuffer || musicSource) return;
+function playBlastSound() {
 
-    musicSource = audioContext.createBufferSource();
-
-    const musicGain = audioContext.createGain();
-
-    musicSource.buffer = musicBuffer;
-    musicSource.loop = true;
-
-    musicGain.gain.value = 0.45;
-
-    musicSource.connect(musicGain);
-    musicGain.connect(audioContext.destination);
-
-    musicSource.start(0);
-
-    console.log("Background music started!");
-}
-
-/* FIRECRACKER SOUND AT EXPLOSION */
-
-async function playBlastSound() {
-
-    try {
-
-        if (!audioLoadPromise) return;
-
-        await audioLoadPromise;
-
-        if (!blastBuffer) return;
-
-        if (audioContext.state === "suspended") {
-            await audioContext.resume();
-        }
-
-        const blastSource = audioContext.createBufferSource();
-        const blastGain = audioContext.createGain();
-
-        blastSource.buffer = blastBuffer;
-        blastGain.gain.value = 0.9;
-
-        blastSource.connect(blastGain);
-        blastGain.connect(audioContext.destination);
-
-        blastSource.start(0);
-
-        blastSource.onended = () => {
-            blastSource.disconnect();
-            blastGain.disconnect();
-        };
-
-    } catch (error) {
-        console.error("Firecracker playback failed:", error);
+    if (!FIRECRACKER_URL ||
+        FIRECRACKER_URL.includes("PASTE_YOUR")) {
+        console.warn("Please add your firecracker sound URL.");
+        return;
     }
+
+    const sound = new Audio(FIRECRACKER_URL);
+
+    sound.volume = 1;
+    sound.preload = "auto";
+
+    sound.play()
+        .then(() => {
+            console.log("Firecracker sound played!");
+        })
+        .catch(error => {
+            console.error("Firecracker playback error:", error);
+        });
+
+    sound.addEventListener("ended", () => {
+        sound.remove();
+    });
 }
 
 /* BIRTHDAY MESSAGE - SLOW FADE */
@@ -589,7 +527,6 @@ function showBirthdayMessage() {
 
     reveal.classList.add("show");
 
-    // Open Page 3 after the message has faded in.
     setTimeout(() => {
         showPage("page3");
     }, 6500);
@@ -611,7 +548,7 @@ function startMagic() {
     button.disabled = true;
     button.textContent = "Watch The Magic ✨";
 
-    // Start music and load both sounds.
+    // Start music from the user's button tap.
     startAudioSystem();
 
     // 1. Warm light appears.
@@ -756,7 +693,7 @@ function createFirework(x, y, big = true) {
     void page2.offsetWidth;
     page2.classList.add("shake");
 
-    // Play sound at the actual explosion.
+    // Sound exactly when the fireworks explode.
     playBlastSound();
 }
 
@@ -811,7 +748,6 @@ function animateFireworks() {
 
         rocket.y -= rocket.speed;
 
-        // Rocket trail.
         for (let j = 0; j < rocket.trail.length; j++) {
 
             const point = rocket.trail[j];
@@ -829,7 +765,6 @@ function animateFireworks() {
         ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
 
-        // Rocket head.
         ctx.beginPath();
         ctx.arc(rocket.x, rocket.y, 4, 0, Math.PI * 2);
         ctx.fillStyle = "#ffffff";
@@ -838,7 +773,6 @@ function animateFireworks() {
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Explode in upper sky.
         if (rocket.y <= rocket.targetY) {
 
             createFirework(rocket.x, rocket.y, true);
