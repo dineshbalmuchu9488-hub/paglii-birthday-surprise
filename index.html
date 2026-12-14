@@ -3,14 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#fff9f2">
 <title>Happy Birthday Madam Jii ✨</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 body{
   width:100%;
@@ -293,7 +297,9 @@ button{
   z-index:5;
 }
 
-button:active{transform:scale(.97)}
+button:active{
+  transform:scale(.97);
+}
 
 /* =================================
    PAGE 2 - ORIGINAL FIREWORKS THEME
@@ -365,12 +371,13 @@ button:active{transform:scale(.97)}
 }
 
 /* =================================
-   PAGE 3 - ORIGINAL BIRTHDAY CARD
+   PAGE 3 - BIRTHDAY CARD
 ================================= */
 
 #page3{
   background:radial-gradient(ellipse at center,#26334b,#090d1b 75%);
   overflow-y:auto;
+  overscroll-behavior:contain;
 }
 
 .card{
@@ -403,7 +410,9 @@ button:active{transform:scale(.97)}
   margin:12px 0;
 }
 
-.card p{font-size:14px}
+.card p{
+  font-size:14px;
+}
 
 .signature{
   margin-top:20px;
@@ -413,98 +422,140 @@ button:active{transform:scale(.97)}
 }
 
 /* =================================
-   INTERACTIVE CAKE
+   SWIPE TO CUT BIRTHDAY CAKE
 ================================= */
 
 .cake-section{
-  margin:20px auto 18px;
+  margin:20px auto;
   text-align:center;
 }
 
-.real-cake{
+.cake-heading{
+  font-family:'Playfair Display',serif;
+  color:#ffe3a0;
+  font-size:27px;
+  margin-bottom:5px;
+}
+
+.cake-instruction{
+  font-size:11px;
+  color:#e6d5b9;
+  margin-bottom:15px;
+}
+
+.cake-stage{
   position:relative;
-  width:190px;
-  height:135px;
-  margin:25px auto 12px;
+  width:240px;
+  height:245px;
+  margin:0 auto;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:crosshair;
 }
 
-.cake-piece{
+.cake-art{
   position:absolute;
-  top:20px;
-  width:95px;
-  height:100px;
-  transition:transform 1.3s cubic-bezier(.2,.8,.3,1);
+  width:220px;
+  height:220px;
+  left:10px;
+  top:12px;
 }
 
-.cake-piece.left{
+.cake-side{
+  position:absolute;
+  top:0;
+  width:50%;
+  height:220px;
+  overflow:hidden;
+  transition:transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.cake-side.left{
   left:0;
 }
 
-.cake-piece.right{
+.cake-side.right{
   right:0;
 }
 
-.cake-top{
+.cake-side .cake-full{
   position:absolute;
   top:0;
+  width:220px;
+  height:220px;
+}
+
+.cake-side.left .cake-full{
+  left:0;
+}
+
+.cake-side.right .cake-full{
+  left:-110px;
+}
+
+.cake-tier{
+  position:absolute;
+  left:15px;
+  width:190px;
+  border-radius:8px 8px 13px 13px;
+  background:#f7c9d7;
+  box-shadow:inset 0 -7px 0 #dc7699;
+}
+
+.tier-top{
+  top:55px;
+  height:43px;
+  background:#f8d66e;
+  box-shadow:inset 0 -8px 0 #e7a94b;
+}
+
+.tier-middle{
+  top:105px;
+  height:43px;
+  background:#d9e7f4;
+  box-shadow:inset 0 -8px 0 #8cb6d9;
+}
+
+.tier-bottom{
+  top:155px;
+  height:43px;
+  background:#f5a9c4;
+  box-shadow:inset 0 -8px 0 #d65d8a;
+}
+
+.cake-tier::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:-7px;
   width:100%;
-  height:30px;
+  height:15px;
   border-radius:50%;
-  background:linear-gradient(180deg,#fff0c8,#f8c7a1);
-  border:3px solid #ffe2aa;
-  z-index:2;
+  background:inherit;
 }
 
-.cake-layer{
+.cake-decorations{
   position:absolute;
-  top:15px;
+  top:20px;
   left:0;
-  width:100%;
-  height:55px;
-  background:linear-gradient(90deg,#b66b47,#e7a16b);
-  border:2px solid #f4c28c;
-}
-
-.cake-icing{
-  position:absolute;
-  top:23px;
-  left:0;
-  width:100%;
-  height:12px;
-  background:#fff0d3;
-  border-radius:0 0 8px 8px;
-  z-index:3;
-}
-
-.cake-bottom{
-  position:absolute;
-  top:68px;
-  width:100%;
-  height:22px;
-  background:linear-gradient(90deg,#ffe2ad,#f4bf7e);
-  border-radius:0 0 8px 8px;
-  border:2px solid #f7d49d;
-}
-
-.cake-cherry{
-  position:absolute;
-  top:5px;
-  left:43px;
-  z-index:4;
-  font-size:17px;
+  width:220px;
+  font-size:18px;
+  letter-spacing:3px;
+  text-align:center;
 }
 
 .cake-candle{
   position:absolute;
-  z-index:5;
-  top:-32px;
-  left:44px;
+  top:5px;
+  left:105px;
   width:8px;
-  height:32px;
-  border-radius:3px;
+  height:36px;
+  border-radius:4px;
   background:repeating-linear-gradient(
-    135deg,#fff 0px,#fff 5px,#e7a0ae 5px,#e7a0ae 9px
+    135deg,#fff 0 5px,#ec8eae 5px 10px
   );
+  z-index:4;
 }
 
 .cake-flame{
@@ -512,23 +563,44 @@ button:active{transform:scale(.97)}
   top:-18px;
   left:-3px;
   width:14px;
-  height:18px;
-  background:radial-gradient(ellipse at 50% 70%,#fff5a3,#ff9b32 65%,transparent 70%);
+  height:19px;
   border-radius:50% 50% 40% 40%;
+  background:radial-gradient(
+    ellipse at center,
+    #fff8a8 0%,#ffbd3e 60%,transparent 75%
+  );
   animation:flameGlow .7s infinite alternate;
 }
 
 @keyframes flameGlow{
-  from{transform:scale(.9);opacity:.8}
-  to{transform:scale(1.12);opacity:1}
+  from{transform:scale(.9)}
+  to{transform:scale(1.15)}
 }
 
-.real-cake.cut .cake-piece.left{
-  transform:translate(-38px,7px) rotate(-13deg);
+.cake-cut-line{
+  position:absolute;
+  top:10px;
+  left:50%;
+  width:3px;
+  height:0;
+  transform:translateX(-50%);
+  border-left:2px dashed #fff;
+  opacity:0;
+  z-index:5;
+  pointer-events:none;
+  filter:drop-shadow(0 0 4px #ff5c9b);
 }
 
-.real-cake.cut .cake-piece.right{
-  transform:translate(38px,7px) rotate(13deg);
+.cake-stage.cutting .cake-cut-line{
+  opacity:1;
+}
+
+.cake-stage.cut .cake-side.left{
+  transform:translateX(-42px) rotate(-5deg);
+}
+
+.cake-stage.cut .cake-side.right{
+  transform:translateX(42px) rotate(5deg);
 }
 
 #cakeMessage{
@@ -537,31 +609,55 @@ button:active{transform:scale(.97)}
   margin:12px 0;
 }
 
-#cutCakeButton{
-  margin-top:8px;
-  padding:12px 25px;
-  border:1px solid #f2d28c;
+#makeWishButton{
+  display:none;
+  margin:12px auto 0;
+  padding:11px 25px;
+  border:1px solid #f5a4c1;
   border-radius:30px;
-  background:linear-gradient(135deg,#ffe5a3,#d99a35);
-  color:#241500;
-  font-weight:700;
-  box-shadow:0 0 20px #e9bd5940;
+  background:linear-gradient(135deg,#f45c91,#d93676);
+  color:white;
+  box-shadow:0 5px 20px #d9367650;
 }
 
-#cutCakeButton:disabled{
-  opacity:.8;
-  cursor:default;
+#makeWishButton.show{
+  display:block;
+  animation:wishAppear .7s ease both;
+}
+
+@keyframes wishAppear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
 /* MOBILE */
 
 @media(max-width:480px){
-  .card{padding:23px 18px}
-  .card p{font-size:13px}
-  #page1 .intro-title{font-size:39px}
-  .envelope{height:185px}
-  .envelope-fold-left{border-width:92px 0 0 50vw}
-  .envelope-fold-right{border-width:92px 50vw 0 0}
+
+  .card{
+    padding:23px 18px;
+  }
+
+  .card p{
+    font-size:13px;
+  }
+
+  #page1 .intro-title{
+    font-size:39px;
+  }
+
+  .envelope{
+    height:185px;
+  }
+
+  .envelope-fold-left{
+    border-width:92px 0 0 50vw;
+  }
+
+  .envelope-fold-right{
+    border-width:92px 50vw 0 0;
+  }
+
 }
 </style>
 </head>
@@ -569,7 +665,7 @@ button:active{transform:scale(.97)}
 <body>
 
 <!-- =================================
-     PAGE 1 - NEW ENVELOPE INTRO
+     PAGE 1 - ENVELOPE INTRO
 ================================= -->
 
 <section class="page active" id="page1">
@@ -595,7 +691,6 @@ button:active{transform:scale(.97)}
 
       <div class="envelope-back"></div>
       <div class="envelope-flap"></div>
-
       <div class="envelope-front"></div>
 
       <div class="envelope-fold-left"></div>
@@ -647,7 +742,7 @@ button:active{transform:scale(.97)}
 </section>
 
 <!-- =================================
-     PAGE 3 - BIRTHDAY WISH + CAKE
+     PAGE 3 - BIRTHDAY WISHES + CAKE
 ================================= -->
 
 <section class="page" id="page3">
@@ -669,44 +764,70 @@ button:active{transform:scale(.97)}
       Keep smiling and keep shining. Have an amazing birthday!
     </p>
 
-    <!-- INTERACTIVE CAKE -->
+    <!-- SWIPE CAKE -->
 
     <div class="cake-section">
 
-      <div class="real-cake" id="birthdayCake">
+      <div class="cake-heading">Cake time 🎂</div>
 
-        <div class="cake-piece left">
+      <p class="cake-instruction">
+        Swipe down across the cake, top to bottom.
+      </p>
 
-          <div class="cake-candle">
-            <div class="cake-flame"></div>
+      <div class="cake-stage" id="cakeStage">
+
+        <div class="cake-art">
+
+          <div class="cake-side left">
+
+            <div class="cake-full">
+
+              <div class="cake-candle">
+                <div class="cake-flame"></div>
+              </div>
+
+              <div class="cake-decorations">
+                🍒 🌸 🍒 🌸 🍒
+              </div>
+
+              <div class="cake-tier tier-top"></div>
+              <div class="cake-tier tier-middle"></div>
+              <div class="cake-tier tier-bottom"></div>
+
+            </div>
           </div>
 
-          <div class="cake-top"></div>
-          <div class="cake-layer"></div>
-          <div class="cake-icing"></div>
-          <div class="cake-bottom"></div>
-          <div class="cake-cherry">🍒</div>
+          <div class="cake-side right">
+
+            <div class="cake-full">
+
+              <div class="cake-candle">
+                <div class="cake-flame"></div>
+              </div>
+
+              <div class="cake-decorations">
+                🍒 🌸 🍒 🌸 🍒
+              </div>
+
+              <div class="cake-tier tier-top"></div>
+              <div class="cake-tier tier-middle"></div>
+              <div class="cake-tier tier-bottom"></div>
+
+            </div>
+          </div>
 
         </div>
 
-        <div class="cake-piece right">
-
-          <div class="cake-top"></div>
-          <div class="cake-layer"></div>
-          <div class="cake-icing"></div>
-          <div class="cake-bottom"></div>
-          <div class="cake-cherry">🍓</div>
-
-        </div>
+        <div class="cake-cut-line" id="cakeCutLine"></div>
 
       </div>
 
       <p id="cakeMessage">
-        A special birthday cake just for you! 🎂
+        Make the first cut ✨
       </p>
 
-      <button id="cutCakeButton" onclick="cutBirthdayCake()">
-        Cut the Cake ✨
+      <button id="makeWishButton" onclick="makeBirthdayWish()">
+        Make a Wish 💗
       </button>
 
     </div>
@@ -740,55 +861,144 @@ const MUSIC_URL = "PASTE_YOUR_HAPPY_BIRTHDAY_MUSIC_URL_HERE";
 const page1 = document.getElementById("page1");
 const page2 = document.getElementById("page2");
 const page3 = document.getElementById("page3");
+
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
+
 const reveal = document.getElementById("birthdayReveal");
 const music = document.getElementById("music");
 
 let particles = [];
 let rockets = [];
+
 let fireworksRunning = false;
 let fireworksInterval = null;
 let rocketInterval = null;
 let animationFrame = null;
 let magicStarted = false;
 
-/* ===================================
-   INTERACTIVE CAKE CUTTING
-=================================== */
+/* =================================
+   SWIPE DOWN TO CUT THE CAKE
+================================= */
 
-function cutBirthdayCake(){
+const cakeStage = document.getElementById("cakeStage");
+const cakeCutLine = document.getElementById("cakeCutLine");
+const cakeMessage = document.getElementById("cakeMessage");
+const makeWishButton = document.getElementById("makeWishButton");
 
-  const cake = document.getElementById("birthdayCake");
-  const message = document.getElementById("cakeMessage");
-  const button = document.getElementById("cutCakeButton");
+let cakePointerStart = null;
+let cakeHasBeenCut = false;
 
-  if(cake.classList.contains("cut")) return;
+cakeStage.addEventListener("pointerdown", function(e){
 
-  cake.classList.add("cut");
+  if(cakeHasBeenCut) return;
 
-  message.textContent =
-    "Yayyy! 🎉 Happy Birthday! Enjoy your cake! 💛";
+  cakePointerStart = {
+    x:e.clientX,
+    y:e.clientY
+  };
 
-  button.textContent = "Cake Cut Successfully ❤️";
-  button.disabled = true;
+  cakeStage.setPointerCapture(e.pointerId);
+
+  cakeStage.classList.add("cutting");
+
+  cakeCutLine.style.height = "0px";
+
+});
+
+cakeStage.addEventListener("pointermove", function(e){
+
+  if(!cakePointerStart || cakeHasBeenCut) return;
+
+  const rect = cakeStage.getBoundingClientRect();
+
+  const distance = Math.max(
+    0,
+    Math.min(rect.height - 20, e.clientY - cakePointerStart.y)
+  );
+
+  cakeCutLine.style.height = distance + "px";
+
+});
+
+cakeStage.addEventListener("pointerup", function(e){
+
+  if(!cakePointerStart || cakeHasBeenCut) return;
+
+  const distance = e.clientY - cakePointerStart.y;
+
+  const horizontalMovement = Math.abs(
+    e.clientX - cakePointerStart.x
+  );
+
+  cakeStage.classList.remove("cutting");
+
+  if(distance > 110 && horizontalMovement < 85){
+
+    cakeHasBeenCut = true;
+
+    cakeStage.classList.add("cut");
+
+    cakeMessage.textContent =
+      "You did it! 🎉 The first slice is always the sweetest one.";
+
+    makeWishButton.classList.add("show");
+
+  }else{
+
+    cakeCutLine.style.height = "0px";
+
+  }
+
+  cakePointerStart = null;
+
+});
+
+cakeStage.addEventListener("pointercancel", function(){
+
+  cakePointerStart = null;
+
+  cakeStage.classList.remove("cutting");
+
+  cakeCutLine.style.height = "0px";
+
+});
+
+/* MAKE A WISH */
+
+function makeBirthdayWish(){
+
+  cakeMessage.textContent =
+    "May all your wishes come true! ✨💛";
+
+  makeWishButton.textContent = "Wish Made! 💖";
+
+  makeWishButton.disabled = true;
 
 }
 
-/* PAGE 1 TO PAGE 2 */
+/* =================================
+   PAGE 1 TO PAGE 2
+================================= */
 
 function openSecondPage(){
+
   page1.classList.remove("active");
+
   page2.classList.add("active");
+
 }
 
-/* CANVAS SIZE */
+/* =================================
+   CANVAS SIZE
+================================= */
 
 function resizeCanvas(){
 
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
   canvas.width = Math.floor(innerWidth * dpr);
+
   canvas.height = Math.floor(innerHeight * dpr);
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -796,9 +1006,12 @@ function resizeCanvas(){
 }
 
 window.addEventListener("resize", resizeCanvas);
+
 resizeCanvas();
 
-/* AUDIO FUNCTIONS */
+/* =================================
+   AUDIO FUNCTIONS
+================================= */
 
 function playBlastSound(){
 
@@ -806,6 +1019,7 @@ function playBlastSound(){
      FIRECRACKER_URL.includes("PASTE_")) return;
 
   const sound = new Audio(FIRECRACKER_URL);
+
   sound.volume = 0.45;
 
   sound.play().catch(error => {
@@ -820,6 +1034,7 @@ function playBirthdayMusic(){
      MUSIC_URL.includes("PASTE_")) return;
 
   music.src = MUSIC_URL;
+
   music.volume = 0.55;
 
   music.play().catch(error => {
@@ -828,67 +1043,89 @@ function playBirthdayMusic(){
 
 }
 
-/* SCREEN SHAKE */
+/* =================================
+   SCREEN SHAKE
+================================= */
 
 function shakeScreen(){
 
   page2.classList.remove("shake");
+
   void page2.offsetWidth;
+
   page2.classList.add("shake");
 
 }
 
-/* CREATE FIREWORKS */
+/* =================================
+   CREATE FIREWORKS
+================================= */
+
+const colors = [
+  "#FFD700",
+  "#FFF1A8",
+  "#FFC247",
+  "#FFE082",
+  "#FFB000"
+];
 
 function createFirework(x, y, power = 1){
-
-  const colors = [
-    "#FFD700",
-    "#FFF1A8",
-    "#FFC247",
-    "#FFE082",
-    "#FFB000"
-  ];
 
   const count = Math.floor(75 * power);
 
   for(let i = 0; i < count; i++){
 
     const angle = Math.random() * Math.PI * 2;
+
     const speed = (Math.random() * 4.5 + 1.5) * power;
 
     particles.push({
+
       x,
       y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      alpha: 1,
-      decay: Math.random() * 0.008 + 0.005,
-      radius: Math.random() * 2.2 + 1,
-      color: colors[Math.floor(Math.random() * colors.length)]
+
+      vx:Math.cos(angle) * speed,
+
+      vy:Math.sin(angle) * speed,
+
+      alpha:1,
+
+      decay:Math.random() * 0.008 + 0.005,
+
+      radius:Math.random() * 2.2 + 1,
+
+      color:colors[Math.floor(Math.random() * colors.length)]
+
     });
 
   }
 
   if(particles.length > 1100){
+
     particles.splice(0, particles.length - 1100);
+
   }
 
 }
 
-/* GROUP FIREWORKS */
+/* =================================
+   GROUP FIREWORKS
+================================= */
 
 function burstGroup(){
 
   if(!fireworksRunning) return;
 
   const w = innerWidth;
+
   const h = innerHeight;
+
   const amount = 4 + Math.floor(Math.random() * 3);
 
   for(let i = 0; i < amount; i++){
 
     const x = w * (0.10 + Math.random() * 0.80);
+
     const y = h * (0.12 + Math.random() * 0.42);
 
     createFirework(x, y, 0.9 + Math.random() * 0.4);
@@ -896,34 +1133,37 @@ function burstGroup(){
   }
 
   shakeScreen();
+
   playBlastSound();
 
 }
 
-/* ROCKETS */
+/* =================================
+   ROCKETS
+================================= */
 
 function launchRocket(){
 
   if(!fireworksRunning || rockets.length >= 7) return;
 
   const w = innerWidth;
+
   const h = innerHeight;
 
-  const colors = [
-    "#FFD700",
-    "#FFF1A8",
-    "#FFC247",
-    "#FFE082",
-    "#FFB000"
-  ];
-
   rockets.push({
-    x: w * (0.12 + Math.random() * 0.76),
-    y: h + 10,
-    targetY: h * (0.12 + Math.random() * 0.28),
-    speed: 5 + Math.random() * 2,
-    trail: [],
-    color: colors[Math.floor(Math.random() * colors.length)]
+
+    x:w * (0.12 + Math.random() * 0.76),
+
+    y:h + 10,
+
+    targetY:h * (0.12 + Math.random() * 0.28),
+
+    speed:5 + Math.random() * 2,
+
+    trail:[],
+
+    color:colors[Math.floor(Math.random() * colors.length)]
+
   });
 
 }
@@ -937,11 +1177,14 @@ function explodeRocket(rocket){
   );
 
   shakeScreen();
+
   playBlastSound();
 
 }
 
-/* FIREWORK ANIMATION */
+/* =================================
+   FIREWORK ANIMATION
+================================= */
 
 function drawFireworks(){
 
@@ -952,12 +1195,17 @@ function drawFireworks(){
   rockets.forEach(rocket => {
 
     rocket.trail.push({
-      x: rocket.x,
-      y: rocket.y
+
+      x:rocket.x,
+
+      y:rocket.y
+
     });
 
     if(rocket.trail.length > 9){
+
       rocket.trail.shift();
+
     }
 
     rocket.y -= rocket.speed;
@@ -965,21 +1213,29 @@ function drawFireworks(){
     rocket.trail.forEach((point, index) => {
 
       ctx.globalAlpha = (index / rocket.trail.length) * 0.7;
+
       ctx.fillStyle = rocket.color;
 
       ctx.beginPath();
+
       ctx.arc(point.x, point.y, 2, 0, Math.PI * 2);
+
       ctx.fill();
 
     });
 
     ctx.globalAlpha = 1;
+
     ctx.fillStyle = "#FFF5C2";
+
     ctx.shadowBlur = 12;
+
     ctx.shadowColor = rocket.color;
 
     ctx.beginPath();
+
     ctx.arc(rocket.x, rocket.y, 3, 0, Math.PI * 2);
+
     ctx.fill();
 
     ctx.shadowBlur = 0;
@@ -991,9 +1247,13 @@ function drawFireworks(){
   rockets.forEach(rocket => {
 
     if(rocket.y <= rocket.targetY){
+
       explodeRocket(rocket);
+
     }else{
+
       remainingRockets.push(rocket);
+
     }
 
   });
@@ -1005,17 +1265,25 @@ function drawFireworks(){
   particles.forEach(p => {
 
     p.x += p.vx;
+
     p.y += p.vy;
+
     p.vx *= 0.985;
+
     p.vy *= 0.985;
+
     p.vy += 0.025;
+
     p.alpha -= p.decay;
 
     ctx.globalAlpha = Math.max(0, p.alpha);
+
     ctx.fillStyle = p.color;
 
     ctx.beginPath();
+
     ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
     ctx.fill();
 
   });
@@ -1026,7 +1294,9 @@ function drawFireworks(){
 
 }
 
-/* START FIREWORKS */
+/* =================================
+   START FIREWORKS
+================================= */
 
 function startFireworks(){
 
@@ -1035,7 +1305,9 @@ function startFireworks(){
   resizeCanvas();
 
   fireworksRunning = true;
+
   particles = [];
+
   rockets = [];
 
   drawFireworks();
@@ -1043,7 +1315,9 @@ function startFireworks(){
   burstGroup();
 
   fireworksInterval = setInterval(() => {
+
     burstGroup();
+
   }, 850);
 
   function launchRocketGroup(){
@@ -1051,6 +1325,7 @@ function startFireworks(){
     launchRocket();
 
     setTimeout(() => launchRocket(), 250);
+
     setTimeout(() => launchRocket(), 500);
 
   }
@@ -1058,40 +1333,56 @@ function startFireworks(){
   launchRocketGroup();
 
   rocketInterval = setInterval(() => {
+
     launchRocketGroup();
+
   }, 1900);
 
 }
 
-/* STOP FIREWORKS */
+/* =================================
+   STOP FIREWORKS
+================================= */
 
 function stopFireworks(){
 
   fireworksRunning = false;
 
   if(fireworksInterval){
+
     clearInterval(fireworksInterval);
+
     fireworksInterval = null;
+
   }
 
   if(rocketInterval){
+
     clearInterval(rocketInterval);
+
     rocketInterval = null;
+
   }
 
   if(animationFrame){
+
     cancelAnimationFrame(animationFrame);
+
     animationFrame = null;
+
   }
 
   particles = [];
+
   rockets = [];
 
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 
 }
 
-/* BIRTHDAY SEQUENCE */
+/* =================================
+   BIRTHDAY SEQUENCE
+================================= */
 
 function startMagic(){
 
@@ -1101,27 +1392,46 @@ function startMagic(){
 
   document.getElementById("lightsButton").style.display = "none";
 
+  /* Start birthday music */
+
   playBirthdayMusic();
+
+  /* Turn on the lights */
 
   document.getElementById("lightGlow").style.opacity = "1";
 
+  /* Moon appears */
+
   setTimeout(() => {
+
     document.getElementById("moon").style.opacity = "1";
+
   }, 1800);
 
-  setTimeout(() => {
-    startFireworks();
-  }, 3500);
+  /* Fireworks begin */
 
   setTimeout(() => {
+
+    startFireworks();
+
+  }, 3500);
+
+  /* Birthday message fades in */
+
+  setTimeout(() => {
+
     reveal.style.opacity = "1";
+
   }, 11500);
+
+  /* Open final birthday page */
 
   setTimeout(() => {
 
     stopFireworks();
 
     page2.classList.remove("active");
+
     page3.classList.add("active");
 
   }, 28000);
