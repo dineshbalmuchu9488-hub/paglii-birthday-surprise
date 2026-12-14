@@ -16,7 +16,8 @@ body{font-family:Poppins,sans-serif;background:#080b19}
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 .page{
- position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ position:absolute;inset:0;
+ display:flex;align-items:center;justify-content:center;
  flex-direction:column;padding:20px;overflow:hidden;
  opacity:0;visibility:hidden;pointer-events:none;
  transition:opacity .8s ease,visibility .8s;
@@ -30,7 +31,11 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .intro h1{font:600 clamp(38px,9vw,55px)/1.15 "Playfair Display",serif}
 .intro h1 span{color:#d64e83}
 .intro p{font-size:13px;color:#8c7882;line-height:1.8;margin:14px 0 24px}
-.envelope{width:min(82vw,310px);height:180px;position:relative;margin:0 auto 28px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 12px 15px #9e758433)}
+.envelope{
+ width:min(82vw,310px);height:180px;position:relative;
+ margin:0 auto 28px;animation:float 3s ease-in-out infinite;
+ filter:drop-shadow(0 12px 15px #9e758433)
+}
 .env-back{position:absolute;inset:0;background:#f2dfc4;border:2px solid #e8cfad;border-radius:10px}
 .env-flap{position:absolute;inset:0;background:#fff0d9;clip-path:polygon(0 0,100% 0,50% 65%);z-index:2}
 .env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f8e9d2,#edcfad);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}
@@ -44,7 +49,16 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 /* PAGE 2 */
 #page2{background:radial-gradient(ellipse at bottom,#17243b,#080b19 65%,#02040a);transition:background 2s}
 #page2.pink-theme{background:radial-gradient(ellipse at center,#fff,#fff8fb 45%,#f9dfea)}
-.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),radial-gradient(1px 1px at 70% 20%,white,transparent),radial-gradient(2px 2px at 85% 65%,white,transparent),radial-gradient(1px 1px at 35% 80%,white,transparent),radial-gradient(1px 1px at 55% 50%,white,transparent);background-size:300px 300px;animation:twinkle 5s infinite alternate}
+.stars{
+ position:absolute;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(1px 1px at 70% 20%,white,transparent),
+ radial-gradient(2px 2px at 85% 65%,white,transparent),
+ radial-gradient(1px 1px at 35% 80%,white,transparent),
+ radial-gradient(1px 1px at 55% 50%,white,transparent);
+ background-size:300px 300px;animation:twinkle 5s infinite alternate
+}
 @keyframes twinkle{to{opacity:.35}}
 #lightGlow{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,#e6ad4a55,transparent 70%);transition:opacity 3s;pointer-events:none}
 #moon{position:absolute;right:14%;top:12%;width:70px;height:70px;border-radius:50%;background:#fff0c9;box-shadow:0 0 35px #ffe5a1,0 0 80px #ffe5a155;opacity:0;transition:opacity 3s}
@@ -58,13 +72,22 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 }
 #teddyWrap{
  position:absolute;z-index:7;left:50%;top:47%;width:265px;height:265px;
- transform:translate(-50%,-50%);opacity:0;visibility:hidden;pointer-events:none;
+ transform:translate(-50%,-50%);opacity:0;visibility:hidden;pointer-events:none
 }
 #teddyWrap.show{visibility:visible;animation:teddyIn 1.5s ease forwards}
 .teddy-picture{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 12px #0002);animation:teddyFloat 3s ease-in-out infinite}
-@keyframes teddyIn{0%{opacity:0;transform:translate(-50%,25px) scale(.75)}70%{opacity:1;transform:translate(-50%,-5px) scale(1.05)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes teddyIn{
+ 0%{opacity:0;transform:translate(-50%,25px) scale(.75)}
+ 70%{opacity:1;transform:translate(-50%,-5px) scale(1.05)}
+ 100%{opacity:1;transform:translate(-50%,0) scale(1)}
+}
 @keyframes teddyFloat{50%{transform:translateY(-9px) rotate(2deg)}}
-#lightsButton{position:absolute;z-index:9;bottom:14%;border:1px solid #ffe2a0;border-radius:50px;padding:14px 23px;background:linear-gradient(135deg,#fff0c7,#d9a64b);color:#39230c;font-weight:600}
+#lightsButton{
+ position:absolute;z-index:9;bottom:14%;border:1px solid #ffe2a0;
+ border-radius:50px;padding:14px 23px;
+ background:linear-gradient(135deg,#fff0c7,#d9a64b);
+ color:#39230c;font-weight:600
+}
 #moreButton{
  position:absolute;z-index:10;left:50%;top:80%;transform:translate(-50%,18px);
  width:220px;padding:15px;border:1px solid #ffe0ec;border-radius:50px;
@@ -105,41 +128,54 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .cake-stage.cut .cake-half.left{transform:translateX(-42px) rotate(-5deg)}
 .cake-stage.cut .cake-half.right{transform:translateX(42px) rotate(5deg)}
 .cake-stage.cut .cut-line{opacity:0}
-#cakeMessage{font:16px "Playfair Display",serif;color:#d34f7c;min-height:25px}
+#cakeMessage{font:16px "Playfair Display",serif;color:#d34f7c;min-height:25px;margin-top:0}
 #cakeNext{margin-top:12px;padding:13px 27px;border:0;border-radius:40px;background:linear-gradient(135deg,#f58db0,#d94e83);color:white;font-weight:600;box-shadow:0 6px 20px #d94e8340;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s}
 #cakeNext.show{opacity:1;visibility:visible;pointer-events:auto}
 
-/* PAGE 4 - PHOTO MEMORIES */
+/* PAGE 4 - FIVE PHOTO MEMORIES */
 #page4{background:radial-gradient(ellipse at center,#fffdfd,#fff0f5 65%,#f8dce9);color:#513044}
-.memory-content{width:100%;max-width:430px;text-align:center;z-index:2}
-.memory-title{font:600 clamp(28px,7vw,38px)/1.2 "Playfair Display",serif;color:#713c59}
-.memory-subtitle{font-size:12px;color:#a77a90;margin:10px 0 18px}
-#photoCount{font-size:11px;color:#b16e8b;margin:10px 0}
-.photo-frame{
- width:min(75vw,290px);height:min(43vh,350px);min-height:190px;
- margin:10px auto;padding:7px;border-radius:18px;background:white;
- box-shadow:0 12px 35px #b85e8730;overflow:hidden;
+.memory-content{
+ width:100%;max-width:650px;height:100%;max-height:100%;
+ overflow-y:auto;text-align:center;z-index:2;
+ padding:18px 8px 25px;scrollbar-width:none
 }
-#memoryPhoto{width:100%;height:100%;object-fit:contain;border-radius:13px;opacity:0}
-#memoryPhoto.visible{animation:photoReveal 1.2s ease forwards}
-@keyframes photoReveal{
- 0%{opacity:0;transform:scale(1.09)}
- 100%{opacity:1;transform:scale(1)}
+.memory-content::-webkit-scrollbar{display:none}
+.memory-title{font:600 clamp(27px,7vw,38px)/1.2 "Playfair Display",serif;color:#713c59}
+.memory-subtitle{font-size:12px;color:#a77a90;margin:9px 0 20px}
+.memory-gallery{
+ width:100%;display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;padding:5px 8px 15px
 }
-.photo-controls{display:flex;justify-content:center;align-items:center;gap:15px;margin:10px 0}
-.photo-controls button{
- border:0;border-radius:30px;padding:10px 19px;
- background:#f5c3d5;color:#713c59;font-weight:600
+.memory-card{
+ position:relative;height:250px;padding:7px;background:#fff;
+ border-radius:17px;box-shadow:0 9px 25px #b85e8730;
+ overflow:hidden;opacity:0;
+ animation:memoryAppear 1s ease forwards
 }
-.photo-controls button:disabled{opacity:.4;cursor:not-allowed}
-#photoNumber{font-size:12px;color:#9c6680}
+.memory-card:nth-child(1){animation-delay:.15s}
+.memory-card:nth-child(2){animation-delay:.35s}
+.memory-card:nth-child(3){animation-delay:.55s}
+.memory-card:nth-child(4){animation-delay:.75s}
+.memory-card:nth-child(5){
+ animation-delay:.95s;grid-column:1 / -1;
+ width:calc(50% - 8px);justify-self:center
+}
+.memory-card img{
+ width:100%;height:100%;object-fit:cover;
+ border-radius:12px;display:block
+}
+@keyframes memoryAppear{
+ from{opacity:0;transform:translateY(30px) scale(.94)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.memory-caption{font:20px "Great Vibes",cursive;color:#b64f7d;margin:8px 0 15px}
 #photoContinue{
- display:none;margin:12px auto 0;padding:13px 25px;
+ display:block;margin:10px auto 5px;padding:13px 25px;
  border:0;border-radius:40px;
  background:linear-gradient(135deg,#f58db0,#d94e83);
- color:white;font-weight:600
+ color:white;font-weight:600;box-shadow:0 7px 20px #d94e8335
 }
-#photoContinue.show{display:block;animation:photoReveal .8s ease forwards}
 
 /* PAGE 5 - FINAL GIFT */
 #page5{background:radial-gradient(ellipse at center,#fffafd,#ffeaf2 65%,#f8dbe8);color:#513044}
@@ -165,13 +201,16 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 @media(max-width:480px){
  #teddyWrap{width:245px;height:245px}
  #birthdayReveal{font-size:clamp(42px,10vw,58px)}
+ .memory-card{height:210px}
+ .memory-gallery{gap:10px}
 }
 @media(max-height:700px){
  #teddyWrap{width:220px;height:220px;top:45%}
  #moreButton{top:80%}
  .cake-stage{transform:scale(.86);transform-origin:top center;margin-bottom:-38px}
  .final-content{transform:scale(.9)}
- .memory-content{transform:scale(.88)}
+ .memory-content{padding-top:10px}
+ .memory-card{height:190px}
 }
 </style>
 </head>
@@ -212,7 +251,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  </div>
 
  <button id="lightsButton">Oye, Turn On The Lights! 💡</button>
- <button id="moreButton">There's More ➜</button>
+ <button id="moreButton">There's More <span>➜</span></button>
 </section>
 
 <!-- PAGE 3 - CAKE -->
@@ -267,7 +306,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  </div>
 </section>
 
-<!-- PAGE 4 - AUTOMATIC PHOTO MEMORIES -->
+<!-- PAGE 4 - FIVE PHOTO MEMORIES -->
 <section class="page" id="page4">
  <div class="page-sparkles"></div>
 
@@ -279,19 +318,35 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
   </h1>
 
   <p class="memory-subtitle">
-   Every picture holds a beautiful memory.
+   Five special moments, forever in my heart.
   </p>
 
-  <p id="photoCount">A collection of beautiful memories ❤️</p>
+  <div class="memory-gallery">
 
-  <div class="photo-frame">
-   <img id="memoryPhoto" alt="Birthday memories">
+   <div class="memory-card">
+    <img src="photos/photo1.jpg" alt="Memory 1">
+   </div>
+
+   <div class="memory-card">
+    <img src="photos/photo2.jpg" alt="Memory 2">
+   </div>
+
+   <div class="memory-card">
+    <img src="photos/photo3.jpg" alt="Memory 3">
+   </div>
+
+   <div class="memory-card">
+    <img src="photos/photo4.jpg" alt="Memory 4">
+   </div>
+
+   <div class="memory-card">
+    <img src="photos/photo5.jpg" alt="Memory 5">
+   </div>
+
   </div>
 
-  <div class="photo-controls">
-   <button id="previousPhoto" disabled>❮</button>
-   <span id="photoNumber">0 / 0</span>
-   <button id="nextPhoto" disabled>❯</button>
+  <div class="memory-caption">
+   Some moments are simply unforgettable ❤️
   </div>
 
   <button id="photoContinue">
@@ -303,6 +358,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 <!-- PAGE 5 - FINAL GIFT -->
 <section class="page" id="page5">
  <div class="page-sparkles"></div>
+
  <div class="final-content">
   <div class="final-label">A LITTLE SURPRISE FOR YOU ✦</div>
   <h1 class="final-title">Something special<br>is waiting!</h1>
@@ -329,18 +385,6 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 /* OPTIONAL AUDIO */
 const FIRECRACKER_URL = "";
 const MUSIC_URL = "";
-
-/* YOUR PHOTO DIRECT LINKS
-   Replace these sample links with your ImgBB DIRECT LINKS.
-   Add more links by copying the same format.
-*/
-const uploadedPhotos = [
- "PASTE_YOUR_FIRST_DIRECT_IMAGE_LINK_HERE",
- "PASTE_YOUR_SECOND_DIRECT_IMAGE_LINK_HERE",
- "PASTE_YOUR_THIRD_DIRECT_IMAGE_LINK_HERE",
- "PASTE_YOUR_FOURTH_DIRECT_IMAGE_LINK_HERE",
- "PASTE_YOUR_FIFTH_DIRECT_IMAGE_LINK_HERE"
-];
 
 /* PAGE ELEMENTS */
 const pages = {
@@ -390,7 +434,6 @@ moreButton.addEventListener("click",()=>{
 
 cakeNext.addEventListener("click",()=>{
  showPage(pages.four);
- startMemories();
 });
 
 function later(fn,delay){
@@ -701,108 +744,8 @@ function launchConfetti(parent,amount){
  }
 }
 
-/* AUTOMATIC PHOTO MEMORIES */
-const memoryPhoto=document.getElementById("memoryPhoto");
-const photoCount=document.getElementById("photoCount");
-const photoNumber=document.getElementById("photoNumber");
-const previousPhoto=document.getElementById("previousPhoto");
-const nextPhoto=document.getElementById("nextPhoto");
-const photoContinue=document.getElementById("photoContinue");
-
-let currentPhoto=0;
-let photoTimer=null;
-let slideshowStarted=false;
-let validPhotos=[];
-
-function stopSlideshow(){
- if(photoTimer){
-  clearInterval(photoTimer);
-  photoTimer=null;
- }
-}
-
-function preparePhotos(){
- validPhotos=uploadedPhotos.filter(url=>
-  url.startsWith("https://") &&
-  !url.includes("PASTE_YOUR_")
- );
-}
-
-function showPhoto(index){
- if(!validPhotos.length)return;
-
- currentPhoto=index;
-
- memoryPhoto.classList.remove("visible");
-
- memoryPhoto.onload=()=>{
-  memoryPhoto.classList.remove("visible");
-  void memoryPhoto.offsetWidth;
-  memoryPhoto.classList.add("visible");
- };
-
- memoryPhoto.onerror=()=>{
-  photoCount.textContent="This photo could not load. Please check its direct link.";
- };
-
- memoryPhoto.src=validPhotos[currentPhoto];
-
- photoNumber.textContent=
-  (currentPhoto+1)+" / "+validPhotos.length;
-
- previousPhoto.disabled=currentPhoto===0;
- nextPhoto.disabled=currentPhoto===validPhotos.length-1;
-}
-
-function finishSlideshow(){
- stopSlideshow();
-
- photoCount.textContent="Every memory is special! ❤️";
- photoContinue.classList.add("show");
-}
-
-function startMemories(){
- if(slideshowStarted)return;
-
- slideshowStarted=true;
- preparePhotos();
-
- if(!validPhotos.length){
-  photoCount.textContent="No photo links added yet. Please add your image URLs.";
-  photoNumber.textContent="0 / 0";
-  return;
- }
-
- currentPhoto=0;
- photoContinue.classList.remove("show");
-
- photoCount.textContent="Made with love, just for you ❤️";
-
- showPhoto(0);
-
- photoTimer=setInterval(()=>{
-  if(currentPhoto<validPhotos.length-1){
-   showPhoto(currentPhoto+1);
-  }else{
-   finishSlideshow();
-  }
- },4000);
-}
-
-previousPhoto.addEventListener("click",()=>{
- if(currentPhoto>0){
-  showPhoto(currentPhoto-1);
- }
-});
-
-nextPhoto.addEventListener("click",()=>{
- if(currentPhoto<validPhotos.length-1){
-  showPhoto(currentPhoto+1);
- }
-});
-
-photoContinue.addEventListener("click",()=>{
- stopSlideshow();
+/* FIVE PHOTO MEMORIES */
+document.getElementById("photoContinue").addEventListener("click",()=>{
  showPage(pages.five);
 });
 
@@ -822,15 +765,14 @@ document.getElementById("giftButton").addEventListener("click",openGift);
 
 /* RESTART EVERYTHING */
 function restartSurprise(){
+
  clearTimers();
  stopFireworks();
- stopSlideshow();
 
  magicStarted=false;
  cakeCut=false;
  giftOpened=false;
  pointerStart=null;
- slideshowStarted=false;
 
  birthdayText.style.opacity="0";
  birthdayText.style.visibility="hidden";
@@ -854,14 +796,12 @@ function restartSurprise(){
 
  document.querySelectorAll(".confetti").forEach(el=>el.remove());
 
- /* Reset photos */
- memoryPhoto.removeAttribute("src");
- memoryPhoto.classList.remove("visible");
- photoCount.textContent="A collection of beautiful memories ❤️";
- photoNumber.textContent="0 / 0";
- previousPhoto.disabled=true;
- nextPhoto.disabled=true;
- photoContinue.classList.remove("show");
+ /* Reset photo frame animations */
+ document.querySelectorAll(".memory-card").forEach(card=>{
+  card.style.animation="none";
+  void card.offsetWidth;
+  card.style.animation="";
+ });
 
  showPage(pages.one);
 }
